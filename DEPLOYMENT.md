@@ -12,7 +12,7 @@ The Worker is named `guogroup`.
 
 **Live preview:** `https://guogroup.guojun-bdc.workers.dev`
 
-The latest Cloudflare Workers build on `main` is successful. The preview passes the local and live smoke tests. `mjbiolab.com` and `www.mjbiolab.com` are attached as custom domains in the Worker; their DNS records are the remaining item before the apex domain goes live.
+The latest Cloudflare Workers build on `main` is successful. The preview passes the local and live smoke tests. `mjbiolab.com` and `www.mjbiolab.com` are attached as custom domains with proxied DNS records; `www` returns a 301 to the apex.
 
 ## 1. Prerequisites
 
@@ -166,12 +166,10 @@ The canonical production domain is `https://mjbiolab.com`.
 
 1. Confirm `mjbiolab.com` is a zone in the same Cloudflare account. Its current nameservers are `piotr.ns.cloudflare.com` and `karina.ns.cloudflare.com`.
 2. Worker → **Settings → Domains & Routes → Add → Custom domain**.
-3. Add `mjbiolab.com` and `www.mjbiolab.com`. Both are attached in the current account.
-4. If Cloudflare does not auto-create the DNS records, add these proxied records in the `mjbiolab.com` zone:
-   - `AAAA` · name `@` · content `100::` · Proxied
-   - `AAAA` · name `www` · content `100::` · Proxied
-5. Do **not** add a separate `www` Redirect Rule: `worker/index.js` already returns a 301 from `www.mjbiolab.com` to the apex, preserving path and query string.
-6. Set **SSL/TLS → Overview → Full (strict)** and enable **Always Use HTTPS**.
+3. Add `mjbiolab.com` and `www.mjbiolab.com`. Both are attached in the current account and resolve through Cloudflare.
+4. Cloudflare creates proxied `AAAA 100::` records for both hostnames. If you recreate the custom domains later, verify that these records exist in the zone's DNS table.
+5. Do **not** add a separate `www` Redirect Rule: `worker/index.js` returns a 301 from `www.mjbiolab.com` to the apex, preserving path and query string, and also upgrades HTTP to HTTPS.
+6. Set **SSL/TLS → Overview → Full (strict)** and enable **Always Use HTTPS** as an additional zone-level control.
 7. Keep `astro.config.mjs` `site` at `https://mjbiolab.com`.
 
 If the zone is not in the account, delegate its nameservers to Cloudflare first. The Worker can remain available on `workers.dev` during propagation.

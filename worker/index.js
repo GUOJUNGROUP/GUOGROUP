@@ -8,9 +8,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.hostname === 'www.mjbiolab.com') {
+    if (url.protocol === 'http:' || url.hostname === 'www.mjbiolab.com') {
       url.protocol = 'https:';
-      url.hostname = 'mjbiolab.com';
+      if (url.hostname === 'www.mjbiolab.com') {
+        url.hostname = 'mjbiolab.com';
+      }
       return Response.redirect(url.toString(), 301);
     }
 

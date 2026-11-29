@@ -19,9 +19,9 @@ The project is deliberately **not** a Shopify/WooCommerce storefront. It is a he
 | Hosting | Cloudflare Workers Static Assets (GitHub → Worker) |
 | Worker | `guogroup` |
 | Live preview | `https://guogroup.guojun-bdc.workers.dev` |
-| Canonical domain | `https://mjbiolab.com` |
+| Production | `https://mjbiolab.com` |
 | `www` handling | 301 to apex via the Worker host redirect |
-| Domain status | Custom domains attached; DNS records pending |
+| Domain status | Live: apex + `www` custom domains and proxied DNS records active |
 | Server runtime | None for the public site |
 | JavaScript | ~2.3 KB Astro prefetch + ~8 KB dependency-free enhancement script |
 | RFQ | Client-side email / WhatsApp message builder (no form database) |
