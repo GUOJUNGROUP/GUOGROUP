@@ -1,0 +1,85 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+
+const title = 'Research-Use Policy';
+const description =
+  'Mingji Bio products are for laboratory research only, not human or veterinary use. Buyers must be qualified and comply with their jurisdiction.';
+---
+<LegalPage
+  label="Research-use policy"
+  title="Research use only."
+  seoTitle={title}
+  accent="No exceptions."
+  intro="This is the boundary that governs every product in the catalog. Read it before requesting a quotation."
+  description={description}
+  path="/research-use-policy/"
+  updated="29 November 2026"
+>
+  <h2>1. Scope</h2>
+  <p>
+    All products supplied by {site.legalName} (“Mingji Bio”, “we”, “us”) are intended exclusively for
+    laboratory research and development by qualified personnel and institutions. They are not drugs, biologics,
+    dietary supplements, cosmetics, food, medical devices, or finished consumer products.
+  </p>
+  <div class="callout">
+    <p><strong>Not for human or veterinary use.</strong> Products must not be administered to humans or animals, ingested, injected, inhaled, applied as a cosmetic, or used for diagnosis, treatment, cure, prevention, or mitigation of any disease or condition.</p>
+  </div>
+
+  <h2>2. Buyer eligibility</h2>
+  <p>
+    By requesting a quotation or placing an order, you represent that you are at least 18 years old, are acting for
+    a legitimate research or commercial entity, are qualified to handle the material, and will use it only for
+    lawful laboratory research. We may request institutional information, intended-use details, or documentation
+    before accepting an order.
+  </p>
+
+  <h2>3. No medical or dosing guidance</h2>
+  <p>
+    We do not provide dosing, administration, injection, reconstitution-for-injection, cycling, or clinical
+    guidance. Any handling information on this site is limited to general laboratory and storage context. Your
+    institution’s approved protocol, safety committee, and standard operating procedures govern laboratory work.
+  </p>
+
+  <h2>4. Prohibited uses</h2>
+  <ul>
+    <li>Human or veterinary administration, including self-administration.</li>
+    <li>Use as a drug, supplement, cosmetic, food additive, or medical device.</li>
+    <li>Clinical, diagnostic, therapeutic, or reproductive use.</li>
+    <li>Resale or distribution in violation of applicable law or without required authorisations.</li>
+    <li>Any use that infringes rights, violates export controls, or is unlawful in the destination jurisdiction.</li>
+  </ul>
+
+  <h2>5. Buyer responsibility</h2>
+  <p>
+    The buyer is responsible for confirming that the product, quantity, import, possession, handling, and intended
+    research use are lawful in the destination country and state/province; obtaining any permits or institutional
+    approvals; ensuring safe storage and disposal; and complying with all applicable laws and regulations.
+  </p>
+
+  <h2>6. Documentation and fitness</h2>
+  <p>
+    Lot-specific COA documentation is available on request and describes the lot identified in the record. It is
+    not a certificate of safety, sterility, efficacy, or fitness for human use. Except as expressly stated in a
+    written quotation, products are supplied without warranty of fitness for a particular purpose.
+  </p>
+
+  <h2>7. Right to refuse or cancel</h2>
+  <p>
+    We may decline, suspend, or cancel an order if we believe the intended use, buyer, destination, or documentation
+    is inconsistent with this policy or applicable law. We may also request additional information before releasing
+    material.
+  </p>
+
+  <h2>8. Reporting a concern</h2>
+  <p>
+    If you become aware of misuse of a Mingji Bio product, or need to clarify whether a proposed use is permitted,
+    contact <a href={`mailto:${site.email}`}>{site.email}</a>. Include the product, order number if applicable, and
+    a description of the concern.
+  </p>
+
+  <div class="callout">
+    <p><Icon name="alert" size={14} /> This policy is a commercial and safety statement, not legal advice. It does not replace the laws, regulations, or institutional requirements that apply to you.</p>
+  </div>
+</LegalPage>

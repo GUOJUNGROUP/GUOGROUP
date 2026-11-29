@@ -1,0 +1,107 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../lib/site';
+
+const title = 'Privacy Notice';
+const description =
+  'How Mingji Bio handles contact and quotation data: no advertising trackers, no sale of personal data, and direct access or deletion requests.';
+---
+<LegalPage
+  label="Privacy notice"
+  title="Privacy, without"
+  seoTitle={title}
+  accent="the fog."
+  intro="What we collect, why we hold it, and how to ask us to correct or delete it. The short version: quotation data, not advertising profiles."
+  description={description}
+  path="/privacy/"
+  updated="29 November 2026"
+>
+  <h2>1. Who is responsible</h2>
+  <p>
+    {site.legalName}, Guangzhou, Guangdong, China, is responsible for the personal information described in this
+    notice. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>2. What we collect</h2>
+  <p>We may receive and hold the following information when you contact us or request a quotation:</p>
+  <ul>
+    <li>Name, company or institution, work email, phone or WhatsApp number.</li>
+    <li>Buyer type, ship-to country or state, and delivery or customs details you provide.</li>
+    <li>Products, quantities, documentation requirements, and correspondence about an order.</li>
+    <li>Commercial records such as quotations, invoices, packing lists, and payment status.</li>
+  </ul>
+  <p>
+    The RFQ form on this site prepares a message in your own email client or WhatsApp. It does not transmit the
+    form contents to a Mingji Bio server. The information reaches us only when you choose to send the message.
+  </p>
+
+  <h2>3. Website logs and cookies</h2>
+  <p>
+    This site is a static website served through a hosting and CDN provider. The provider may process standard
+    technical logs, such as IP address, requested URL, user agent, timestamp, and security events, to deliver and
+    protect the service. We do not currently run advertising trackers, behavioural profiling scripts, or
+    third-party marketing pixels on this site.
+  </p>
+  <p>
+    The site does not set a marketing consent cookie. If analytics or other non-essential tools are introduced
+    later, this notice will be updated and appropriate consent will be obtained where required.
+  </p>
+
+  <h2>4. Why we use it</h2>
+  <ul>
+    <li>To answer product, documentation, and shipping questions.</li>
+    <li>To prepare quotations, process orders, and arrange shipment or customs documents.</li>
+    <li>To meet accounting, tax, customs, safety, and legal record-keeping requirements.</li>
+    <li>To prevent fraud, misuse, and security incidents.</li>
+  </ul>
+
+  <h2>5. Sharing</h2>
+  <p>
+    We may share limited information with service providers that help us fulfil a request — for example, freight
+    carriers, customs brokers, payment providers, or IT and email providers — where necessary for the order or the
+    operation of the business. We do not sell personal information. We may disclose information if required by law,
+    regulation, court order, or a lawful authority request.
+  </p>
+
+  <h2>6. International transfers</h2>
+  <p>
+    Mingji Bio is based in China and may correspond with buyers and service providers in other countries. Your
+    information may therefore be processed outside your country of residence. We take reasonable steps to limit
+    access to the information needed for the relevant purpose and to protect it in transit and storage.
+  </p>
+
+  <h2>7. Retention</h2>
+  <p>
+    We retain quotation and order records for as long as needed to manage the relationship and to satisfy
+    accounting, tax, customs, and legal requirements. Inquiry records that do not become orders are kept only as
+    long as useful for follow-up or dispute resolution, unless a longer period is required by law.
+  </p>
+
+  <h2>8. Your choices</h2>
+  <p>
+    You may ask us to confirm what personal information we hold about you, correct inaccurate information, or
+    delete information that we are not required to retain. You may also object to or restrict certain processing.
+    Send the request to <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to verify your identity and
+    may retain records where the law requires it.
+  </p>
+
+  <h2>9. Security</h2>
+  <p>
+    We use access controls and reasonable administrative and technical measures to protect the information we hold.
+    No method of transmission or storage is completely secure. Do not send payment card numbers, bank credentials,
+    or government identity documents by ordinary email.
+  </p>
+
+  <h2>10. Children</h2>
+  <p>
+    This site and our products are intended for business and research users, not children. We do not knowingly
+    collect personal information from children.
+  </p>
+
+  <h2>11. Changes</h2>
+  <p>
+    We may update this notice to reflect a change in our practices or the law. The effective date at the top of
+    this page will change when the notice is revised. Material changes will be communicated through the site where
+    appropriate.
+  </p>
+</LegalPage>

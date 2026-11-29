@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { categories, products, stats } from '../../data';
+import { breadcrumbSchema, itemListSchema, webpageSchema } from '../../lib/seo';
+
+const title = 'Research Peptide Catalog — 63 Compounds';
+const description =
+  'Browse 63 research peptides and 114 box formats with published USD/box pricing, abbreviations, actual content, and lot COA support. Research use only.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products' },
+];
+const schemas = [
+  webpageSchema(title, description, '/products/'),
+  breadcrumbSchema(crumbs),
+  itemListSchema('Mingji Bio research peptide catalog', products, '/products/'),
+];
+---
+<BaseLayout title={title} description={description} path="/products/" schemas={schemas}>
+  <PageHero
+    eyebrow="Full catalog · 63 compounds"
+    title="The working catalog."
+    accent="Open pricing."
+    intro="Every compound, every box format, every published list price. Search by product, code, or pack size; open any product for actual content, documentation, and quote links."
+    crumbs={crumbs}
+    compact
+  >
+    <div class="catalog-hero__stats" aria-label="Catalog totals">
+      <div class="catalog-hero__stat"><strong>{stats.products}</strong><span>Compounds</span></div>
+      <div class="catalog-hero__stat"><strong>{stats.offers}</strong><span>Box formats</span></div>
+      <div class="catalog-hero__stat"><strong>≥{stats.purity}%</strong><span>HPLC spec</span></div>
+    </div>
+  </PageHero>
+
+  <section class="catalog-section" data-catalog>
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="catalog-toolbar__top">
+          <form class="search-field" role="search" action="/products/" method="get">
+            <Icon name="search" size={17} />
+            <label class="sr-only" for="catalog-search">Search products by name, code, or pack size</label>
+            <input
+              id="catalog-search"
+              type="search"
+              name="q"
+              placeholder="Search name, code, or pack size"
+              autocomplete="off"
+              data-catalog-search
+            />
+            <button class="search-field__clear" type="button" aria-label="Clear search" data-search-clear hidden>
+              <Icon name="close" size={15} />
+            </button>
+          </form>
+          <div class="catalog-sort">
+            <label for="catalog-sort">Sort</label>
+            <select id="catalog-sort" data-catalog-sort>
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-chips" aria-label="Filter by category">
+          <button class="filter-chip is-active" type="button" data-category-filter="all" aria-pressed="true">
+            All <span>{products.length}</span>
+          </button>
+          {categories.map((category) => (
+            <button class="filter-chip" type="button" data-category-filter={category.slug} aria-pressed="false">
+              {category.short} <span>{category.productCount}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="catalog-status">
+        <p class="catalog-count">
+          Showing <strong data-catalog-visible>{products.length}</strong> of <strong data-catalog-total>{products.length}</strong> products
+          <span class="sr-only" role="status" aria-live="polite" data-catalog-status>{products.length} of {products.length} products shown</span>
+        </p>
+        <button class="catalog-reset" type="button" data-catalog-reset>Reset filters</button>
+      </div>
+
+      <h2 class="sr-only">All research products</h2>
+      <div class="product-grid" data-catalog-grid>
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+
+      <div class="catalog-empty" data-catalog-empty>
+        <h2>No products match that search.</h2>
+        <p>Try a compound name, abbreviation code, or pack size such as “RT”, “10 mg”, or “BPC”.</p>
+        <button class="btn btn--ink" type="button" data-catalog-reset>Clear filters</button>
+      </div>
+
+      <div class="catalog-note">
+        <strong>How to read the catalog.</strong> Each product page lists the box configuration, abbreviation code,
+        measured actual content, and USD list price. Prices are per box on the published 1.5× basis and exclude
+        freight, duties, and any special handling. Duplicate quotation lines are retained and labelled rather than
+        silently removed. All material is for laboratory research use only.
+      </div>
+    </div>
+  </section>
+</BaseLayout>

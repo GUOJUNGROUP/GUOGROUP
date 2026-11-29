@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site, qualityPoints } from '../lib/site';
+import { breadcrumbSchema, faqSchema, webpageSchema } from '../lib/seo';
+
+const title = 'COA & Quality Control — Research Peptides';
+const description =
+  'How Mingji Bio documents research peptides: lot-specific COA, HPLC purity, actual content, identity checks, and procurement traceability. Research use only.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Quality & COA' },
+];
+const faqs = [
+  {
+    q: 'What is included in a Mingji Bio COA?',
+    a: 'The available lot COA is structured around compound identity, lot number, appearance, HPLC purity, and actual content where reported. The exact fields depend on the product and the supplier lot. A COA is a lot-level record, not a certificate for every future production run.',
+  },
+  {
+    q: 'Does every lot have independent third-party testing?',
+    a: 'Not necessarily. The standard documentation package is based on the supplier’s raw-material inspection report and lot COA. If your protocol requires an independent laboratory, a specific method, or a designated testing provider, include that requirement in the RFQ so feasibility and cost can be confirmed.',
+  },
+  {
+    q: 'Why is actual content different from the label strength?',
+    a: 'Actual content reflects the measured peptide or material content in the lot and can be influenced by fill weight, residual moisture, counter-ions, and the analytical method. It is not the same as vial fill weight. The catalog shows both label strength and reported actual content so the difference is visible.',
+  },
+  {
+    q: 'Can I reserve a specific lot before ordering?',
+    a: 'Lot allocation is confirmed with the written quotation. We do not guarantee a specific lot until availability, payment terms, and the order are confirmed. If your study requires a specific lot or a retained sample, state that requirement in the RFQ.',
+  },
+  {
+    q: 'What if the COA does not match the received material?',
+    a: 'Contact us within seven days of delivery with the order number, SKU, lot number, photographs, and the analytical concern. Keep the material and packaging intact and do not use it. We will review the record against the shipped lot and respond with the available resolution options.',
+  },
+];
+const schemas = [
+  webpageSchema(title, description, '/coa-and-qc/'),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+];
+---
+<BaseLayout title={title} description={description} path="/coa-and-qc/" schemas={schemas}>
+  <PageHero
+    eyebrow="Quality & documentation"
+    title="Quality is a record,"
+    accent="not a badge."
+    intro="A COA is useful only when it belongs to the material in the box. This page explains what we document, what we do not claim, and how to verify a lot before your experiment."
+    crumbs={crumbs}
+  >
+    <div class="quality-page-hero__seal">
+      <Icon name="shield" size={20} />
+      <span><strong>≥99% HPLC</strong> catalog release specification<br />Lot COA matched to SKU and shipment</span>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>The documentation set</p>
+          <h2>Four records, <em>one lot.</em></h2>
+          <p class="section-heading__intro">
+            The goal is reconciliation: the quotation, the vial label, the COA, and the commercial invoice should
+            point to the same material.
+          </p>
+        </div>
+      </div>
+      <div class="quality-doc-grid">
+        <div class="quality-doc">
+          <span class="quality-doc__meta">Record 01</span>
+          <span class="quality-doc__icon"><Icon name="file" size={18} /></span>
+          <h3>Lot COA</h3>
+          <p>Compound identity, lot reference, appearance, analytical results, and the date of the record.</p>
+        </div>
+        <div class="quality-doc">
+          <span class="quality-doc__meta">Record 02</span>
+          <span class="quality-doc__icon"><Icon name="molecule" size={18} /></span>
+          <h3>Identity</h3>
+          <p>Material identity is checked against the catalog compound and the supporting analytical record.</p>
+        </div>
+        <div class="quality-doc">
+          <span class="quality-doc__meta">Record 03</span>
+          <span class="quality-doc__icon"><Icon name="metabolic" size={18} /></span>
+          <h3>HPLC purity</h3>
+          <p>Catalog release specification is ≥99% by HPLC. Review the chromatogram and method details in the lot record.</p>
+        </div>
+        <div class="quality-doc">
+          <span class="quality-doc__meta">Record 04</span>
+          <span class="quality-doc__icon"><Icon name="package" size={18} /></span>
+          <h3>Actual content</h3>
+          <p>Reported content per vial is disclosed separately from label strength, where available for the lot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Release path</p>
+          <h2>From lot record to <em>shipment.</em></h2>
+        </div>
+      </div>
+      <div class="quality-process">
+        {qualityPoints.map((point) => (
+          <div class="quality-process__item">
+            <span class="quality-process__n">{point.n}</span>
+            <h3>{point.title}</h3>
+            <p>{point.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="coa-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>How to request</p>
+          <h2>Ask for the lot, <em>not just the PDF.</em></h2>
+          <p class="coa-copy">
+            Send the product name, catalog code, pack format, and order or quotation number if you have one. We will
+            match the request to the available lot record. If you are evaluating before an order, ask for a
+            representative COA and state that it is for evaluation.
+          </p>
+          <div class="coa-actions">
+            <a class="btn btn--ink" href={`mailto:${site.email}?subject=${encodeURIComponent('COA request — product / lot')}`}>Email a COA request <Icon name="mail" size={16} /></a>
+            <a class="btn btn--outline" href={site.whatsappUrl} target="_blank" rel="noopener">WhatsApp the desk <Icon name="whatsapp" size={16} /></a>
+          </div>
+        </div>
+        <div class="coa-table-card">
+          <p class="coa-table-card__label">Typical fields to verify</p>
+          <table>
+            <tbody>
+              <tr><th>Product / code</th><td>Compound name and catalog abbreviation</td></tr>
+              <tr><th>Lot number</th><td>Matches the vial label and invoice</td></tr>
+              <tr><th>Identity</th><td>Analytical method and result</td></tr>
+              <tr><th>Purity</th><td>HPLC result and method details</td></tr>
+              <tr><th>Actual content</th><td>Reported value per vial, with basis</td></tr>
+              <tr><th>Appearance</th><td>Observed physical description</td></tr>
+              <tr><th>Date</th><td>Record date and retest context if stated</td></tr>
+            </tbody>
+          </table>
+          <p class="coa-table-card__note">Fields vary by product and lot. The COA you receive governs; this table is a review checklist, not a guarantee of a specific format.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="limits-grid">
+        <div class="limits-copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>What we do not claim</p>
+          <h2>Clear limits make a <em>credible record.</em></h2>
+          <p>
+            Research supply is not a regulated finished-drug supply chain. We do not present a COA as proof of
+            safety, efficacy, sterility, or fitness for human use.
+          </p>
+        </div>
+        <ul class="limits-list">
+          <li><Icon name="close" size={13} /><div><strong>Not FDA-approved.</strong> These are research materials, not drugs, biologics, supplements, cosmetics, or devices.</div></li>
+          <li><Icon name="close" size={13} /><div><strong>Not a human-use certificate.</strong> No COA on this site authorises human or veterinary administration, dosing, or clinical use.</div></li>
+          <li><Icon name="close" size={13} /><div><strong>Not every lot is independently tested.</strong> Third-party testing is a separate scope and is quoted when required.</div></li>
+          <li><Icon name="close" size={13} /><div><strong>Not a guarantee of future lots.</strong> Analytical results apply to the lot identified on the COA, not to an open-ended production run.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>COA questions</p>
+          <h2>Before you rely on it.</h2>
+        </div>
+      </div>
+      <FaqList items={faqs} openFirst />
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Documentation request"
+    title="Ask a specific"
+    accent="quality question."
+    body="Send the SKU, pack format and the analytical or documentation requirement. We will confirm what is available for the current lot before you order."
+    primaryLabel="Request a COA"
+    primaryHref="/bulk-b2b/#rfq"
+    secondaryLabel="Email the quality desk"
+    secondaryHref={`mailto:${site.email}`}
+  />
+</BaseLayout>

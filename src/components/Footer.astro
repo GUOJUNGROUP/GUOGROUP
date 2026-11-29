@@ -1,0 +1,60 @@
+---
+import { site, footerLinks, complianceLong } from '../lib/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <Logo light />
+        <p class="footer-brand__line">
+          Research-grade peptides and laboratory materials, supplied with transparent USD pricing and lot-level documentation.
+        </p>
+        <div class="footer-contact">
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={16} />{site.email}</a>
+          <a href={site.whatsappUrl} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />{site.phoneDisplay}</a>
+          <span><Icon name="globe" size={16} />{site.location}</span>
+          <span><Icon name="clock" size={16} />{site.hours}</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h2>Catalog</h2>
+        {footerLinks.catalog.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        {footerLinks.company.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+      <div class="footer-col">
+        <h2>Support</h2>
+        {footerLinks.support.map((link) => <a href={link.href}>{link.label}</a>)}
+      </div>
+    </div>
+
+    <div class="footer-quote">
+      <p class="footer-quote__eyebrow">Have a SKU list?</p>
+      <div class="footer-quote__row">
+        <p>Send quantities and destination. We will return a line-item quotation with lot documentation.</p>
+        <a class="btn btn--lime" href="/bulk-b2b/">Start an RFQ <Icon name="arrow-up-right" size={16} /></a>
+      </div>
+    </div>
+
+    <div class="footer-compliance">
+      <div class="footer-compliance__label"><Icon name="alert" size={16} /> Research-use notice</div>
+      <p>{complianceLong}</p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.legalName.replace(/\.$/, '')}. All rights reserved.</p>
+      <p class="footer-bottom__meta">
+        <span>Catalog v1.0</span>
+        <span>Prices in USD · per box</span>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </p>
+    </div>
+  </div>
+</footer>

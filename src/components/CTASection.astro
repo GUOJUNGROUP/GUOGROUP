@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  body: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  tone?: 'lime' | 'dark';
+}
+const {
+  eyebrow = 'Next step',
+  title,
+  accent,
+  body,
+  primaryHref = '/bulk-b2b/',
+  primaryLabel = 'Request a quotation',
+  secondaryHref = site.whatsappUrl,
+  secondaryLabel = 'Message on WhatsApp',
+  tone = 'lime',
+} = Astro.props;
+---
+<section class:list={['cta-section', `cta-section--${tone}`]}>
+  <div class="container">
+    <div class="cta-panel">
+      <div class="cta-panel__copy">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>{eyebrow}</p>
+        <h2>{title}{accent && <> <em>{accent}</em></>}</h2>
+        <p>{body}</p>
+      </div>
+      <div class="cta-panel__actions">
+        <a class="btn btn--ink" href={primaryHref}>{primaryLabel}<Icon name="arrow-up-right" size={16} /></a>
+        <a class="btn btn--outline" href={secondaryHref} target={secondaryHref.startsWith('http') ? '_blank' : undefined} rel={secondaryHref.startsWith('http') ? 'noopener' : undefined}>
+          {secondaryLabel}<Icon name="whatsapp" size={16} />
+        </a>
+        <p class="cta-panel__note">Direct line · {site.phoneDisplay} · {site.email}</p>
+      </div>
+      <div class="cta-panel__mark" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-opacity=".18"/>
+          <circle cx="100" cy="100" r="54" stroke="currentColor" stroke-opacity=".14"/>
+          <path d="M100 22v156M22 100h156M45 45l110 110M155 45 45 155" stroke="currentColor" stroke-opacity=".09"/>
+          <circle cx="100" cy="100" r="6" fill="currentColor" fill-opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

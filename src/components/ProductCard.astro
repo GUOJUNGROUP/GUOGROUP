@@ -1,0 +1,73 @@
+---
+import type { Product } from '../data/types';
+import { formatPrice } from '../lib/format';
+import Icon from './Icon.astro';
+import VialArt from './VialArt.astro';
+
+interface Props {
+  product: Product;
+  compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { product, compact = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const accentByCategory: Record<string, string> = {
+  'metabolic-incretin': 'lime',
+  'repair-immune': 'coral',
+  'mitochondrial-longevity': 'amber',
+  'growth-hormone-igf': 'sage',
+  'neuro-melanocortin': 'violet',
+  'skin-hair-aesthetic': 'rose',
+  'peptide-blends': 'lime',
+  'vitamins-specialty': 'amber',
+  'lab-supplies': 'sage',
+};
+const tone = accentByCategory[product.category] ?? 'lime';
+const searchText = [
+  product.name,
+  product.abbr,
+  product.abbrDisplay,
+  product.categoryName,
+  product.klass,
+  product.tagline,
+  ...product.aliases,
+  ...product.offers.map((o) => `${o.code} ${o.rawSpec} ${o.packLabel}`),
+].join(' ');
+---
+<article
+  class:list={['product-card', { 'product-card--compact': compact }]}
+  data-product-card
+  data-name={product.name}
+  data-codes={product.abbrDisplay}
+  data-category={product.category}
+  data-specs={product.specSummary}
+  data-price={product.priceFrom}
+  data-search={searchText}
+>
+  <a href={`/products/${product.slug}/`} class="product-card__link">
+    <div class:list={['product-card__visual', `tone-${tone}`]}>
+      <span class="product-card__code">{product.abbrDisplay}</span>
+      <span class="product-card__status">Research use</span>
+      <VialArt
+        name={product.name}
+        label={product.abbr}
+        seed={product.slug}
+        tone={tone}
+        size="sm"
+        class="product-card__vial"
+      />
+      <span class="product-card__count">{product.offerCount} {product.offerCount === 1 ? 'format' : 'formats'}</span>
+    </div>
+    <div class="product-card__body">
+      <div class="product-card__head">
+        <Heading>{product.name}</Heading>
+        <span class="product-card__arrow" aria-hidden="true"><Icon name="arrow-up-right" size={18} /></span>
+      </div>
+      <p class="product-card__tagline">{product.tagline}</p>
+      <div class="product-card__meta">
+        <span class="product-card__price">from <strong>{formatPrice(product.priceFrom)}</strong><small>/box</small></span>
+        <span class="product-card__cat">{product.categoryShort}</span>
+      </div>
+    </div>
+  </a>
+</article>

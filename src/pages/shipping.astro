@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema, faqSchema, webpageSchema } from '../lib/seo';
+
+const title = 'Shipping & Handling — Research Peptide Orders';
+const description =
+  'How Mingji Bio quotes and dispatches research peptide orders: packing, lot documents, US freight, customs, temperature, and delivery issues.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Shipping & handling' },
+];
+const faqs = [
+  {
+    q: 'How long does delivery to the United States take?',
+    a: 'Transit time depends on the freight service, destination, customs processing, and any documentation review. We confirm the available service level and dispatch window in the written quotation. We do not guarantee a door-to-door delivery date.',
+  },
+  {
+    q: 'Is freight included in the list price?',
+    a: 'No. List prices are USD per box for the product only. Freight, insurance, duties, taxes, customs brokerage, and any special handling are quoted separately based on the destination and service level.',
+  },
+  {
+    q: 'Who is responsible for US customs clearance?',
+    a: 'The importer of record is responsible for customs clearance, duties, taxes, and import compliance. Mingji Bio provides commercial documents and product information to support the shipment, but cannot guarantee a customs decision.',
+  },
+  {
+    q: 'Do you offer temperature-controlled shipping?',
+    a: 'Temperature-control requirements depend on the product, lot, route, and season. State the requirement in the RFQ. If a temperature-controlled option is available, it will be quoted separately with the carrier and packaging scope.',
+  },
+  {
+    q: 'What should I do if a package arrives damaged?',
+    a: 'Photograph the outer packaging and the contents before opening further, keep the material and packaging intact, and contact us within seven days of delivery with the order number, SKU, lot, and photographs. Do not use damaged material.',
+  },
+];
+const schemas = [
+  webpageSchema(title, description, '/shipping/'),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+];
+---
+<BaseLayout title={title} description={description} path="/shipping/" schemas={schemas}>
+  <PageHero
+    eyebrow="Shipping & handling"
+    title="The route is part of"
+    accent="the record."
+    intro="Research material does not move like ordinary e-commerce. Packing, lot identity, commercial documents, customs, and temperature requirements are quoted with the order."
+    crumbs={crumbs}
+  >
+    <div class="quality-page-hero__seal">
+      <Icon name="package" size={20} />
+      <span><strong>Quoted per destination</strong>Freight · duties · documents · handling<br />Dispatch confirmed in writing</span>
+    </div>
+  </PageHero>
+
+  <section class="prose-section">
+    <div class="container">
+      <div class="prose-layout">
+        <aside class="prose-aside">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Shipping policy</p>
+          <h2>Before it ships.</h2>
+          <p>This page explains the standard commercial and documentation position. The quotation and proforma invoice for your order control if they differ.</p>
+          <div class="rfq-aside__contacts" style="margin-top:24px;">
+            <div class="rfq-aside__contact"><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div class="rfq-aside__contact"><span>WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a></div>
+          </div>
+        </aside>
+        <div class="prose">
+          <h2>Dispatch is quoted, not assumed</h2>
+          <p>
+            The catalog shows list prices, not live stock or guaranteed dispatch dates. After an RFQ, we confirm the
+            available lot, packing configuration, documentation, freight service, and dispatch window in writing.
+            Payment terms and quotation validity are stated on the proforma invoice.
+          </p>
+          <p>
+            Dispatch timing can be affected by stock allocation, documentation review, carrier cut-offs, public
+            holidays, and destination requirements. An estimated date is not a guarantee of delivery.
+          </p>
+
+          <h2>What is prepared with the order</h2>
+          <ul>
+            <li>A line-item quotation identifying the SKU, pack format, quantity, and USD price basis.</li>
+            <li>The available lot-specific COA for the material being allocated.</li>
+            <li>A commercial invoice and packing list aligned to the order and lot.</li>
+            <li>Carrier and tracking information once the shipment is booked.</li>
+            <li>Any separately agreed certificate, test, or labelling document.</li>
+          </ul>
+          <div class="callout">
+            <p><strong>Check the lot before you open the vial.</strong> Confirm that the product name, catalog code, lot number, and pack count match your order and the COA. If anything does not reconcile, stop and contact us.</p>
+          </div>
+
+          <h2>US import and customs</h2>
+          <p>
+            The buyer is the importer of record unless a different arrangement is confirmed in writing. The importer
+            is responsible for classifying the goods, paying duties and taxes, maintaining any required permits or
+            licences, and ensuring that the import and intended research use are lawful.
+          </p>
+          <p>
+            Mingji Bio provides commercial documents and product information to support the shipment. We do not
+            control customs processing and cannot guarantee that a shipment will be admitted. If a shipment is held,
+            refused, or destroyed by an authority, the resolution depends on the applicable law, carrier terms, and
+            the specific order documents.
+          </p>
+
+          <h2>Temperature and handling</h2>
+          <p>
+            Most catalog peptides are supplied as lyophilized powder and should be stored sealed at -20 °C,
+            protected from light, unless the lot COA says otherwise. Liquid and specialty formulations may require
+            2–8 °C storage. Temperature-controlled freight is available only when confirmed in the quotation.
+          </p>
+          <p>
+            Upon receipt, inspect the packaging, record the condition, and move the material to the storage condition
+            stated on the label and COA. Follow your institution’s SOP for handling, reconstitution, and waste.
+          </p>
+
+          <h2>Address, broker, and delivery issues</h2>
+          <p>
+            Provide a complete commercial address, contact name, phone number, and any broker or delivery
+            instructions before booking. Address corrections, rerouting, storage, or return-to-sender charges are the
+            buyer’s responsibility unless the error was ours.
+          </p>
+          <p>
+            Report visible damage, shortage, or a documentation discrepancy within seven days of delivery. Include
+            photographs, the order number, SKU, and lot number. Keep the packaging and material intact; do not use
+            compromised material. Returns require written authorisation.
+          </p>
+
+          <h2>What we do not guarantee</h2>
+          <p>
+            We do not guarantee customs clearance, a specific delivery date, or fitness for a particular research or
+            commercial purpose. We do not ship for human or veterinary administration. The buyer remains responsible
+            for the lawful and safe use of the material.
+          </p>
+        </div>
+      </div>
+
+      <div style="max-width:850px;margin-top:60px;">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Shipping questions</p>
+        <h2 style="font-size:clamp(2rem,3.4vw,3rem);line-height:1;">Before you approve freight.</h2>
+        <div style="margin-top:24px;">
+          <FaqList items={faqs} openFirst />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Shipping quote"
+    title="Send the destination"
+    accent="with the SKU."
+    body="Freight cannot be quoted responsibly without the route. Include the country/state, quantity, and any temperature or documentation requirement."
+    primaryLabel="Request a delivered quote"
+    secondaryLabel="Ask a shipping question"
+  />
+</BaseLayout>

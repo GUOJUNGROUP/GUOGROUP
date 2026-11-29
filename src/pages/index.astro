@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import VialArt from '../components/VialArt.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqList from '../components/FaqList.astro';
+import CTASection from '../components/CTASection.astro';
+import { categories, featuredProducts, getProduct, stats } from '../data';
+import { homeFaqs } from '../data/faq';
+import { qualityPoints } from '../lib/site';
+import { formatPrice } from '../lib/format';
+import { faqSchema, itemListSchema, webpageSchema } from '../lib/seo';
+
+const heroProduct = getProduct('retatrutide');
+const heroOffer = heroProduct.offers.find((offer) => offer.packLabel.startsWith('10 mg')) ?? heroProduct.offers[0];
+
+const title = 'Research Peptides & Lab Materials | Mingji Bio';
+const description =
+  'US-focused B2B supply of 63 research peptides and 114 box formats. Published USD pricing, actual content, lot COA support, and direct quotes from Guangzhou.';
+
+const schemas = [
+  webpageSchema(title, description, '/'),
+  faqSchema(homeFaqs),
+  itemListSchema('Featured research peptides', featuredProducts, '/products/'),
+];
+---
+<BaseLayout title={title} description={description} path="/" schemas={schemas}>
+  <section class="home-hero">
+    <div class="container home-hero__inner">
+      <div class="home-hero__grid">
+        <div class="home-hero__copy">
+          <p class="home-hero__kicker">
+            <span aria-hidden="true"></span>
+            Guangzhou → United States · B2B research supply
+          </p>
+          <h1>Research-grade peptides, <em>without the black box.</em></h1>
+          <p class="home-hero__desc">
+            A 114-SKU catalog with published USD/box pricing, disclosed actual content, and lot-specific COA
+            support — built for US laboratories, distributors, and serious research buyers.
+          </p>
+          <div class="home-hero__actions">
+            <a class="btn btn--lime btn--lg" href="/products/">
+              Browse the catalog
+              <Icon name="arrow-up-right" size={17} />
+            </a>
+            <a class="btn btn--outline btn--lg" href="/bulk-b2b/" style="color: var(--paper); border-color: rgba(244,240,229,.32);">
+              Request a bulk quote
+              <Icon name="arrow-right" size={17} />
+            </a>
+          </div>
+          <div class="home-hero__metrics" aria-label="Catalog at a glance">
+            <div class="home-metric">
+              <strong>{stats.products}</strong>
+              <span>Research compounds</span>
+            </div>
+            <div class="home-metric">
+              <strong>{stats.offers}</strong>
+              <span>Box configurations</span>
+            </div>
+            <div class="home-metric">
+              <strong>{stats.purity}%</strong>
+              <span>HPLC release spec</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-hero__visual">
+          <div class="hero-stamp" aria-hidden="true">
+            <div>
+              <strong>≥99%</strong>
+              HPLC release<br />specification
+            </div>
+          </div>
+          <div class="hero-dossier">
+            <div class="hero-dossier__head">
+              <span>Lot dossier / MJ-RT-010</span>
+              <span>Research use</span>
+            </div>
+            <div class="hero-dossier__body">
+              <div class="hero-dossier__text">
+                <span class="hero-dossier__abbr">RT · {heroOffer.packLabel}</span>
+                <h2>Retatrutide<br /><em>10 mg.</em></h2>
+                <p class="hero-dossier__desc">
+                  Triple GIP / GLP-1 / glucagon receptor agonist peptide. Lot COA and measured content supplied on request.
+                </p>
+              </div>
+              <div class="hero-dossier__vial">
+                <VialArt name="Retatrutide" label="RT" seed="hero-reta" tone="lime" size="md" />
+              </div>
+            </div>
+            <div class="hero-dossier__stats">
+              <div class="hero-dossier__stat">
+                <span>Actual content</span>
+                <strong>{heroOffer.actualContent}</strong>
+              </div>
+              <div class="hero-dossier__stat">
+                <span>Vials / box</span>
+                <strong>{heroOffer.vialCount}</strong>
+              </div>
+              <div class="hero-dossier__stat">
+                <span>Documentation</span>
+                <strong>COA on request</strong>
+              </div>
+            </div>
+            <div class="hero-dossier__price">
+              <span>List price · 1.5× USD/box</span>
+              <strong>{formatPrice(heroOffer.price)}<small> / box</small></strong>
+            </div>
+          </div>
+          <div class="hero-floating-note">
+            <strong>Direct factory desk</strong>
+            No marketplace layer. Quote, lot allocation and documents are handled by our export team.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Supply commitments">
+    <div class="container">
+      <div class="trust-strip__grid">
+        <div class="trust-item">
+          <span class="trust-item__icon"><Icon name="file" size={16} /></span>
+          <div><strong>Lot-specific COA</strong><span>Identity · HPLC · actual content</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon"><Icon name="card" size={16} /></span>
+          <div><strong>Published USD/box</strong><span>Transparent 1.5× list basis</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon"><Icon name="globe" size={16} /></span>
+          <div><strong>US B2B support</strong><span>RFQ · export docs · freight</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-item__icon"><Icon name="package" size={16} /></span>
+          <div><strong>Direct from Guangzhou</strong><span>Factory-to-buyer communication</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="reveal">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>The catalog</p>
+          <h2 class="intro-display">A peptide catalog built for <em>due diligence.</em></h2>
+        </div>
+        <div class="intro-side reveal">
+          <p>
+            Most catalogs stop at a compound name and a number. Mingji Bio publishes the full box configuration,
+            the measured actual content, the USD list price, and the documentation path — so your procurement
+            team can review the material before it ships.
+          </p>
+          <p>
+            The catalog is organised around research context, not marketing claims. Every product page states
+            what the compound is studied as, how the box is packed, what the COA covers, and how to request the
+            current lot. All material is for laboratory research use only.
+          </p>
+          <div class="intro-stats">
+            <div class="intro-stat">
+              <strong>{categories.length}</strong>
+              <span>Research categories</span>
+            </div>
+            <div class="intro-stat">
+              <strong>{stats.offers}</strong>
+              <span>Quoted box formats</span>
+            </div>
+            <div class="intro-stat">
+              <strong>1.5×</strong>
+              <span>Published price basis</span>
+            </div>
+          </div>
+          <p style="margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7;">
+            Need a line-item quotation for a specific program? <a href="/bulk-b2b/" style="color:var(--ink);">Send your SKU list →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2" style="padding-top:0;">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Browse by research area"
+        title="Nine categories. One"
+        accent="documentation standard."
+        intro="From incretin pharmacology to reconstitution supplies, each category is structured for fast technical review and clean procurement."
+        actionHref="/categories/"
+        actionLabel="View all categories"
+      />
+      <div class="category-grid">
+        {categories.map((category, index) => <CategoryCard category={category} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Selected catalog"
+        title="The compounds buyers ask for"
+        accent="first."
+        intro="Representative SKUs across metabolic, repair, longevity, growth, and skin research. Prices shown are the lowest listed box price for each compound."
+        actionHref="/products/"
+        actionLabel="Open full catalog"
+      />
+      <div class="product-grid">
+        {featuredProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="catalog-note">
+        <strong>Catalog transparency note.</strong> Prices are USD per box on the published 1.5× basis and cover the
+        product only. Pack counts, actual content and duplicate quotation lines are shown exactly as catalogued.
+        Freight, duties, and volume terms are confirmed in a written quotation.
+      </div>
+    </div>
+  </section>
+
+  <section class="section quality-section">
+    <div class="container">
+      <div class="quality-grid">
+        <div class="quality-copy reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line" aria-hidden="true"></span>Quality & documentation</p>
+          <h2>Your procurement team gets a paper trail, <em>not a promise.</em></h2>
+          <p>
+            The documentation package is built around one principle: the material, the lot, and the paperwork
+            should reconcile. Review the process before you request a quote.
+          </p>
+          <a class="btn btn--lime" href="/coa-and-qc/">How quality works <Icon name="arrow-up-right" size={16} /></a>
+        </div>
+        <div class="quality-steps">
+          {qualityPoints.map((point) => (
+            <div class="quality-step">
+              <span class="quality-step__n">{point.n}</span>
+              <div>
+                <h3>{point.title}</h3>
+                <p>{point.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style="margin-top:48px;padding-top:24px;border-top:1px solid var(--line-light);display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center;">
+        <p style="max-width:650px;color:rgba(244,240,229,.44);font-size:10px;line-height:1.7;">
+          Release specification is ≥99% by HPLC. Purity is a lot-level analytical result, not a claim that every
+          future lot will produce an identical chromatogram. Confirm the lot COA before experimental use.
+        </p>
+        <a class="text-link text-link--light" href="/data/products.json">Open the JSON data layer <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section answer-section">
+    <div class="container">
+      <div class="answer-grid">
+        <div class="answer-aside reveal">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Straight answers</p>
+          <h2>Questions that deserve a <em>real answer.</em></h2>
+          <p>
+            Pricing, purity, documentation and US supply — answered without a sales call. This block is written as
+            a concise reference for research and procurement teams.
+          </p>
+          <span class="answer-aside__meta"><span aria-hidden="true"></span>Reviewed 29 Nov 2026 · Mingji Bio</span>
+        </div>
+        <FaqList items={homeFaqs} openFirst />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background:var(--white);">
+    <div class="container">
+      <SectionHeading
+        eyebrow="How a quote works"
+        title="From SKU list to"
+        accent="shipping documents."
+        intro="No cart, no blind checkout. Research supply is quoted with the lot and route attached."
+      />
+      <div class="process-strip">
+        <div class="process-step">
+          <span class="process-step__n">01</span>
+          <h3>Send the SKU list</h3>
+          <p>Include catalog codes, pack formats, quantities, and destination. The RFQ form prepares an email or WhatsApp message.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__n">02</span>
+          <h3>Review lot documents</h3>
+          <p>We confirm stock, current lot, actual content, COA availability, packing, freight, duties, and payment terms.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__n">03</span>
+          <h3>Approve and dispatch</h3>
+          <p>The proforma, commercial invoice, packing list, and lot COA are aligned. Dispatch timing is confirmed in writing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="B2B & bulk supply"
+    title="Buying for a program,"
+    accent="not a single bench?"
+    body="Send quantities across one or more SKUs. We will return a line-item quotation with lot documentation, consolidated freight, and clear commercial terms."
+    primaryLabel="Build a multi-SKU RFQ"
+    secondaryLabel="Talk to the export desk"
+  />
+</BaseLayout>

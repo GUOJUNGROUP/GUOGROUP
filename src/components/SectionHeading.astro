@@ -1,0 +1,40 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  intro?: string;
+  align?: 'left' | 'center';
+  actionHref?: string;
+  actionLabel?: string;
+  level?: 'h1' | 'h2';
+  id?: string;
+}
+const {
+  eyebrow,
+  title,
+  accent,
+  intro,
+  align = 'left',
+  actionHref,
+  actionLabel,
+  level = 'h2',
+  id,
+} = Astro.props;
+const Heading = level;
+---
+<div class:list={['section-heading', `section-heading--${align}`]}>
+  <div class="section-heading__main">
+    {eyebrow && <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>{eyebrow}</p>}
+    <Heading id={id}>
+      {title}{accent && <> <em>{accent}</em></>}
+    </Heading>
+    {intro && <p class="section-heading__intro">{intro}</p>}
+  </div>
+  {actionHref && actionLabel && (
+    <a class="text-link section-heading__action" href={actionHref}>
+      {actionLabel}
+      <span class="text-link__arrow" aria-hidden="true">↗</span>
+    </a>
+  )}
+</div>

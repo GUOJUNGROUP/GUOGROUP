@@ -1,0 +1,64 @@
+name: Verify catalog and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate catalog invariants
+        run: pnpm test
+
+      - name: Astro type check
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Verify generated SEO surface
+        run: |
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
+          test -f dist/llms.txt
+          test -f dist/llms-full.txt
+          grep -q "OAI-SearchBot" dist/robots.txt
+          grep -q "llms-full.txt" dist/llms.txt
+          node -e "const fs=require('fs'); const s=fs.readFileSync('dist/sitemap.xml','utf8'); const n=(s.match(/<url>/g)||[]).length; if(n !== 89) { console.error('Unexpected sitemap URL count', n); process.exit(1); } console.log('Sitemap URLs:', n);"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mingji-dist
+          path: dist
+          retention-days: 14

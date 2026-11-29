@@ -1,0 +1,1671 @@
+{
+  "errors": [],
+  "pages": {
+    "/": {
+      "statusText": "complete",
+      "title": "Research Peptides & Lab Materials | Mingji Bio",
+      "titleLength": 46,
+      "descriptionLength": 156,
+      "canonical": "https://mingji.com/",
+      "h1Count": 1,
+      "h1": [
+        "Research-grade peptides, without the black box."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "FAQPage",
+        "ItemList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/categories/metabolic-incretin/",
+        "/categories/repair-immune/",
+        "/categories/mitochondrial-longevity/",
+        "/categories/growth-hormone-igf/",
+        "/categories/neuro-melanocortin/",
+        "/categories/skin-hair-aesthetic/",
+        "/categories/peptide-blends/",
+        "/categories/vitamins-specialty/",
+        "/categories/lab-supplies/",
+        "/products/retatrutide/",
+        "/products/tirzepatide/",
+        "/products/bpc-157/",
+        "/products/tb-500/",
+        "/products/ghk-cu/",
+        "/products/nad-plus/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/products/": {
+      "statusText": "complete",
+      "title": "Research Peptide Catalog — 63 Compounds | Mingji Bio",
+      "titleLength": 52,
+      "descriptionLength": 150,
+      "canonical": "https://mingji.com/products/",
+      "h1Count": 1,
+      "h1": [
+        "The working catalog. Open pricing."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/products/retatrutide/",
+        "/products/tirzepatide/",
+        "/products/bpc-157/",
+        "/products/tb-500/",
+        "/products/ghk-cu/",
+        "/products/nad-plus/",
+        "/products/5-amino-1mq/",
+        "/products/acetic-acid/",
+        "/products/ahk-cu/",
+        "/products/aicar/",
+        "/products/aod9604/",
+        "/products/ara-290/",
+        "/products/bac-water/",
+        "/products/benzyl-alcohol/",
+        "/products/bpc-157-tb-500-10/",
+        "/products/bpc-157-tb-500-20/",
+        "/products/cagrilintide/",
+        "/products/cjc-1295-no-dac/",
+        "/products/cjc-1295-dac/",
+        "/products/cjc-1295-ipamorelin-10/",
+        "/products/cjc-1295-ipamorelin-20/",
+        "/products/dsip/",
+        "/products/epitalon/",
+        "/products/foxo4-dri/",
+        "/products/ggh/",
+        "/products/ghrp-6/",
+        "/products/glow70/",
+        "/products/glutathione/",
+        "/products/hair-skin-nails-blend/",
+        "/products/igf-1-lr3/",
+        "/products/ipamorelin/",
+        "/products/kisspeptin-10/",
+        "/products/klow80/",
+        "/products/kpv/",
+        "/products/l-carnitine/",
+        "/products/lc553/",
+        "/products/lemon-bottle/",
+        "/products/lipotropic-b12/",
+        "/products/lipotropic-fatblaster/",
+        "/products/ll-37/",
+        "/products/matrixyl/",
+        "/products/melanotan-ii/",
+        "/products/mots-c/",
+        "/products/oxytocin/",
+        "/products/pinealon/",
+        "/products/pt-141/",
+        "/products/relaxation-pm/",
+        "/products/retatrutide-cagrilintide-25/",
+        "/products/selank/",
+        "/products/semax/",
+        "/products/slu-pp-332/",
+        "/products/snap-8/",
+        "/products/ss-31/",
+        "/products/super-human-blend/",
+        "/products/tesamorelin/",
+        "/products/thymosin-alpha-1/",
+        "/products/vip/",
+        "/products/vitamin-b-complex/",
+        "/products/vitamin-b1/",
+        "/products/vitamin-b12/",
+        "/products/vitamin-b6/",
+        "/products/vitamin-c/",
+        "/products/vitamin-d2/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/products/retatrutide/": {
+      "statusText": "complete",
+      "title": "Retatrutide — Research Material & COA | Mingji Bio",
+      "titleLength": 50,
+      "descriptionLength": 142,
+      "canonical": "https://mingji.com/products/retatrutide/",
+      "h1Count": 1,
+      "h1": [
+        "Retatrutide"
+      ],
+      "jsonLdCount": 6,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "WebPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/categories/metabolic-incretin/",
+        "/bulk-b2b/?product=retatrutide&sku=RT",
+        "/products/tirzepatide/",
+        "/products/5-amino-1mq/",
+        "/products/aicar/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/products/matrixyl/": {
+      "statusText": "complete",
+      "title": "Matrixyl — Research Material & COA | Mingji Bio",
+      "titleLength": 47,
+      "descriptionLength": 144,
+      "canonical": "https://mingji.com/products/matrixyl/",
+      "h1Count": 1,
+      "h1": [
+        "Matrixyl"
+      ],
+      "jsonLdCount": 6,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "WebPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/categories/skin-hair-aesthetic/",
+        "/bulk-b2b/?product=matrixyl&sku=MX10",
+        "/products/ghk-cu/",
+        "/products/ahk-cu/",
+        "/products/snap-8/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/products/vitamin-d2/": {
+      "statusText": "complete",
+      "title": "Vitamin D2 — Research Material & COA | Mingji Bio",
+      "titleLength": 49,
+      "descriptionLength": 157,
+      "canonical": "https://mingji.com/products/vitamin-d2/",
+      "h1Count": 1,
+      "h1": [
+        "Vitamin D2 (Lab Reference)"
+      ],
+      "jsonLdCount": 6,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "WebPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/categories/vitamins-specialty/",
+        "/bulk-b2b/?product=vitamin-d2&sku=N%2FA",
+        "/products/ggh/",
+        "/products/glutathione/",
+        "/products/hair-skin-nails-blend/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/categories/": {
+      "statusText": "complete",
+      "title": "Research Peptide Categories — 9 Collections | Mingji Bio",
+      "titleLength": 56,
+      "descriptionLength": 152,
+      "canonical": "https://mingji.com/categories/",
+      "h1Count": 1,
+      "h1": [
+        "A catalog with a point of view."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/categories/metabolic-incretin/",
+        "/categories/repair-immune/",
+        "/categories/mitochondrial-longevity/",
+        "/categories/growth-hormone-igf/",
+        "/categories/neuro-melanocortin/",
+        "/categories/skin-hair-aesthetic/",
+        "/categories/peptide-blends/",
+        "/categories/vitamins-specialty/",
+        "/categories/lab-supplies/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/categories/metabolic-incretin/": {
+      "statusText": "complete",
+      "title": "Metabolic & Incretin — USD Pricing | Mingji Bio",
+      "titleLength": 47,
+      "descriptionLength": 149,
+      "canonical": "https://mingji.com/categories/metabolic-incretin/",
+      "h1Count": 1,
+      "h1": [
+        "Metabolic & Incretin Research catalog."
+      ],
+      "jsonLdCount": 7,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "WebPage",
+        "BreadcrumbList",
+        "ItemList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/products/retatrutide/",
+        "/products/tirzepatide/",
+        "/products/5-amino-1mq/",
+        "/products/aicar/",
+        "/products/aod9604/",
+        "/products/cagrilintide/",
+        "/products/slu-pp-332/",
+        "/categories/repair-immune/",
+        "/categories/mitochondrial-longevity/",
+        "/categories/growth-hormone-igf/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/categories/lab-supplies/": {
+      "statusText": "complete",
+      "title": "Reconstitution — USD Pricing | Mingji Bio",
+      "titleLength": 41,
+      "descriptionLength": 149,
+      "canonical": "https://mingji.com/categories/lab-supplies/",
+      "h1Count": 1,
+      "h1": [
+        "Reconstitution & Lab Supplies catalog."
+      ],
+      "jsonLdCount": 7,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "CollectionPage",
+        "WebPage",
+        "BreadcrumbList",
+        "ItemList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/products/acetic-acid/",
+        "/products/bac-water/",
+        "/products/benzyl-alcohol/",
+        "/categories/metabolic-incretin/",
+        "/categories/repair-immune/",
+        "/categories/mitochondrial-longevity/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/coa-and-qc/": {
+      "statusText": "complete",
+      "title": "COA & Quality Control — Research Peptides | Mingji Bio",
+      "titleLength": 54,
+      "descriptionLength": 156,
+      "canonical": "https://mingji.com/coa-and-qc/",
+      "h1Count": 1,
+      "h1": [
+        "Quality is a record, not a badge."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/bulk-b2b/#rfq",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/bulk-b2b/": {
+      "statusText": "complete",
+      "title": "Bulk & Wholesale Research Peptides — B2B RFQ | Mingji Bio",
+      "titleLength": 57,
+      "descriptionLength": 141,
+      "canonical": "https://mingji.com/bulk-b2b/",
+      "h1Count": 1,
+      "h1": [
+        "Wholesale, without the guesswork."
+      ],
+      "jsonLdCount": 6,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Service",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/privacy/",
+        "/bulk-b2b/#rfq",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/faq/": {
+      "statusText": "complete",
+      "title": "FAQ — Research Peptides, COA & US Shipping | Mingji Bio",
+      "titleLength": 55,
+      "descriptionLength": 143,
+      "canonical": "https://mingji.com/faq/",
+      "h1Count": 1,
+      "h1": [
+        "The answers page. No runaround."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/contact/",
+        "/data/products.json",
+        "/about/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/compare/": {
+      "statusText": "complete",
+      "title": "Peptide Comparisons — Class, Format & Price | Mingji Bio",
+      "titleLength": 56,
+      "descriptionLength": 119,
+      "canonical": "https://mingji.com/compare/",
+      "h1Count": 1,
+      "h1": [
+        "Different molecules. Different questions."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "ItemList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/compare/retatrutide-vs-tirzepatide/",
+        "/compare/bpc-157-vs-tb-500/",
+        "/compare/ghk-cu-vs-ahk-cu/",
+        "/compare/cjc-1295-with-dac-vs-without-dac/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/compare/retatrutide-vs-tirzepatide/": {
+      "statusText": "complete",
+      "title": "Retatrutide vs Tirzepatide — Research Comparison | Mingji Bio",
+      "titleLength": 61,
+      "descriptionLength": 152,
+      "canonical": "https://mingji.com/compare/retatrutide-vs-tirzepatide/",
+      "h1Count": 1,
+      "h1": [
+        "Retatrutide vs Tirzepatide."
+      ],
+      "jsonLdCount": 6,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "Article",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/products/retatrutide/",
+        "/products/tirzepatide/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/about/": {
+      "statusText": "complete",
+      "title": "About Mingji Bio — Guangzhou Research Supply",
+      "titleLength": 44,
+      "descriptionLength": 143,
+      "canonical": "https://mingji.com/about/",
+      "h1Count": 1,
+      "h1": [
+        "A Guangzhou supplier with a US‑facing standard."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "AboutPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/contact/",
+        "/data/products.json",
+        "/about/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/contact/": {
+      "statusText": "complete",
+      "title": "Contact Mingji Bio — B2B Research Supply Desk",
+      "titleLength": 45,
+      "descriptionLength": 148,
+      "canonical": "https://mingji.com/contact/",
+      "h1Count": 1,
+      "h1": [
+        "Talk to a human. Not a ticket queue."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "ContactPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/privacy/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/shipping/": {
+      "statusText": "complete",
+      "title": "Shipping & Handling — Research Peptide Orders | Mingji Bio",
+      "titleLength": 58,
+      "descriptionLength": 140,
+      "canonical": "https://mingji.com/shipping/",
+      "h1Count": 1,
+      "h1": [
+        "The route is part of the record."
+      ],
+      "jsonLdCount": 5,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/research-use-policy/": {
+      "statusText": "complete",
+      "title": "Research-Use Policy — Mingji Bio",
+      "titleLength": 32,
+      "descriptionLength": 143,
+      "canonical": "https://mingji.com/research-use-policy/",
+      "h1Count": 1,
+      "h1": [
+        "Research use only. No exceptions."
+      ],
+      "jsonLdCount": 4,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/shipping/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/privacy/": {
+      "statusText": "complete",
+      "title": "Privacy Notice — Mingji Bio",
+      "titleLength": 27,
+      "descriptionLength": 141,
+      "canonical": "https://mingji.com/privacy/",
+      "h1Count": 1,
+      "h1": [
+        "Privacy, without the fog."
+      ],
+      "jsonLdCount": 4,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/shipping/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/terms/": {
+      "statusText": "complete",
+      "title": "Terms of Sale — Mingji Bio",
+      "titleLength": 26,
+      "descriptionLength": 149,
+      "canonical": "https://mingji.com/terms/",
+      "h1Count": 1,
+      "h1": [
+        "The commercial frame."
+      ],
+      "jsonLdCount": 4,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite",
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/shipping/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    },
+    "/404/": {
+      "statusText": "complete",
+      "title": "Page not found | Mingji Bio",
+      "titleLength": 27,
+      "descriptionLength": 118,
+      "canonical": "https://mingji.com/404/",
+      "h1Count": 1,
+      "h1": [
+        "This page is not in the lot."
+      ],
+      "jsonLdCount": 2,
+      "jsonLdTypes": [
+        "Organization",
+        "WebSite"
+      ],
+      "jsonLdErrors": 0,
+      "overflowX": 0,
+      "imagesMissingAlt": 0,
+      "internalLinks": [
+        "/",
+        "/products/",
+        "/categories/",
+        "/coa-and-qc/",
+        "/bulk-b2b/",
+        "/compare/",
+        "/faq/",
+        "/data/products.json",
+        "/about/",
+        "/contact/",
+        "/shipping/",
+        "/research-use-policy/",
+        "/privacy/",
+        "/terms/",
+        "/sitemap.xml",
+        "/llms.txt"
+      ],
+      "httpStatus": 200
+    }
+  },
+  "axe": {
+    "/": [],
+    "/products/": [],
+    "/products/retatrutide/": [],
+    "/products/matrixyl/": [],
+    "/products/vitamin-d2/": [],
+    "/categories/": [],
+    "/categories/metabolic-incretin/": [],
+    "/categories/lab-supplies/": [],
+    "/coa-and-qc/": [],
+    "/bulk-b2b/": [],
+    "/faq/": [],
+    "/compare/": [],
+    "/compare/retatrutide-vs-tirzepatide/": [],
+    "/about/": [],
+    "/contact/": [],
+    "/shipping/": [],
+    "/research-use-policy/": [],
+    "/privacy/": [],
+    "/terms/": []
+  },
+  "links": {
+    "/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/products/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/categories/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/coa-and-qc/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/bulk-b2b/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/compare/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/faq/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/categories/metabolic-incretin/": {
+      "from": [
+        "/",
+        "/products/retatrutide/",
+        "/categories/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/categories/repair-immune/": {
+      "from": [
+        "/",
+        "/categories/",
+        "/categories/metabolic-incretin/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/categories/mitochondrial-longevity/": {
+      "from": [
+        "/",
+        "/categories/",
+        "/categories/metabolic-incretin/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/categories/growth-hormone-igf/": {
+      "from": [
+        "/",
+        "/categories/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/categories/neuro-melanocortin/": {
+      "from": [
+        "/",
+        "/categories/"
+      ],
+      "status": 200
+    },
+    "/categories/skin-hair-aesthetic/": {
+      "from": [
+        "/",
+        "/products/matrixyl/",
+        "/categories/"
+      ],
+      "status": 200
+    },
+    "/categories/peptide-blends/": {
+      "from": [
+        "/",
+        "/categories/"
+      ],
+      "status": 200
+    },
+    "/categories/vitamins-specialty/": {
+      "from": [
+        "/",
+        "/products/vitamin-d2/",
+        "/categories/"
+      ],
+      "status": 200
+    },
+    "/categories/lab-supplies/": {
+      "from": [
+        "/",
+        "/categories/"
+      ],
+      "status": 200
+    },
+    "/products/retatrutide/": {
+      "from": [
+        "/",
+        "/products/",
+        "/categories/metabolic-incretin/",
+        "/compare/retatrutide-vs-tirzepatide/"
+      ],
+      "status": 200
+    },
+    "/products/tirzepatide/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/bpc-157/": {
+      "from": [
+        "/",
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/tb-500/": {
+      "from": [
+        "/",
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/ghk-cu/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/products/nad-plus/": {
+      "from": [
+        "/",
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/data/products.json": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/about/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/contact/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/shipping/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/research-use-policy/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/privacy/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/terms/": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/sitemap.xml": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/llms.txt": {
+      "from": [
+        "/",
+        "/products/",
+        "/products/retatrutide/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/products/5-amino-1mq/": {
+      "from": [
+        "/products/",
+        "/products/retatrutide/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/acetic-acid/": {
+      "from": [
+        "/products/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/products/ahk-cu/": {
+      "from": [
+        "/products/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/products/aicar/": {
+      "from": [
+        "/products/",
+        "/products/retatrutide/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/aod9604/": {
+      "from": [
+        "/products/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/ara-290/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/bac-water/": {
+      "from": [
+        "/products/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/products/benzyl-alcohol/": {
+      "from": [
+        "/products/",
+        "/categories/lab-supplies/"
+      ],
+      "status": 200
+    },
+    "/products/bpc-157-tb-500-10/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/bpc-157-tb-500-20/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/cagrilintide/": {
+      "from": [
+        "/products/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/cjc-1295-no-dac/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/cjc-1295-dac/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/cjc-1295-ipamorelin-10/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/cjc-1295-ipamorelin-20/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/dsip/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/epitalon/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/foxo4-dri/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/ggh/": {
+      "from": [
+        "/products/",
+        "/products/vitamin-d2/"
+      ],
+      "status": 200
+    },
+    "/products/ghrp-6/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/glow70/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/glutathione/": {
+      "from": [
+        "/products/",
+        "/products/vitamin-d2/"
+      ],
+      "status": 200
+    },
+    "/products/hair-skin-nails-blend/": {
+      "from": [
+        "/products/",
+        "/products/vitamin-d2/"
+      ],
+      "status": 200
+    },
+    "/products/igf-1-lr3/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/ipamorelin/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/kisspeptin-10/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/klow80/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/kpv/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/l-carnitine/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/lc553/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/lemon-bottle/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/lipotropic-b12/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/lipotropic-fatblaster/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/ll-37/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/matrixyl/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/melanotan-ii/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/mots-c/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/oxytocin/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/pinealon/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/pt-141/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/relaxation-pm/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/retatrutide-cagrilintide-25/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/selank/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/semax/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/slu-pp-332/": {
+      "from": [
+        "/products/",
+        "/categories/metabolic-incretin/"
+      ],
+      "status": 200
+    },
+    "/products/snap-8/": {
+      "from": [
+        "/products/",
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/products/ss-31/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/super-human-blend/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/tesamorelin/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/thymosin-alpha-1/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vip/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-b-complex/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-b1/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-b12/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-b6/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-c/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/products/vitamin-d2/": {
+      "from": [
+        "/products/"
+      ],
+      "status": 200
+    },
+    "/bulk-b2b/?product=retatrutide&sku=RT": {
+      "from": [
+        "/products/retatrutide/"
+      ],
+      "status": 200
+    },
+    "/bulk-b2b/?product=matrixyl&sku=MX10": {
+      "from": [
+        "/products/matrixyl/"
+      ],
+      "status": 200
+    },
+    "/bulk-b2b/?product=vitamin-d2&sku=N%2FA": {
+      "from": [
+        "/products/vitamin-d2/"
+      ],
+      "status": 200
+    },
+    "/bulk-b2b/#rfq": {
+      "from": [
+        "/coa-and-qc/",
+        "/bulk-b2b/"
+      ],
+      "status": 200
+    },
+    "/compare/retatrutide-vs-tirzepatide/": {
+      "from": [
+        "/compare/"
+      ],
+      "status": 200
+    },
+    "/compare/bpc-157-vs-tb-500/": {
+      "from": [
+        "/compare/"
+      ],
+      "status": 200
+    },
+    "/compare/ghk-cu-vs-ahk-cu/": {
+      "from": [
+        "/compare/"
+      ],
+      "status": 200
+    },
+    "/compare/cjc-1295-with-dac-vs-without-dac/": {
+      "from": [
+        "/compare/"
+      ],
+      "status": 200
+    }
+  },
+  "interactions": {
+    "productSelector": {
+      "selected": "$595.50",
+      "waHasSku": true,
+      "waHasPack": true
+    },
+    "copyQuote": "Quote summary copied to clipboard.",
+    "catalog": {
+      "semaxVisible": 1,
+      "semaxCount": "1",
+      "skinVisible": 4,
+      "resetVisible": 63
+    },
+    "rfqPrefill": "Retatrutide — SKU MJ-RT-003 — 5 mg × 10 vials — $63.00 USD/box — actual content 5.32 mg",
+    "mobileMenu": {
+      "menuOpen": true,
+      "menuClosed": true
+    },
+    "mobileOverflow": {
+      "home": 0,
+      "catalog": 0,
+      "product": 0,
+      "bulk": 0
+    }
+  }
+}

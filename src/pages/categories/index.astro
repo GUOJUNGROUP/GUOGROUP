@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import { categories, stats } from '../../data';
+import { breadcrumbSchema, webpageSchema } from '../../lib/seo';
+
+const title = 'Research Peptide Categories — 9 Collections';
+const description =
+  'Browse 9 research categories: metabolic, repair, mitochondrial longevity, growth hormone, neuro, skin, blends, specialty formulations, and lab supplies.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Categories' },
+];
+const categoryListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Mingji Bio research categories',
+  url: 'https://mingji.com/categories/',
+  numberOfItems: categories.length,
+  itemListElement: categories.map((category, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: category.name,
+    url: `https://mingji.com/categories/${category.slug}/`,
+  })),
+};
+const schemas = [
+  webpageSchema(title, description, '/categories/'),
+  breadcrumbSchema(crumbs),
+  categoryListSchema,
+];
+---
+<BaseLayout title={title} description={description} path="/categories/" schemas={schemas}>
+  <PageHero
+    eyebrow="Browse by research area"
+    title="A catalog with"
+    accent="a point of view."
+    intro="Nine technical collections, grouped by the biological question rather than by marketing language. Each category page includes product-level pack data, actual content, and quotation links."
+    crumbs={crumbs}
+    compact
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>{stats.categories}</strong><span>Categories</span></div>
+      <div class="catalog-hero__stat"><strong>{stats.products}</strong><span>Products</span></div>
+      <div class="catalog-hero__stat"><strong>{stats.offers}</strong><span>Box formats</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">Research categories</h2>
+      <div class="category-overview">
+        {categories.map((category, index) => <CategoryCard category={category} index={index} />)}
+      </div>
+      <div class="catalog-note">
+        <strong>Not sure where a compound belongs?</strong> Use the catalog search or open the JSON data layer.
+        Category placement is editorial and intended to support research review, not to make a clinical claim.
+        <a href="/products/" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Search all products →</a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Need a category-level quote?"
+    title="Send one list."
+    accent="We will map the SKUs."
+    body="If your program spans multiple categories, send the full list. We will consolidate product pricing, documentation, and freight into one quotation."
+    primaryLabel="Request a category quote"
+    secondaryLabel="Ask a documentation question"
+  />
+</BaseLayout>

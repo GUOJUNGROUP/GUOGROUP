@@ -1,0 +1,8 @@
+# Mingji Bio — Cloudflare Pages
+# Connect this repository in the Cloudflare dashboard, or run:
+#   pnpm build
+#   npx wrangler pages deploy dist --project-name mingji-bio
+
+name = "mingji-bio"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "dist"

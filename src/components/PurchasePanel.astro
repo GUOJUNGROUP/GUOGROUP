@@ -1,0 +1,102 @@
+---
+import type { Product } from '../data/types';
+import { formatPrice } from '../lib/format';
+import { productMailto, productWhatsApp } from '../lib/inquiry';
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const first = product.offers[0];
+const waHref = productWhatsApp(product, first);
+const mailHref = productMailto(product, first);
+---
+<div
+  class="purchase-panel"
+  data-product-purchase
+  data-product-name={product.name}
+  data-product-slug={product.slug}
+  data-wa-number="85261966635"
+  data-email={site.email}
+  data-product-url={`${site.url}/products/${product.slug}/`}
+>
+  <div class="purchase-panel__head">
+    <div>
+      <p class="purchase-panel__label">Select box format</p>
+      <p class="purchase-panel__sub">List price · USD per box · 1.5× catalog basis</p>
+    </div>
+    <span class="purchase-panel__stock"><span aria-hidden="true"></span> Quote-based supply</span>
+  </div>
+
+  <div class="spec-options" role="group" aria-label={`${product.name} box formats`}>
+    {product.offers.map((offer, index) => (
+      <button
+        type="button"
+        class:list={['spec-option', { 'is-selected': index === 0 }]}
+        data-offer-button
+        data-sku={offer.sku}
+        data-code={offer.code}
+        data-pack={offer.packLabel}
+        data-price={formatPrice(offer.price)}
+        data-price-value={offer.price.toFixed(2)}
+        data-actual={offer.actualContent}
+        data-actual-note={offer.actualContentNote ?? ''}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+      >
+        <span class="spec-option__top">
+          <span class="spec-option__pack">{offer.packLabel}</span>
+          {offer.duplicateQuote && <span class="spec-option__flag">Alt.</span>}
+        </span>
+        <span class="spec-option__bottom">
+          <strong>{formatPrice(offer.price)}</strong>
+          <span>{offer.actualContent}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <div class="purchase-panel__selected">
+    <div>
+      <span class="purchase-panel__selected-label">Selected format</span>
+      <strong data-selected-pack>{first.packLabel}</strong>
+      <span class="purchase-panel__selected-meta"><span data-selected-code>{first.code}</span> · SKU <span data-selected-sku>{first.sku}</span></span>
+    </div>
+    <div class="purchase-panel__price">
+      <span>List price</span>
+      <strong data-selected-price>{formatPrice(first.price)}</strong>
+      <span>per box</span>
+    </div>
+  </div>
+
+  <div class="purchase-panel__actual">
+    <span class="purchase-panel__actual-label">Actual content</span>
+    <strong data-selected-actual>{first.actualContent}</strong>
+    <span data-selected-actual-note class:list={['purchase-panel__actual-note', { 'is-hidden': !first.actualContentNote }]}>
+      {first.actualContentNote ?? ''}
+    </span>
+  </div>
+
+  <div class="purchase-panel__actions">
+    <a class="btn btn--ink btn--block" href={waHref} target="_blank" rel="noopener" data-wa-link>
+      Request this SKU on WhatsApp
+      <Icon name="whatsapp" size={17} />
+    </a>
+    <a class="btn btn--outline btn--block" href={mailHref} data-mail-link>
+      Email a quote request
+      <Icon name="mail" size={16} />
+    </a>
+  </div>
+
+  <div class="purchase-panel__utility">
+    <button type="button" class="text-button" data-copy-quote>Copy quote summary</button>
+    <a class="text-button" href={`/bulk-b2b/?product=${product.slug}&sku=${encodeURIComponent(first.code)}`}>Build a multi-SKU RFQ <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <p class="purchase-panel__note">
+    <Icon name="shield" size={15} />
+    Research use only. Freight, duties, lot allocation, and volume terms are confirmed in writing.
+  </p>
+  <p class="purchase-panel__copy-status" role="status" aria-live="polite" data-copy-status></p>
+</div>

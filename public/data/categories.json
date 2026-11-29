@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "name": "Mingji Bio",
+    "legalName": "Guangdong Mingji Biotechnology Co., Ltd.",
+    "url": "https://mingji.com",
+    "email": "gjwybox2005@gmail.com",
+    "phone": "+852 6196 6635",
+    "phoneE164": "+85261966635",
+    "whatsapp": "https://wa.me/85261966635",
+    "priceBasis": 1.5,
+    "currency": "USD",
+    "priceUnit": "Box",
+    "purity": 99
+  },
+  "generatedAt": "2026-11-29T05:01:44.091Z",
+  "categories": [
+    {
+      "slug": "metabolic-incretin",
+      "name": "Metabolic & Incretin Research",
+      "navLabel": "Metabolic & Incretin",
+      "short": "Metabolic",
+      "icon": "metabolic",
+      "accent": "lime",
+      "tagline": "Incretin, amylin and metabolic-pathway tools",
+      "intro": "Reference peptides and small molecules used to interrogate incretin receptor signalling, amylin biology, adipocyte metabolism and mitochondrial fuel handling. Each SKU is quoted per box with lot-level actual content.",
+      "focus": [
+        "GIP, GLP-1 and glucagon receptor pharmacology",
+        "Amylin and satiety-signalling pathways",
+        "Adipocyte, hepatic and skeletal-muscle metabolism"
+      ],
+      "productCount": 7,
+      "offerCount": 27
+    },
+    {
+      "slug": "repair-immune",
+      "name": "Repair & Immune Research",
+      "navLabel": "Repair & Immune",
+      "short": "Repair",
+      "icon": "repair",
+      "accent": "coral",
+      "tagline": "Regenerative, antimicrobial and immune-signalling compounds",
+      "intro": "Peptides selected for extracellular-matrix, cell-migration, barrier and innate-immune research. Product pages separate label strength, measured actual content and lot documentation so procurement can review the material before quoting.",
+      "focus": [
+        "Tissue repair and cell-migration models",
+        "Innate immunity and antimicrobial peptide research",
+        "Extracellular matrix and angiogenesis signalling"
+      ],
+      "productCount": 6,
+      "offerCount": 11
+    },
+    {
+      "slug": "mitochondrial-longevity",
+      "name": "Mitochondrial & Longevity Research",
+      "navLabel": "Mitochondrial & Longevity",
+      "short": "Longevity",
+      "icon": "longevity",
+      "accent": "amber",
+      "tagline": "Bioenergetics, senescence and cellular-ageing tools",
+      "intro": "Compounds used in mitochondrial function, NAD+ metabolism, senescence and cellular-stress research. The range includes mitochondrially targeted peptides, nucleotide coenzymes and small-molecule probes.",
+      "focus": [
+        "Mitochondrial bioenergetics and cristae organisation",
+        "NAD+ salvage and redox metabolism",
+        "Senescence, telomere and ageing pathways"
+      ],
+      "productCount": 5,
+      "offerCount": 11
+    },
+    {
+      "slug": "growth-hormone-igf",
+      "name": "Growth Hormone & IGF Research",
+      "navLabel": "Growth Hormone & IGF",
+      "short": "Growth",
+      "icon": "growth",
+      "accent": "sage",
+      "tagline": "GHRH, ghrelin-receptor and IGF-axis research",
+      "intro": "Secretagogues, GHRH analogues and growth-factor proteins used to study pituitary signalling, pulsatile GH release and IGF-1 receptor biology in preclinical systems.",
+      "focus": [
+        "GHRH and ghrelin-receptor signalling",
+        "Pulsatile growth-hormone release models",
+        "IGF-1 receptor and growth-factor biology"
+      ],
+      "productCount": 6,
+      "offerCount": 11
+    },
+    {
+      "slug": "neuro-melanocortin",
+      "name": "Neuro & Melanocortin Research",
+      "navLabel": "Neuro & Melanocortin",
+      "short": "Neuro",
+      "icon": "neuro",
+      "accent": "violet",
+      "tagline": "Neuropeptides, sleep and melanocortin pharmacology",
+      "intro": "Neuropeptide and melanocortin ligands used in cognitive, sleep, social-behaviour, reproductive and pigmentation research. Descriptions are written for laboratory context, without clinical or dosing guidance.",
+      "focus": [
+        "Neuropeptide and neurotrophic signalling",
+        "Sleep, stress-axis and cognitive models",
+        "Melanocortin and reproductive endocrinology"
+      ],
+      "productCount": 9,
+      "offerCount": 16
+    },
+    {
+      "slug": "skin-hair-aesthetic",
+      "name": "Skin, Hair & Aesthetic Research",
+      "navLabel": "Skin, Hair & Aesthetic",
+      "short": "Skin",
+      "icon": "skin",
+      "accent": "rose",
+      "tagline": "Cosmetic peptides and skin-biology research",
+      "intro": "Copper peptides and cosmetic signal peptides used in extracellular-matrix, pigmentation and topical-formulation research. These materials are not cosmetics or finished consumer products.",
+      "focus": [
+        "Dermal extracellular-matrix signalling",
+        "Copper-peptide and collagen-pathway research",
+        "Cosmetic formulation and stability studies"
+      ],
+      "productCount": 4,
+      "offerCount": 7
+    },
+    {
+      "slug": "peptide-blends",
+      "name": "Peptide Blends & Stacks",
+      "navLabel": "Blends & Stacks",
+      "short": "Blends",
+      "icon": "blend",
+      "accent": "lime",
+      "tagline": "Co-formulated multi-peptide research formats",
+      "intro": "Multi-component vials combining complementary research peptides. Blend composition is listed on every product page and should be verified against the lot COA before experimental use.",
+      "focus": [
+        "Co-formulated peptide research",
+        "Combined pathway and comparative studies",
+        "Blend identity and lot-level verification"
+      ],
+      "productCount": 7,
+      "offerCount": 7
+    },
+    {
+      "slug": "vitamins-specialty",
+      "name": "Vitamins, Antioxidants & Specialty",
+      "navLabel": "Vitamins & Specialty",
+      "short": "Specialty",
+      "icon": "specialty",
+      "accent": "amber",
+      "tagline": "Laboratory reference formulations and specialty blends",
+      "intro": "Vitamin reference solutions, glutathione, lipotropic blends and specialty formulations for analytical and formulation research. These are laboratory materials, not dietary supplements or injectable medicines.",
+      "focus": [
+        "Vitamin and antioxidant reference work",
+        "Lipotropic and nutrient-blend formulation research",
+        "Identity, strength and lot documentation"
+      ],
+      "productCount": 16,
+      "offerCount": 18
+    },
+    {
+      "slug": "lab-supplies",
+      "name": "Reconstitution & Lab Supplies",
+      "navLabel": "Reconstitution",
+      "short": "Supplies",
+      "icon": "supplies",
+      "accent": "sage",
+      "tagline": "Solvents and diluents for laboratory handling",
+      "intro": "Reconstitution solvents and diluents supplied for laboratory research only. Product pages state the listed concentration and direct buyers to the lot COA for handling and storage details.",
+      "focus": [
+        "Peptide reconstitution research",
+        "Solvent and diluent selection",
+        "Laboratory handling documentation"
+      ],
+      "productCount": 3,
+      "offerCount": 6
+    }
+  ]
+}

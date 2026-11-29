@@ -1,0 +1,54 @@
+---
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'product';
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  image = site.defaultImage,
+  type = 'website',
+  noindex = false,
+  schemas = [],
+} = Astro.props;
+
+const canonical = new URL(path, site.url).toString();
+const imageUrl = new URL(image, site.url).toString();
+const fullTitle = title.includes('Mingji Bio') ? title : `${title} | Mingji Bio`;
+const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+<meta name="author" content={site.legalName} />
+<meta name="theme-color" content="#082019" />
+<meta name="format-detection" content="telephone=no" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={`${site.name} — Research Peptides`} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} research peptides and laboratory materials`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={json(schema)} />
+))}

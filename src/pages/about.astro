@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { site, complianceLong } from '../lib/site';
+import { stats } from '../data';
+import { breadcrumbSchema, webpageSchema } from '../lib/seo';
+
+const title = 'About Mingji Bio — Guangzhou Research Supply';
+const description =
+  'Guangdong Mingji Biotechnology Co., Ltd. supplies research peptides to US-facing B2B buyers with published USD/box pricing and lot COA support.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About' },
+];
+const schemas = [
+  webpageSchema(title, description, '/about/'),
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: title,
+    description,
+    url: 'https://mingji.com/about/',
+    mainEntity: { '@id': 'https://mingji.com/#organization' },
+  },
+];
+---
+<BaseLayout title={title} description={description} path="/about/" schemas={schemas}>
+  <PageHero
+    eyebrow="Company"
+    title="A Guangzhou supplier with a"
+    accent="US‑facing standard."
+    intro="Guangdong Mingji Biotechnology Co., Ltd. supplies research peptides, laboratory reference formulations, and reconstitution materials to qualified buyers. The catalog is built for review, not impulse."
+    crumbs={crumbs}
+  >
+    <div class="about-figures">
+      <div class="about-figure"><strong>{stats.products}</strong><span>Catalog compounds</span></div>
+      <div class="about-figure"><strong>{stats.offers}</strong><span>Box formats</span></div>
+      <div class="about-figure"><strong>{stats.purity}%</strong><span>HPLC release spec</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-visual" aria-hidden="true">
+          <svg viewBox="0 0 520 430" fill="none">
+            <circle cx="260" cy="215" r="145" stroke="currentColor" stroke-opacity=".22" />
+            <circle cx="260" cy="215" r="108" stroke="currentColor" stroke-opacity=".16" stroke-dasharray="4 7" />
+            <circle cx="260" cy="215" r="62" stroke="currentColor" stroke-opacity=".13" />
+            <path d="M260 70v290M115 215h290M157 112l206 206M363 112 157 318" stroke="currentColor" stroke-opacity=".11" />
+            <circle cx="260" cy="215" r="13" fill="currentColor" />
+            <circle cx="260" cy="70" r="7" fill="currentColor" fill-opacity=".8" />
+            <circle cx="405" cy="215" r="7" fill="currentColor" fill-opacity=".8" />
+            <circle cx="157" cy="318" r="7" fill="currentColor" fill-opacity=".8" />
+            <circle cx="363" cy="112" r="7" fill="currentColor" fill-opacity=".8" />
+            <circle cx="157" cy="112" r="4" fill="currentColor" fill-opacity=".35" />
+            <circle cx="363" cy="318" r="4" fill="currentColor" fill-opacity=".35" />
+            <path d="M260 70 405 215 157 318 260 70Z" stroke="currentColor" stroke-opacity=".25" />
+          </svg>
+          <span class="about-visual__tag">Guangzhou · Guangdong · China<br />Export desk · +852 6196 6635</span>
+        </div>
+        <div class="about-split__copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Who we are</p>
+          <h2>Built around the <em>record.</em></h2>
+          <p>
+            Mingji Bio is the brand name of Guangdong Mingji Biotechnology Co., Ltd., based in Guangzhou, China.
+            We coordinate the supply of research-grade peptides and laboratory materials for international B2B
+            buyers, with a particular focus on the United States.
+          </p>
+          <p>
+            Our role is not to make clinical claims. It is to make the commercial and analytical record legible:
+            which compound, which box format, which actual content, which lot, which documents, and which route.
+          </p>
+          <p>
+            That is why the catalog publishes prices instead of hiding them behind a form, and why the product pages
+            show the pack count and actual content next to the SKU. Buyers should be able to compare before they
+            contact us.
+          </p>
+          <div class="b2b-actions">
+            <a class="btn btn--ink" href="/bulk-b2b/">Start a B2B conversation <Icon name="arrow-up-right" size={16} /></a>
+            <a class="btn btn--outline" href="/coa-and-qc/">Review quality & COA <Icon name="arrow-right" size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Operating principles</p>
+          <h2>Three commitments that shape <em>the catalog.</em></h2>
+        </div>
+      </div>
+      <div class="about-values">
+        <div class="about-value">
+          <span class="about-value__n">01</span>
+          <h3>Documentation before theatre</h3>
+          <p>We would rather show a lot COA and an N/A field than imply certainty we do not have. Product pages state what is documented and what must be verified.</p>
+        </div>
+        <div class="about-value">
+          <span class="about-value__n">02</span>
+          <h3>Direct commercial contact</h3>
+          <p>No marketplace middle layer. Quotation, lot allocation, freight, and documentation are handled through the export desk and confirmed in writing.</p>
+        </div>
+        <div class="about-value">
+          <span class="about-value__n">03</span>
+          <h3>Research-only boundaries</h3>
+          <p>We do not provide dosing or human-use guidance, and we decline orders that do not fit the research-use and jurisdiction requirements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-compliance">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Corporate details</p>
+          <h2>Registered name and contact.</h2>
+        </div>
+        <div class="about-compliance__rows">
+          <div><span>Legal name</span><strong>{site.legalName}</strong></div>
+          <div><span>Brand</span><strong>{site.name}</strong></div>
+          <div><span>Location</span><strong>{site.location}</strong></div>
+          <div><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          <div><span>Phone / WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a></div>
+          <div><span>Hours</span><strong>{site.hours}</strong></div>
+        </div>
+      </div>
+      <p class="about-compliance__notice">{complianceLong}</p>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Work with us"
+    title="Start with a"
+    accent="specific question."
+    body="A SKU list, a documentation requirement, or a destination. That is enough to begin a useful quotation."
+    primaryLabel="Contact the export desk"
+    primaryHref="/contact/"
+    secondaryLabel="Message on WhatsApp"
+  />
+</BaseLayout>

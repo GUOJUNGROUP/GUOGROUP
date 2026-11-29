@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, complianceShort } from '../lib/site';
+import { breadcrumbSchema, webpageSchema } from '../lib/seo';
+
+const title = 'Contact Mingji Bio — B2B Research Supply Desk';
+const description =
+  'Contact the Mingji Bio export desk for research peptide quotes, COA requests, bulk supply, and US shipping. Email gjwybox2005@gmail.com or WhatsApp.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact' },
+];
+const schemas = [
+  webpageSchema(title, description, '/contact/'),
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: title,
+    description,
+    url: 'https://mingji.com/contact/',
+    mainEntity: { '@id': 'https://mingji.com/#organization' },
+  },
+];
+---
+<BaseLayout title={title} description={description} path="/contact/" schemas={schemas}>
+  <PageHero
+    eyebrow="Direct contact"
+    title="Talk to a human."
+    accent="Not a ticket queue."
+    intro="Quotations, COA requests, bulk quantities, and shipping questions go to the export desk. Include the SKU and destination for the fastest useful answer."
+    crumbs={crumbs}
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>Email</strong><span>gjwybox2005@gmail.com</span></div>
+      <div class="catalog-hero__stat"><strong>WhatsApp</strong><span>+852 6196 6635</span></div>
+      <div class="catalog-hero__stat"><strong>GMT+8</strong><span>Mon–Sat</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-card contact-card--dark">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__line" aria-hidden="true"></span>Export desk</p>
+          <h2>One thread from quote to <em>dispatch.</em></h2>
+          <p>
+            We answer product and documentation questions directly. No call centre, no automated sales sequence.
+          </p>
+          <div class="contact-rows">
+            <div class="contact-row"><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div class="contact-row"><span>Phone / WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a></div>
+            <div class="contact-row"><span>Location</span><strong>{site.location}</strong></div>
+            <div class="contact-row"><span>Hours</span><strong>{site.hours}</strong></div>
+            <div class="contact-row"><span>Best for</span><strong>RFQs · COA requests · freight</strong></div>
+          </div>
+          <div class="contact-card__actions">
+            <a class="btn btn--lime" href={site.whatsappUrl} target="_blank" rel="noopener">Open WhatsApp <Icon name="whatsapp" size={16} /></a>
+            <a class="btn btn--outline" style="color:var(--paper);border-color:var(--line-light);" href={`mailto:${site.email}`}>Send an email <Icon name="mail" size={16} /></a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Before you write</p>
+          <h2>Five details that make the reply useful.</h2>
+          <ol class="contact-checklist">
+            <li><span>01</span><div><strong>Product or catalog code</strong><p>Name plus abbreviation, e.g. Retatrutide RT.</p></div></li>
+            <li><span>02</span><div><strong>Pack format and quantity</strong><p>e.g. 10 mg × 10 vials, 5 boxes.</p></div></li>
+            <li><span>03</span><div><strong>Ship-to country / state</strong><p>For freight, duties, and documentation.</p></div></li>
+            <li><span>04</span><div><strong>Documentation requirement</strong><p>COA scope, independent testing, labels, permits.</p></div></li>
+            <li><span>05</span><div><strong>Buyer / institution</strong><p>For research-use and order review.</p></div></li>
+          </ol>
+          <p style="margin-top:18px;color:var(--muted);font-size:9px;line-height:1.65;">{complianceShort}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rfq-section" id="rfq" style="background:var(--white);padding-top:0;">
+    <div class="container">
+      <div class="rfq-layout">
+        <aside class="rfq-aside">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Structured inquiry</p>
+          <h2>Build the <em>message.</em></h2>
+          <p>
+            The form does not submit to a database. It prepares a structured message that you send from your own
+            email or WhatsApp account. No payment details are requested.
+          </p>
+          <div class="rfq-aside__contacts">
+            <div class="rfq-aside__contact"><span>Preferred</span><strong>Email for documents</strong></div>
+            <div class="rfq-aside__contact"><span>Fastest</span><strong>WhatsApp for availability</strong></div>
+            <div class="rfq-aside__contact"><span>Response</span><strong>Within one business day, usually</strong></div>
+          </div>
+        </aside>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

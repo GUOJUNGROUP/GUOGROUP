@@ -1,0 +1,73 @@
+# Canonical URL shape: https://mingji.com/products/[slug]/ (trailing slash).
+
+/index.html / 301
+/home / 301
+
+# Enforce the canonical trailing slash for every indexable route.
+/products /products/ 301
+/products/:slug /products/:slug/ 301
+/categories /categories/ 301
+/categories/:slug /categories/:slug/ 301
+/compare /compare/ 301
+/compare/:slug /compare/:slug/ 301
+/coa-and-qc /coa-and-qc/ 301
+/bulk-b2b /bulk-b2b/ 301
+/faq /faq/ 301
+/about /about/ 301
+/contact /contact/ 301
+/shipping /shipping/ 301
+/research-use-policy /research-use-policy/ 301
+/privacy /privacy/ 301
+/terms /terms/ 301
+
+/peptides/ /products/ 301
+/peptides/* /products/:splat 301
+/shop/ /products/ 301
+/shop/* /products/:splat 301
+/catalog/ /products/ 301
+/catalog/* /products/:splat 301
+
+/wholesale/ /bulk-b2b/ 301
+/wholesale /bulk-b2b/ 301
+/b2b/ /bulk-b2b/ 301
+/rfq/ /bulk-b2b/ 301
+
+/quality/ /coa-and-qc/ 301
+/quality /coa-and-qc/ 301
+/coa/ /coa-and-qc/ 301
+/coa /coa-and-qc/ 301
+/qc/ /coa-and-qc/ 301
+
+/contact-us/ /contact/ 301
+/contact-us /contact/ 301
+/about-us/ /about/ 301
+/about-us /about/ 301
+
+/terms-of-sale/ /terms/ 301
+/terms-of-service/ /terms/ 301
+/research-use/ /research-use-policy/ 301
+/research-only/ /research-use-policy/ 301
+/privacy-policy/ /privacy/ 301
+
+/category/:slug /categories/:slug/ 301
+/category/:slug/ /categories/:slug/ 301
+
+/retatrutide /products/retatrutide/ 301
+/retatrutide/ /products/retatrutide/ 301
+/tirzepatide /products/tirzepatide/ 301
+/tirzepatide/ /products/tirzepatide/ 301
+/bpc-157 /products/bpc-157/ 301
+/bpc157 /products/bpc-157/ 301
+/tb-500 /products/tb-500/ 301
+/tb500 /products/tb-500/ 301
+/ghk-cu /products/ghk-cu/ 301
+/nad /products/nad-plus/ 301
+/nad-plus /products/nad-plus/ 301
+/semax /products/semax/ 301
+/selank /products/selank/ 301
+/glow70 /products/glow70/ 301
+/klow80 /products/klow80/ 301
+
+# AI-facing files are intentionally public.
+/llms /llms.txt 301
+/ai.txt /llms.txt 301

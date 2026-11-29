@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { comparisons } from '../../data/comparisons';
+import { breadcrumbSchema, webpageSchema } from '../../lib/seo';
+
+const title = 'Peptide Comparisons — Class, Format & Price';
+const description =
+  'Factual comparisons: retatrutide vs tirzepatide, BPC-157 vs TB-500, GHK-Cu vs AHK-Cu, and CJC-1295 with or without DAC.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Compare' },
+];
+const schemas = [
+  webpageSchema(title, description, '/compare/'),
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Mingji Bio research comparisons',
+    url: 'https://mingji.com/compare/',
+    numberOfItems: comparisons.length,
+    itemListElement: comparisons.map((comparison, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: comparison.shortTitle,
+      url: `https://mingji.com/compare/${comparison.slug}/`,
+    })),
+  },
+];
+---
+<BaseLayout title={title} description={description} path="/compare/" schemas={schemas}>
+  <PageHero
+    eyebrow="Technical comparisons"
+    title="Different molecules."
+    accent="Different questions."
+    intro="A side-by-side review of compounds that are often mentioned together but are not interchangeable. Compare molecular class, receptor focus, catalog formats, and published pricing."
+    crumbs={crumbs}
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>{comparisons.length}</strong><span>Comparisons</span></div>
+      <div class="catalog-hero__stat"><strong>2</strong><span>Products each</span></div>
+      <div class="catalog-hero__stat"><strong>USD</strong><span>Per box</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="compare-grid">
+        {comparisons.map((comparison) => (
+          <a class="compare-card" href={`/compare/${comparison.slug}/`}>
+            <div>
+              <p class="compare-card__eyebrow">Research comparison · {comparison.updated}</p>
+              <h2>{comparison.shortTitle}</h2>
+              <p>{comparison.description}</p>
+            </div>
+            <div class="compare-card__foot">
+              <span class="compare-card__products">Review receptor class · pack formats · USD/box pricing</span>
+              <span class="product-card__arrow"><Icon name="arrow-up-right" size={19} /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="compare-method">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Method note</p>
+        <h2>What these pages do — and do not — claim.</h2>
+        <p>
+          Each comparison uses catalog data and published molecular descriptions. It is written to help a research
+          team choose the right material for a defined question, not to rank compounds by clinical value. None of
+          these pages establishes equivalence, superiority, safety, or fitness for human use.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Still comparing?"
+    title="Send the study"
+    accent="constraints."
+    body="Tell us the receptor, model, assay, and pack size you need. We will quote the specific catalog material and the available lot documentation."
+    primaryLabel="Request a technical quote"
+    secondaryLabel="Ask a product question"
+  />
+</BaseLayout>

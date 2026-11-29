@@ -1,0 +1,914 @@
+[
+  {
+    "sourceRow": 3,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 63.0,
+    "actualContent": "5.32mg"
+  },
+  {
+    "sourceRow": 4,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 102.0,
+    "actualContent": "10.65mg"
+  },
+  {
+    "sourceRow": 5,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "15mg*10vials",
+    "listPriceUsd": 142.5,
+    "actualContent": "15.97mg"
+  },
+  {
+    "sourceRow": 6,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "20mg*10vials",
+    "listPriceUsd": 177.0,
+    "actualContent": "21.3mg"
+  },
+  {
+    "sourceRow": 7,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "30mg*10vials",
+    "listPriceUsd": 238.5,
+    "actualContent": "31.95mg"
+  },
+  {
+    "sourceRow": 8,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "40mg*10vials",
+    "listPriceUsd": 307.5,
+    "actualContent": "42.60mg"
+  },
+  {
+    "sourceRow": 9,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 340.5,
+    "actualContent": "53.25mg"
+  },
+  {
+    "sourceRow": 10,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "60mg*10vials",
+    "listPriceUsd": 375.0,
+    "actualContent": "63.90mg"
+  },
+  {
+    "sourceRow": 11,
+    "sourceName": "Retatrutide",
+    "abbreviation": "RT",
+    "spec": "100mg*10vials",
+    "listPriceUsd": 595.5,
+    "actualContent": "106.50mg"
+  },
+  {
+    "sourceRow": 12,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 64.5,
+    "actualContent": "11mg"
+  },
+  {
+    "sourceRow": 13,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "15mg*10vials",
+    "listPriceUsd": 82.5,
+    "actualContent": "16.5mg"
+  },
+  {
+    "sourceRow": 14,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "20mg*10vials",
+    "listPriceUsd": 102.0,
+    "actualContent": "22mg"
+  },
+  {
+    "sourceRow": 15,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "30mg*10vials",
+    "listPriceUsd": 133.5,
+    "actualContent": "33mg"
+  },
+  {
+    "sourceRow": 16,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "40mg*10vials",
+    "listPriceUsd": 160.5,
+    "actualContent": "44mg"
+  },
+  {
+    "sourceRow": 17,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 204.0,
+    "actualContent": "55mg"
+  },
+  {
+    "sourceRow": 18,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "60mg*10vials",
+    "listPriceUsd": 238.5,
+    "actualContent": "66mg"
+  },
+  {
+    "sourceRow": 19,
+    "sourceName": "Tirzepatide",
+    "abbreviation": "TR",
+    "spec": "100mg*10vials",
+    "listPriceUsd": 450.0,
+    "actualContent": "110mg"
+  },
+  {
+    "sourceRow": 20,
+    "sourceName": "GHK-CU",
+    "abbreviation": "Cu50",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 52.5,
+    "actualContent": "50mg"
+  },
+  {
+    "sourceRow": 21,
+    "sourceName": "GHK-CU",
+    "abbreviation": "Cu100",
+    "spec": "100mg*10vials",
+    "listPriceUsd": 75.0,
+    "actualContent": "100mg"
+  },
+  {
+    "sourceRow": 22,
+    "sourceName": "AHK-CU",
+    "abbreviation": "AU50",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 75.0,
+    "actualContent": "56MG"
+  },
+  {
+    "sourceRow": 23,
+    "sourceName": "AHK-CU",
+    "abbreviation": "AU100",
+    "spec": "100mg*10vials",
+    "listPriceUsd": 105.0,
+    "actualContent": "114G"
+  },
+  {
+    "sourceRow": 24,
+    "sourceName": "NAD+",
+    "abbreviation": "NJ100",
+    "spec": "100mg*10vials",
+    "listPriceUsd": 42.0,
+    "actualContent": "100mg"
+  },
+  {
+    "sourceRow": 25,
+    "sourceName": "NAD+",
+    "abbreviation": "NJ500",
+    "spec": "500mg*10vials",
+    "listPriceUsd": 69.0,
+    "actualContent": "500mg"
+  },
+  {
+    "sourceRow": 26,
+    "sourceName": "NAD+",
+    "abbreviation": "NJ1000",
+    "spec": "1000mg*10vials",
+    "listPriceUsd": 100.5,
+    "actualContent": "1000mg"
+  },
+  {
+    "sourceRow": 27,
+    "sourceName": "bpc157",
+    "abbreviation": "BC5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 63.0,
+    "actualContent": "6.03mg"
+  },
+  {
+    "sourceRow": 28,
+    "sourceName": "bpc157",
+    "abbreviation": "BC10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 90.0,
+    "actualContent": "12.06mg"
+  },
+  {
+    "sourceRow": 29,
+    "sourceName": "KPV",
+    "abbreviation": "KPV5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 63.0,
+    "actualContent": "5mg"
+  },
+  {
+    "sourceRow": 30,
+    "sourceName": "KPV",
+    "abbreviation": "KPV10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 111.0,
+    "actualContent": "10mg"
+  },
+  {
+    "sourceRow": 31,
+    "sourceName": "Selank",
+    "abbreviation": "SK5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 69.0,
+    "actualContent": "5mg"
+  },
+  {
+    "sourceRow": 32,
+    "sourceName": "Selank",
+    "abbreviation": "SK10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 117.0,
+    "actualContent": "10mg"
+  },
+  {
+    "sourceRow": 33,
+    "sourceName": "Semax",
+    "abbreviation": "SX5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 69.0,
+    "actualContent": "5mg"
+  },
+  {
+    "sourceRow": 34,
+    "sourceName": "Semax",
+    "abbreviation": "SX10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 117.0,
+    "actualContent": "10mg"
+  },
+  {
+    "sourceRow": 35,
+    "sourceName": "SS-31",
+    "abbreviation": "2S10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 169.5,
+    "actualContent": "10MG"
+  },
+  {
+    "sourceRow": 36,
+    "sourceName": "SS-31",
+    "abbreviation": "2S50",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 556.5,
+    "actualContent": "50MG"
+  },
+  {
+    "sourceRow": 37,
+    "sourceName": "PT141",
+    "abbreviation": "P41",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 117.0,
+    "actualContent": "12MG"
+  },
+  {
+    "sourceRow": 38,
+    "sourceName": "Ipamorelin",
+    "abbreviation": "IPA5(IP)",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 72.0,
+    "actualContent": "6.34mg"
+  },
+  {
+    "sourceRow": 39,
+    "sourceName": "Ipamorelin",
+    "abbreviation": "IPA10(IP)",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 96.0,
+    "actualContent": "12.68mg"
+  },
+  {
+    "sourceRow": 40,
+    "sourceName": "AOD9604",
+    "abbreviation": "AOD5(AD)",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 175.5,
+    "actualContent": "6.11mg"
+  },
+  {
+    "sourceRow": 41,
+    "sourceName": "AOD9604",
+    "abbreviation": "AOD10(AD)",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 312.0,
+    "actualContent": "12.22mg"
+  },
+  {
+    "sourceRow": 42,
+    "sourceName": "ARA290",
+    "abbreviation": "ARA",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 136.5,
+    "actualContent": "11.24mg"
+  },
+  {
+    "sourceRow": 43,
+    "sourceName": "Thymosin alpha 1",
+    "abbreviation": "THY-1",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 201.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 44,
+    "sourceName": "Thymosin alpha 1",
+    "abbreviation": "THY-1",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 343.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 45,
+    "sourceName": "Snap-8",
+    "abbreviation": "NP8 10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 79.5,
+    "actualContent": "10.6mg"
+  },
+  {
+    "sourceRow": 46,
+    "sourceName": "Epithalon",
+    "abbreviation": "EPi10(ET)",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 96.0,
+    "actualContent": "12mg"
+  },
+  {
+    "sourceRow": 47,
+    "sourceName": "Epithalon",
+    "abbreviation": "EPi50(ET)",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 318.0,
+    "actualContent": "60mg"
+  },
+  {
+    "sourceRow": 48,
+    "sourceName": "Aicar",
+    "abbreviation": "Aicar",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 117.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 49,
+    "sourceName": "Kiss Peptin-10",
+    "abbreviation": "KS5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 84.0,
+    "actualContent": "6.04mg"
+  },
+  {
+    "sourceRow": 50,
+    "sourceName": "Kiss Peptin-10",
+    "abbreviation": "KS10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 138.0,
+    "actualContent": "12.08mg"
+  },
+  {
+    "sourceRow": 51,
+    "sourceName": "MOTS-c (Human)",
+    "abbreviation": "MS10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 117.0,
+    "actualContent": "11.43mg"
+  },
+  {
+    "sourceRow": 52,
+    "sourceName": "MOTS-c (Human)",
+    "abbreviation": "MS20",
+    "spec": "20mg*10vials",
+    "listPriceUsd": 211.5,
+    "actualContent": "22.86mg"
+  },
+  {
+    "sourceRow": 53,
+    "sourceName": "MOTS-c (Human)",
+    "abbreviation": "MS40",
+    "spec": "40mg*10vials",
+    "listPriceUsd": 381.0,
+    "actualContent": "45.73mg"
+  },
+  {
+    "sourceRow": 54,
+    "sourceName": "TB500(Thymosin B4 Acetate)",
+    "abbreviation": "TB5(BT)",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 159.0,
+    "actualContent": "6.03mg"
+  },
+  {
+    "sourceRow": 55,
+    "sourceName": "TB500(Thymosin B4 Acetate)",
+    "abbreviation": "TB10(BT)",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 297.0,
+    "actualContent": "12.06mg"
+  },
+  {
+    "sourceRow": 56,
+    "sourceName": "Tesamorelin",
+    "abbreviation": "TSM5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 190.5,
+    "actualContent": "6.27mg"
+  },
+  {
+    "sourceRow": 57,
+    "sourceName": "Tesamorelin",
+    "abbreviation": "TSM10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 339.0,
+    "actualContent": "12.55mg"
+  },
+  {
+    "sourceRow": 58,
+    "sourceName": "Tesamorelin",
+    "abbreviation": "TSM20",
+    "spec": "20mg*10vial",
+    "listPriceUsd": 675.0,
+    "actualContent": "25.09mg"
+  },
+  {
+    "sourceRow": 59,
+    "sourceName": "DSIP",
+    "abbreviation": "DS5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 96.0,
+    "actualContent": "5.48mg"
+  },
+  {
+    "sourceRow": 60,
+    "sourceName": "DSIP",
+    "abbreviation": "DS10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 150.0,
+    "actualContent": "10.95mg"
+  },
+  {
+    "sourceRow": 61,
+    "sourceName": "Melanotan II",
+    "abbreviation": "MT-2(ML10)",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 127.5,
+    "actualContent": "12.53mg"
+  },
+  {
+    "sourceRow": 62,
+    "sourceName": "Matrixyl",
+    "abbreviation": "MX10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 52.5,
+    "actualContent": "11.26mg"
+  },
+  {
+    "sourceRow": 63,
+    "sourceName": "BPC5mg+TB5mg",
+    "abbreviation": "BB10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 190.5,
+    "actualContent": "5mg+5mg"
+  },
+  {
+    "sourceRow": 64,
+    "sourceName": "BPC10mg+TB10mg",
+    "abbreviation": "BB20",
+    "spec": "20mg*10vials",
+    "listPriceUsd": 355.5,
+    "actualContent": "10mg+10mg"
+  },
+  {
+    "sourceRow": 65,
+    "sourceName": "(BPC157 10mg+GHK-CU50mg+TB500 10mg)",
+    "abbreviation": "GLOW70",
+    "spec": "70mg*10vials",
+    "listPriceUsd": 370.5,
+    "actualContent": "(BPC157 10mg+GHK-CU50mg+TB500 10mg)"
+  },
+  {
+    "sourceRow": 66,
+    "sourceName": "(BPC157 10mg+GHK-CU50mg+TB500 10mg+kpv10mg)",
+    "abbreviation": "KLOW80",
+    "spec": "80mg*10vials",
+    "listPriceUsd": 412.5,
+    "actualContent": "(BPC157 10mg+GHK-CU50mg+TB500 10mg+kpv10mg)"
+  },
+  {
+    "sourceRow": 67,
+    "sourceName": "CJC 1295 (without DAC)",
+    "abbreviation": "CND5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 121.5,
+    "actualContent": "6.07mg"
+  },
+  {
+    "sourceRow": 68,
+    "sourceName": "CJC 1295 (without DAC)",
+    "abbreviation": "CND10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 211.5,
+    "actualContent": "12.15mg"
+  },
+  {
+    "sourceRow": 69,
+    "sourceName": "CJC 1295(without DAC)5mg+IPA 5mg",
+    "abbreviation": "CP10",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 159.0,
+    "actualContent": "5mg+5mg"
+  },
+  {
+    "sourceRow": 70,
+    "sourceName": "CJC 1295(without DAC)10mg+IPA 10mg",
+    "abbreviation": "CP20",
+    "spec": "20mg*10vials",
+    "listPriceUsd": 315.0,
+    "actualContent": "10mg+10mg"
+  },
+  {
+    "sourceRow": 71,
+    "sourceName": "CJC 1295 (with DAC)",
+    "abbreviation": "CD5",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 333.0,
+    "actualContent": "6.21mg"
+  },
+  {
+    "sourceRow": 72,
+    "sourceName": "Cagrilintide",
+    "abbreviation": "CGL/Cag",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 180.0,
+    "actualContent": "5.55mg"
+  },
+  {
+    "sourceRow": 73,
+    "sourceName": "Cagrilintide",
+    "abbreviation": "CGL/Cag",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 345.0,
+    "actualContent": "11.11mg"
+  },
+  {
+    "sourceRow": 74,
+    "sourceName": "FOX04 -DRI",
+    "abbreviation": "F410",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 631.5,
+    "actualContent": "11.81mg"
+  },
+  {
+    "sourceRow": 75,
+    "sourceName": "GHRP-6 Acctate",
+    "abbreviation": "G65",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 58.5,
+    "actualContent": "6.11mg"
+  },
+  {
+    "sourceRow": 76,
+    "sourceName": "GHRP-6 Acctate",
+    "abbreviation": "G610",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 81.0,
+    "actualContent": "12.22mg"
+  },
+  {
+    "sourceRow": 77,
+    "sourceName": "LL37",
+    "abbreviation": "37-5",
+    "spec": "5ml*10vials",
+    "listPriceUsd": 189.0,
+    "actualContent": "5.95mg"
+  },
+  {
+    "sourceRow": 78,
+    "sourceName": "LL37",
+    "abbreviation": "37-10",
+    "spec": "10ml*10vials",
+    "listPriceUsd": 300.0,
+    "actualContent": "11.91mg"
+  },
+  {
+    "sourceRow": 79,
+    "sourceName": "Oxytocin Acetate",
+    "abbreviation": "oxy/OT",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 60.0,
+    "actualContent": "6.06mg"
+  },
+  {
+    "sourceRow": 80,
+    "sourceName": "Oxytocin Acetate",
+    "abbreviation": "oxy/OT",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 103.5,
+    "actualContent": "12.12mg"
+  },
+  {
+    "sourceRow": 81,
+    "sourceName": "IGF-1 LR3",
+    "abbreviation": "IGF/IF",
+    "spec": "1mg*10vials",
+    "listPriceUsd": 393.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 82,
+    "sourceName": "VIP",
+    "abbreviation": "IGF/IF",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 130.5,
+    "actualContent": "5.91mg"
+  },
+  {
+    "sourceRow": 83,
+    "sourceName": "VIP",
+    "abbreviation": "IGF/IF",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 243.0,
+    "actualContent": "11.81mg"
+  },
+  {
+    "sourceRow": 84,
+    "sourceName": "5-AMINO-1MQ",
+    "abbreviation": "5AM/10AM/50AM",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 37.5,
+    "actualContent": "5mg"
+  },
+  {
+    "sourceRow": 85,
+    "sourceName": "5-AMINO-1MQ",
+    "abbreviation": "5AM/10AM/50AM",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 67.5,
+    "actualContent": "10mg"
+  },
+  {
+    "sourceRow": 86,
+    "sourceName": "5-AMINO-1MQ",
+    "abbreviation": "5AM/10AM/50AM",
+    "spec": "50mg*10vials",
+    "listPriceUsd": 150.0,
+    "actualContent": "50mg"
+  },
+  {
+    "sourceRow": 87,
+    "sourceName": "SLU332",
+    "abbreviation": "5AM/10AM/50AM",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "5.72mg"
+  },
+  {
+    "sourceRow": 88,
+    "sourceName": "SLU332",
+    "abbreviation": "5AM/10AM/50AM",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 147.0,
+    "actualContent": "11.44mg"
+  },
+  {
+    "sourceRow": 89,
+    "sourceName": "Pinealon",
+    "abbreviation": "Pin",
+    "spec": "5mg*10vials",
+    "listPriceUsd": 52.5,
+    "actualContent": "6.43MG"
+  },
+  {
+    "sourceRow": 90,
+    "sourceName": "Pinealon",
+    "abbreviation": "Pin",
+    "spec": "10mg*10vials",
+    "listPriceUsd": 97.5,
+    "actualContent": "12.86MG"
+  },
+  {
+    "sourceRow": 91,
+    "sourceName": "Retatrutide 20mg+Cagrilintide 5mg",
+    "abbreviation": "RC25",
+    "spec": "25mg*10vials",
+    "listPriceUsd": 345.0,
+    "actualContent": "Retatrutide 21.94MG + Cagrilintide 5.70mg"
+  },
+  {
+    "sourceRow": 92,
+    "sourceName": "Matrixyl",
+    "abbreviation": "MX10",
+    "spec": "10 mg/10vials",
+    "listPriceUsd": 97.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 94,
+    "sourceName": "Relaxation PM",
+    "abbreviation": "RP226",
+    "spec": "10mL*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 95,
+    "sourceName": "L-carnitine",
+    "abbreviation": "LC",
+    "spec": "600mg*10vials",
+    "listPriceUsd": 91.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 96,
+    "sourceName": "L-carnitine",
+    "abbreviation": "LC",
+    "spec": "1200mg*10vials",
+    "listPriceUsd": 133.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 97,
+    "sourceName": "lipc-c with b12",
+    "abbreviation": "LC216",
+    "spec": "10ml*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 98,
+    "sourceName": "lipc-c(FatBLaster)",
+    "abbreviation": "LC526",
+    "spec": "10ml*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 99,
+    "sourceName": "Healthy Hair akin nails Blend",
+    "abbreviation": "HHB",
+    "spec": "10ml*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 101,
+    "sourceName": "SUPER Human Blend",
+    "abbreviation": "SHB",
+    "spec": "10ml*10vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 102,
+    "sourceName": "Lemon Bottle",
+    "abbreviation": "Lemon Bottle",
+    "spec": "10ml*vials",
+    "listPriceUsd": 78.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 103,
+    "sourceName": "lc553",
+    "abbreviation": "lc553",
+    "spec": "10ml*vials",
+    "listPriceUsd": 90.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 104,
+    "sourceName": "GGH",
+    "abbreviation": "GGH",
+    "spec": "10ml*vials",
+    "listPriceUsd": 90.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 106,
+    "sourceName": "Vitamin B6 Injection",
+    "abbreviation": "GGH",
+    "spec": "2ML:0.1G*10",
+    "listPriceUsd": 22.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 107,
+    "sourceName": "Vitamin B1 Injection",
+    "abbreviation": "GGH",
+    "spec": "2ML:0.1G*10",
+    "listPriceUsd": 30.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 108,
+    "sourceName": "Vitamin B Injection",
+    "abbreviation": "GGH",
+    "spec": "2ml*10",
+    "listPriceUsd": 22.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 109,
+    "sourceName": "Vitamin B12 Injection",
+    "abbreviation": "GGH",
+    "spec": "1ml:0.5mg*10",
+    "listPriceUsd": 9.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 110,
+    "sourceName": "Vitamin C Injection",
+    "abbreviation": "GGH",
+    "spec": "2ML:0.5G*10",
+    "listPriceUsd": 9.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 111,
+    "sourceName": "Vitamin D2 Injection",
+    "abbreviation": "GGH",
+    "spec": "1ML:5MG*6",
+    "listPriceUsd": 51.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 112,
+    "sourceName": "Glutathione(brand)",
+    "abbreviation": "ATUOMOLAN",
+    "spec": "0.6g*10",
+    "listPriceUsd": 52.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 113,
+    "sourceName": "Glutathione(brand)",
+    "abbreviation": "FUAN",
+    "spec": "1.5g*10",
+    "listPriceUsd": 135.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 115,
+    "sourceName": "Benzyl Alcohol 0.9%",
+    "abbreviation": "BAC",
+    "spec": "3ml*10vials",
+    "listPriceUsd": 9.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 116,
+    "sourceName": "Benzyl Alcohol 0.9%",
+    "abbreviation": "BAC",
+    "spec": "5ml*10vials",
+    "listPriceUsd": 10.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 117,
+    "sourceName": "Benzyl Alcohol 0.9%",
+    "abbreviation": "BAC",
+    "spec": "10ml*vials",
+    "listPriceUsd": 13.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 118,
+    "sourceName": "BAC Water",
+    "abbreviation": "WAC",
+    "spec": "3ml*10vials",
+    "listPriceUsd": 9.0,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 119,
+    "sourceName": "BAC Water",
+    "abbreviation": "WAC",
+    "spec": "10ml*vials",
+    "listPriceUsd": 13.5,
+    "actualContent": "N/A"
+  },
+  {
+    "sourceRow": 120,
+    "sourceName": "Acetic Acid water 0.6%",
+    "abbreviation": "AA",
+    "spec": "3ml*10vials",
+    "listPriceUsd": 10.5,
+    "actualContent": "N/A"
+  }
+]

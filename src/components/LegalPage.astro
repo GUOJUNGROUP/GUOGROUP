@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Icon from './Icon.astro';
+import { site, complianceShort } from '../lib/site';
+import { breadcrumbSchema, webpageSchema } from '../lib/seo';
+
+interface Props {
+  label: string;
+  title: string;
+  seoTitle?: string;
+  accent?: string;
+  intro: string;
+  description: string;
+  path: string;
+  updated: string;
+}
+const { label, title, seoTitle = title, accent, intro, description, path, updated } = Astro.props;
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: label },
+];
+const policies = [
+  { href: '/research-use-policy/', label: 'Research-use policy' },
+  { href: '/privacy/', label: 'Privacy notice' },
+  { href: '/terms/', label: 'Terms of sale' },
+  { href: '/shipping/', label: 'Shipping & handling' },
+];
+const schemas = [
+  webpageSchema(title, description, path),
+  breadcrumbSchema(crumbs),
+];
+---
+<BaseLayout title={`${seoTitle} — Mingji Bio`} description={description} path={path} schemas={schemas}>
+  <PageHero eyebrow={`Policy · updated ${updated}`} title={title} accent={accent} intro={intro} crumbs={crumbs} />
+  <section class="prose-section">
+    <div class="container">
+      <div class="prose-layout">
+        <aside class="prose-aside">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Policy library</p>
+          <h2>Read the frame.</h2>
+          <p>These are the operating terms for a research-only supply relationship. The quotation and proforma invoice control the commercial details of a specific order.</p>
+          <nav class="legal-nav" aria-label="Policy pages">
+            {policies.map((policy) => (
+              <a href={policy.href} aria-current={policy.href === path ? 'page' : undefined}>
+                {policy.label}
+                <Icon name="chevron-right" size={14} />
+              </a>
+            ))}
+          </nav>
+          <div class="legal-contact">
+            <span>Questions about this policy</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a>
+          </div>
+          <p class="legal-aside-note">{complianceShort}</p>
+        </aside>
+        <div class="prose">
+          <p class="legal-updated">Effective {updated} · {site.legalName}</p>
+          <slot />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

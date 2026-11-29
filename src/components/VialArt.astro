@@ -1,0 +1,92 @@
+---
+interface Props {
+  label?: string;
+  name: string;
+  seed?: string;
+  tone?: string;
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { label = '', name, seed = 'vial', tone: toneName = 'lime', class: className = '', size = 'md' } = Astro.props;
+const id = seed.replace(/[^a-z0-9]/gi, '').toLowerCase() || 'vial';
+const aria = `${name || 'Research peptide'} vial illustration`;
+
+const tones: Record<string, { liquid: string; dark: string; powder: string }> = {
+  lime: { liquid: '#d9ef86', dark: '#8aa942', powder: '#f1f6d8' },
+  coral: { liquid: '#eea284', dark: '#a84e35', powder: '#fae4d9' },
+  amber: { liquid: '#efd18c', dark: '#9a7430', powder: '#fbf1d7' },
+  sage: { liquid: '#b9d0b8', dark: '#57755c', powder: '#e6efe1' },
+  violet: { liquid: '#c3b7e0', dark: '#67578f', powder: '#eee9f8' },
+  rose: { liquid: '#efb9b0', dark: '#9b5148', powder: '#fbe5e0' },
+  default: { liquid: '#d9ef86', dark: '#8aa942', powder: '#f1f6d8' },
+};
+const tone = tones[toneName] ?? tones.default;
+---
+<div class:list={['vial-art', `vial-art--${size}`, className]} role="img" aria-label={aria}>
+  <svg viewBox="0 0 220 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id={`${id}-glass`} x1="72" y1="80" x2="148" y2="260" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffffff" stop-opacity=".22" />
+        <stop offset=".55" stop-color="#ffffff" stop-opacity=".06" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".16" />
+      </linearGradient>
+      <linearGradient id={`${id}-liquid`} x1="90" y1="168" x2="132" y2="252" gradientUnits="userSpaceOnUse">
+        <stop stop-color={tone.liquid} />
+        <stop offset="1" stop-color={tone.dark} />
+      </linearGradient>
+      <linearGradient id={`${id}-cap`} x1="80" y1="38" x2="142" y2="60" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#f2eee2" />
+        <stop offset=".35" stop-color="#a8a79c" />
+        <stop offset=".7" stop-color="#e8e3d5" />
+        <stop offset="1" stop-color="#797b73" />
+      </linearGradient>
+      <radialGradient id={`${id}-shadow`} cx=".5" cy=".5" r=".5">
+        <stop stop-color="#000000" stop-opacity=".35" />
+        <stop offset="1" stop-color="#000000" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id={`${id}-clip`}>
+        <path d="M73 87c0-9 7-16 16-16h42c9 0 16 7 16 16v145c0 16-13 29-29 29h-16c-16 0-29-13-29-29V87Z" />
+      </clipPath>
+    </defs>
+
+    <ellipse cx="110" cy="274" rx="61" ry="13" fill={`url(#${id}-shadow)`} />
+
+    <g>
+      <rect x="78" y="36" width="64" height="28" rx="7" fill={`url(#${id}-cap)`} />
+      <path d="M82 44h56M82 50h56M82 56h56" stroke="#ffffff" stroke-opacity=".22" stroke-width="1" />
+      <rect x="92" y="63" width="36" height="19" fill="#cfcabb" fill-opacity=".8" />
+      <path d="M92 63h36v5H92z" fill="#ffffff" fill-opacity=".3" />
+
+      <path
+        d="M73 87c0-9 7-16 16-16h42c9 0 16 7 16 16v145c0 16-13 29-29 29h-16c-16 0-29-13-29-29V87Z"
+        fill={`url(#${id}-glass)`}
+        stroke="#ffffff"
+        stroke-opacity=".45"
+        stroke-width="1.3"
+      />
+      <g clip-path={`url(#${id}-clip)`}>
+        <path d="M72 193c17-9 38-11 77-2v47c0 13-11 23-24 23H96c-13 0-24-10-24-23v-45Z" fill={`url(#${id}-liquid)`} fill-opacity=".88" />
+        <path d="M74 188c17-7 38-8 73 0" stroke="#ffffff" stroke-opacity=".55" stroke-width="2" />
+        <ellipse cx="109" cy="238" rx="27" ry="11" fill="#ffffff" fill-opacity=".12" />
+        <path d="M73 87c0-9 7-16 16-16h8v190h-8c-9 0-16-7-16-16V87Z" fill="#ffffff" fill-opacity=".07" />
+      </g>
+
+      <rect x="79" y="133" width="62" height="83" rx="2" fill="#f7f1e1" />
+      <rect x="79" y="133" width="62" height="83" rx="2" stroke="#d9d1be" stroke-width=".7" />
+      <text x="87" y="148" fill="#57645b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="5.2" letter-spacing=".9">MINGJI BIO</text>
+      <text x="87" y="165" fill="#10261d" font-family="Manrope, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="-.2">{label || 'MJ'}</text>
+      <path d="M87 173h34" stroke="#10261d" stroke-opacity=".25" />
+      <text x="87" y="184" fill="#57645b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="4.8" letter-spacing=".5">RESEARCH USE</text>
+      <text x="87" y="192" fill="#57645b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="4.8" letter-spacing=".5">10 VIALS / BOX</text>
+      <text x="87" y="206" fill="#10261d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="4" letter-spacing=".4">NOT FOR HUMAN USE</text>
+      <path d="M108 137v74" stroke="#10261d" stroke-opacity=".08" />
+
+      <g stroke="#ffffff" stroke-opacity=".28" stroke-width=".8">
+        <path d="M77 96h5M77 112h4M77 128h4M77 144h4M77 160h4M77 176h4M77 192h4M77 208h4" />
+      </g>
+      <path d="M128 82v151" stroke="#ffffff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" />
+      <path d="M96 73c0-2 1-3 3-3h22c2 0 3 1 3 3v4H96v-4Z" fill="#ffffff" fill-opacity=".18" />
+    </g>
+  </svg>
+</div>

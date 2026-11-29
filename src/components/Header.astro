@@ -1,0 +1,78 @@
+---
+import { navItems, site } from '../lib/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<aside class="announcement" aria-label="Supply and contact notice">
+  <div class="container announcement__inner">
+    <p class="announcement__left">
+      <span class="announcement__dot" aria-hidden="true"></span>
+      Research supply for qualified B2B buyers
+      <span class="announcement__divider" aria-hidden="true"></span>
+      <span class="announcement__muted">Guangzhou → United States</span>
+    </p>
+    <div class="announcement__right">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span class="announcement__divider" aria-hidden="true"></span>
+      <a href={site.whatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</aside>
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <Logo />
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={['desktop-nav__link', { 'is-active': isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href={`tel:${site.phoneE164}`}>
+        <Icon name="phone" size={15} />
+        <span>{site.phoneDisplay}</span>
+      </a>
+      <a class="btn btn--ink btn--sm header-quote" href="/bulk-b2b/">
+        Request a quote
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" size={22} class="menu-toggle__open" />
+        <Icon name="close" size={22} class="menu-toggle__close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <div class="container mobile-menu__inner">
+      <nav aria-label="Mobile navigation">
+        {navItems.map((item, i) => (
+          <a href={item.href} class:list={['mobile-menu__link', { 'is-active': isActive(item.href) }]}>
+            <span class="mobile-menu__index">{String(i + 1).padStart(2, '0')}</span>
+            <span>{item.label}</span>
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+        ))}
+      </nav>
+      <div class="mobile-menu__footer">
+        <a class="btn btn--lime btn--block" href="/bulk-b2b/">Request a quote <Icon name="arrow-up-right" size={16} /></a>
+        <div class="mobile-menu__contacts">
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a>
+          <a href={site.whatsappUrl} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

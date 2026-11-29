@@ -1,0 +1,33 @@
+{
+  "name": "mingji-bio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless research-peptide catalog for Guangdong Mingji Biotechnology Co., Ltd.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "dev": "node scripts/build-catalog.mjs && astro dev",
+    "build": "node scripts/build-catalog.mjs && astro build && node scripts/generate-seo-files.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "test": "node scripts/test-catalog.mjs",
+    "qa:csp": "node scripts/csp-smoke.mjs",
+    "qa:visual": "node scripts/qa.mjs",
+    "verify": "node scripts/build-catalog.mjs && node scripts/test-catalog.mjs && astro check && astro build && node scripts/generate-seo-files.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.65.1",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@11.28.5"
+}

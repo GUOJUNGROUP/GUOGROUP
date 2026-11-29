@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'Page not found';
+const description = 'The requested page is not in the Mingji Bio catalog. Browse research products, categories, or contact the export desk.';
+---
+<BaseLayout title={title} description={description} path="/404/" noindex>
+  <section class="not-found">
+    <div class="container">
+      <p class="not-found__code">404 · Catalog routing</p>
+      <h1>This page is <em>not in the lot.</em></h1>
+      <p>The URL may have changed, or the product may be listed under a different catalog code. The full catalog and research categories are still available.</p>
+      <div class="not-found__actions">
+        <a class="btn btn--lime" href="/products/">Browse the catalog <Icon name="arrow-up-right" size={16} /></a>
+        <a class="btn btn--outline" style="color:var(--paper);border-color:var(--line-light);" href="/bulk-b2b/">Contact the export desk <Icon name="mail" size={16} /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import CTASection from '../../components/CTASection.astro';
+import { categories, productsInCategory } from '../../data';
+import type { Category } from '../../data/types';
+import { formatPrice } from '../../lib/format';
+import {
+  breadcrumbSchema,
+  collectionPageSchema,
+  faqSchema,
+  itemListSchema,
+  webpageSchema,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const categoryProducts = productsInCategory(category.slug);
+const priceFrom = Math.min(...categoryProducts.map((product) => product.priceFrom));
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Categories', href: '/categories/' },
+  { name: category.name },
+];
+const title = `${category.navLabel} — USD Pricing`;
+const description = `${category.tagline}. ${category.productCount} products and ${category.offerCount} box formats with USD pricing, actual content, and lot COA support. Research use only.`;
+
+const faqs = [
+  {
+    q: `What products are listed in ${category.name}?`,
+    a: `The category currently contains ${categoryProducts.length} products: ${categoryProducts.map((product) => product.name).join(', ')}. Each product page lists box formats, actual content, and USD list pricing.`,
+  },
+  {
+    q: `What is the lowest listed price in this category?`,
+    a: `The lowest current list price in ${category.name} is ${formatPrice(priceFrom)} USD per box. Prices cover the product only and are quoted on the 1.5× catalog basis; freight, duties, and volume terms are confirmed in writing.`,
+  },
+  {
+    q: `Can I request a COA for a product in this category?`,
+    a: `Yes. Every product is supported by lot-specific COA documentation on request. Send the product name, catalog code, and pack format so the available lot record can be matched accurately.`,
+  },
+  {
+    q: `Can I combine products from this category in one order?`,
+    a: `Yes. Mixed-SKU orders can be consolidated into one quotation, with a single packing list and commercial invoice where practical. Confirm the destination and any documentation requirements in the RFQ.`,
+  },
+];
+
+const otherCategories = categories.filter((item) => item.slug !== category.slug).slice(0, 3);
+const schemas = [
+  collectionPageSchema(category),
+  webpageSchema(title, description, `/categories/${category.slug}/`),
+  breadcrumbSchema(crumbs),
+  itemListSchema(category.name, categoryProducts, `/categories/${category.slug}/`),
+  faqSchema(faqs),
+];
+---
+<BaseLayout title={title} description={description} path={`/categories/${category.slug}/`} schemas={schemas}>
+  <PageHero
+    eyebrow={`Category · ${String(categories.findIndex((item) => item.slug === category.slug) + 1).padStart(2, '0')} / ${String(categories.length).padStart(2, '0')}`}
+    title={category.name}
+    accent="catalog."
+    intro={category.intro}
+    crumbs={crumbs}
+    compact
+  >
+    <div class="category-hero__meta">
+      <div class="category-hero__meta-item"><strong>{category.productCount}</strong><span>Products</span></div>
+      <div class="category-hero__meta-item"><strong>{category.offerCount}</strong><span>Box formats</span></div>
+      <div class="category-hero__meta-item"><strong>{formatPrice(priceFrom)}</strong><span>From / box</span></div>
+    </div>
+  </PageHero>
+
+  <section class="category-intro">
+    <div class="container">
+      <div class="category-intro__inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Research frame</p>
+          <h2>What this collection is built to support.</h2>
+        </div>
+        <div class="category-intro__body">
+          <p>
+            {category.intro} The catalog does not make clinical claims or provide dosing guidance. Product pages
+            describe the material class, research context, pack configuration, and documentation pathway.
+          </p>
+          <div class="category-focus">
+            {category.focus.map((focus, index) => (
+              <div class="category-focus__item"><span>{String(index + 1).padStart(2, '0')}</span>{focus}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>{category.short} products</p>
+          <h2>{categoryProducts.length} products, <em>all priced per box.</em></h2>
+        </div>
+        <a class="text-link section-heading__action" href="/products/">Search the full catalog <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-grid">
+        {categoryProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div class="catalog-note">
+        <strong>Price context.</strong> The “from” price reflects the smallest listed box format in this category.
+        Cost per mg can differ substantially between formats. Compare the price table on each product page before
+        selecting a pack size. All prices are USD per box on the 1.5× list basis, excluding freight and duties.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Category questions</p>
+          <h2>Before you <em>quote.</em></h2>
+        </div>
+      </div>
+      <FaqList items={faqs} openFirst />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Adjacent collections</p>
+          <h2>Keep exploring.</h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        {otherCategories.map((item) => (
+          <CategoryCard category={item} index={categories.findIndex((c) => c.slug === item.slug)} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Category RFQ"
+    title="Build a quote from"
+    accent="this collection."
+    body={`Send the ${category.short.toLowerCase()} SKUs and quantities you need. We will confirm current lots, COA availability, packing, and freight in one written quotation.`}
+    primaryLabel="Request a category quote"
+    secondaryLabel="Ask a technical question"
+  />
+</BaseLayout>

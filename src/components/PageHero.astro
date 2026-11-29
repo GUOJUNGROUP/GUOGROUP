@@ -1,0 +1,33 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Crumb {
+  name: string;
+  href?: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  intro: string;
+  crumbs: Crumb[];
+  compact?: boolean;
+}
+const { eyebrow, title, accent, intro, crumbs, compact = false } = Astro.props;
+---
+<section class:list={['page-hero', { 'page-hero--compact': compact }]}>
+  <div class="page-hero__grain" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-hero__grid">
+      <div class="page-hero__copy">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__line" aria-hidden="true"></span>{eyebrow}</p>
+        <h1>{title}{accent && <> <em>{accent}</em></>}</h1>
+      </div>
+      <div class="page-hero__aside">
+        <p>{intro}</p>
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

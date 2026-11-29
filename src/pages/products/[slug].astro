@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import VialArt from '../../components/VialArt.astro';
+import PurchasePanel from '../../components/PurchasePanel.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FaqList from '../../components/FaqList.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { products, relatedProducts } from '../../data';
+import type { Product } from '../../data/types';
+import { formatPrice } from '../../lib/format';
+import { priceNote, complianceShort } from '../../lib/site';
+import {
+  breadcrumbSchema,
+  faqSchema,
+  productSchema,
+  webpageSchema,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+
+const accentByCategory: Record<string, string> = {
+  'metabolic-incretin': 'lime',
+  'repair-immune': 'coral',
+  'mitochondrial-longevity': 'amber',
+  'growth-hormone-igf': 'sage',
+  'neuro-melanocortin': 'violet',
+  'skin-hair-aesthetic': 'rose',
+  'peptide-blends': 'lime',
+  'vitamins-specialty': 'amber',
+  'lab-supplies': 'sage',
+};
+const tone = accentByCategory[product.category] ?? 'lime';
+const related = relatedProducts(product, 3);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Products', href: '/products/' },
+  { name: product.categoryName, href: `/categories/${product.category}/` },
+  { name: product.name },
+];
+
+const actuals = [...new Set(product.offers.map((offer) => offer.actualContent))];
+const numericActuals = product.offers
+  .map((offer) => offer.actualContent.match(/^([\d.]+)\s*mg$/i))
+  .map((match) => (match ? Number(match[1]) : null));
+const allNumericActuals = numericActuals.every((value) => value !== null);
+const actualFact =
+  actuals.length === 1 && actuals[0] === 'N/A'
+    ? 'Not listed — see lot COA'
+    : allNumericActuals
+      ? `${Math.min(...numericActuals)}–${Math.max(...numericActuals)} mg`
+      : actuals.join(' · ');
+const strengthRange = product.offers.length
+  ? `${product.offers[0].strength}${product.offers.length > 1 ? ` – ${product.offers[product.offers.length - 1].strength}` : ''}`
+  : 'See table';
+const seoName = product.name.replace(
+  /\s*\((Thymosin Beta-4 Acetate|Bremelanotide|Lab Reference|Human|Vasoactive Intestinal Peptide)\)/g,
+  '',
+);
+const title = `${seoName} — Research Material & COA`;
+const description = `${product.name} (${product.abbrDisplay}) research material from ${formatPrice(product.priceFrom)}/box. ${product.offerCount} box format${product.offerCount === 1 ? '' : 's'}, ≥99% HPLC release spec, actual content and lot COA support. Research use only.`;
+
+const packList = product.offers.map((offer) => offer.packLabel).join('; ');
+const actualList = product.offers.map((offer) => `${offer.packLabel} — ${offer.actualContent}`).join('; ');
+const faqs = [
+  {
+    q: `What box formats are available for ${product.name}?`,
+    a: `${product.name} is catalogued in ${product.offerCount} box format${product.offerCount === 1 ? '' : 's'}: ${packList}. Each box contains the stated number of vials; most peptide boxes contain ten. Pack counts are shown again on the quotation.`,
+  },
+  {
+    q: `What is the actual content of ${product.name}?`,
+    a: `The supplier-reported actual content by format is: ${actualList}. Actual content is a lot-level analytical value and can differ from label strength. Confirm the current lot COA before experimental use.`,
+  },
+  {
+    q: `How is ${product.name} priced?`,
+    a: `List prices range from ${formatPrice(product.priceFrom)} to ${formatPrice(product.priceTo)} USD per box on the published 1.5× catalog basis. The price covers the product only; freight, duties, and special handling are quoted separately. Volume pricing is available by RFQ.`,
+  },
+  {
+    q: `Can I review a COA for ${product.name} before ordering?`,
+    a: `Yes. Send the SKU and pack format by email or WhatsApp. We will provide the available lot-specific COA with identity, HPLC purity, and actual content. A representative COA may be shared during evaluation; the final COA is matched to the shipped lot.`,
+  },
+];
+const schemas = [
+  productSchema(product),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+  webpageSchema(title, description, `/products/${product.slug}/`),
+];
+---
+<BaseLayout title={title} description={description} path={`/products/${product.slug}/`} type="product" schemas={schemas}>
+  <section class="product-detail">
+    <div class="container">
+      <Breadcrumbs items={crumbs} theme="light" />
+      <div class="product-hero-grid">
+        <div class="product-gallery">
+          <div class:list={['product-visual', `tone-${tone}`]}>
+            <span class="product-visual__grid-label">MJ / {product.abbr} / Research material</span>
+            <span class="product-visual__lot">{product.codes[0] || 'CATALOG'} · RM</span>
+            <VialArt
+              name={product.name}
+              label={product.abbr}
+              seed={product.slug}
+              tone={tone}
+              size="lg"
+              class="product-visual__vial"
+            />
+            <div class="product-visual__caption">
+              <span>{product.format}</span>
+              <span>{product.offerCount} box format{product.offerCount === 1 ? '' : 's'}</span>
+            </div>
+          </div>
+          <div class="product-gallery__notes">
+            <span><Icon name="file" size={14} /> Lot COA available on request</span>
+            <span>Sealed vials · pack count stated per format</span>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-info__topline">
+            <a class="pill pill--lime" href={`/categories/${product.category}/`}>{product.categoryName}</a>
+            <span class="pill">Research use only</span>
+            {product.featured && <span class="pill">Selected catalog</span>}
+          </div>
+          <h1>{product.name}</h1>
+          <p class="product-info__abbr">Catalog code <strong>{product.abbrDisplay}</strong> · {product.offerCount} box format{product.offerCount === 1 ? '' : 's'}</p>
+          <p class="product-info__summary">{product.summary}</p>
+          <div class="product-info__klass">
+            <span>Molecular / material class</span>
+            {product.klass}
+          </div>
+          {product.note && (
+            <p class="product-info__note"><Icon name="alert" size={15} /> {product.note}</p>
+          )}
+          <PurchasePanel product={product} />
+        </div>
+      </div>
+
+      <div class="product-facts">
+        <div class="product-fact"><span>Catalog formats</span><strong>{product.offerCount} boxes · {strengthRange}</strong></div>
+        <div class="product-fact"><span>Actual content</span><strong>{actualFact}</strong></div>
+        <div class="product-fact"><span>Purity specification</span><strong>{product.purity}</strong></div>
+        <div class="product-fact"><span>Format & documentation</span><strong>{product.format} · {product.coa}</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-content">
+    <div class="container">
+      <div class="product-content-grid">
+        <aside class="product-content-aside reveal">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Product dossier</p>
+          <h2>Research context, specs, and the paper trail.</h2>
+          <p>
+            This page is structured for laboratory and procurement review. No dosing, clinical, or human-use
+            guidance is provided.
+          </p>
+          <div class="documentation-box">
+            <span class="documentation-box__icon"><Icon name="shield" size={19} /></span>
+            <div>
+              <h3>Documentation available</h3>
+              <p>Lot COA · identity · HPLC purity · actual content · packing list and commercial invoice at order stage.</p>
+            </div>
+          </div>
+        </aside>
+
+        <div class="product-content-main">
+          <h2 style="font-size:clamp(2rem,3.5vw,3rem);line-height:.98;">{product.name} in the catalog</h2>
+          <h3>What this material is</h3>
+          <p>{product.summary}</p>
+          <p>
+            {product.name} is catalogued under {product.categoryName}. The material is supplied as {product.format.toLowerCase()}
+            in the box configurations listed below. {product.use}
+          </p>
+
+          <h3>Research focus</h3>
+          <ul class="focus-list">
+            {product.focus.map((item, i) => (
+              <li><span>{String(i + 1).padStart(2, '0')}</span>{item}</li>
+            ))}
+          </ul>
+
+          <h3>All box formats, actual content and prices</h3>
+          <p>
+            Label strength and measured actual content are shown separately. Prices are USD per box on the 1.5×
+            list basis. {priceNote}
+          </p>
+          <SpecTable product={product} />
+
+          <h3>Quality & COA</h3>
+          <p>
+            The catalog release specification is ≥99% by HPLC. Lot-specific certificates of analysis are available
+            on request and include identity and analytical results; actual content is reported per format where
+            listed. Purity and content are lot-level values, and a representative COA is not a guarantee for a
+            future lot.
+          </p>
+          <p>
+            Need independent third-party testing or a specific analytical method? Include the requirement in your
+            RFQ. Availability, lead time, and cost are confirmed separately.
+          </p>
+
+          <h3>Handling & storage</h3>
+          <p>{product.storage}</p>
+          <p>
+            Handle only by qualified personnel under an approved laboratory protocol. Use appropriate personal
+            protective equipment and institutional waste procedures. Do not use the material for human or veterinary
+            administration.
+          </p>
+
+          <h3>Procurement and pricing notes</h3>
+          <p>
+            One box per SKU is available at list price; volume pricing is reviewed from five boxes per SKU. Mixed-SKU
+            orders can be consolidated for a single quotation. Freight, insurance, duties, taxes, and special handling
+            are quoted separately. Payment terms and quotation validity are stated on the proforma invoice.
+          </p>
+
+          <h3>{product.name} — common questions</h3>
+          <FaqList items={faqs} openFirst />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" style="background:var(--white);">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Related catalog</p>
+          <h2>Adjacent research tools.</h2>
+        </div>
+        <a class="text-link section-heading__action" href={`/categories/${product.category}/`}>All {product.categoryShort} products <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="product-grid">
+        {related.map((item) => <ProductCard product={item} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow={`Quote ${product.name}`}
+    title="Ready to check the"
+    accent="current lot?"
+    body={`Send the format or SKU you need. We will confirm availability, lot-specific COA, actual content, freight and commercial terms in writing.`}
+    primaryLabel="Build a multi-SKU RFQ"
+    secondaryLabel="Message on WhatsApp"
+  />
+  <section class="section--tight" style="padding-bottom:40px;">
+    <div class="container">
+      <p style="max-width:900px;color:var(--muted);font-size:9.5px;line-height:1.75;">
+        <strong style="color:var(--ink);">Research-use notice.</strong> {complianceShort}
+        Catalog names that originated in the supplier list are retained for identification. No statement on this
+        page is intended to diagnose, treat, cure, or prevent disease.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

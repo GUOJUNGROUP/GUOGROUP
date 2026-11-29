@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FaqList from '../components/FaqList.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { buyerTypes, site, complianceShort } from '../lib/site';
+import { stats } from '../data';
+import { breadcrumbSchema, faqSchema, serviceSchema, webpageSchema } from '../lib/seo';
+
+const title = 'Bulk & Wholesale Research Peptides — B2B RFQ';
+const description =
+  'US-focused B2B and bulk research peptide supply. Transparent USD/box pricing, volume review from five boxes, lot COA, and written quotations.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Bulk & B2B supply' },
+];
+const faqs = [
+  {
+    q: 'What is the minimum order for a B2B quotation?',
+    a: 'One box per SKU is available at published list price. Volume review starts at five boxes per SKU, and mixed-SKU orders can be consolidated. Final MOQ and stock allocation are confirmed in the written quotation.',
+  },
+  {
+    q: 'Are volume discounts guaranteed?',
+    a: 'No. The table shows review thresholds, not a discount schedule. Volume pricing depends on the SKU, current lot, quantity, destination, and freight. A written quote will state the exact price and validity period.',
+  },
+  {
+    q: 'Can you consolidate multiple SKUs into one shipment?',
+    a: 'Yes, where the products, pack formats, and destination allow. Consolidation can reduce freight cost and simplify receiving. Any temperature, documentation, or carrier constraints are confirmed before dispatch.',
+  },
+  {
+    q: 'What documents are included with a B2B order?',
+    a: 'At quotation stage we provide the line-item quotation and available lot COA. At dispatch, the commercial invoice and packing list are aligned to the order and lot. Certificates of origin or other documents may be available on request and are quoted separately.',
+  },
+  {
+    q: 'Do you ship to US distributors and resellers?',
+    a: 'Distributor and reseller inquiries are reviewed case by case. We ask for the intended market, storage and handling plan, and the regulatory basis for resale. Mingji Bio may decline an order that does not meet research-use or jurisdiction requirements.',
+  },
+  {
+    q: 'How do I start an RFQ?',
+    a: 'Use the RFQ form to prepare an email or WhatsApp message, or write directly to gjwybox2005@gmail.com. Include the product names, catalog codes, pack formats, quantities, ship-to country/state, and any documentation requirements.',
+  },
+];
+const schemas = [
+  serviceSchema(),
+  webpageSchema(title, description, '/bulk-b2b/'),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+];
+---
+<BaseLayout title={title} description={description} path="/bulk-b2b/" schemas={schemas}>
+  <PageHero
+    eyebrow="B2B & bulk supply"
+    title="Wholesale, without the"
+    accent="guesswork."
+    intro="For distributors, laboratories, clinics, and brand teams that need a documented supply route. Send quantities; receive a line-item quotation with lot data, freight, and commercial terms."
+    crumbs={crumbs}
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>1</strong><span>Box list MOQ</span></div>
+      <div class="catalog-hero__stat"><strong>5+</strong><span>Volume review</span></div>
+      <div class="catalog-hero__stat"><strong>{stats.offers}</strong><span>Quoted formats</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="b2b-intro">
+        <div class="b2b-intro__copy">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>How we work</p>
+          <h2>A supply conversation, <em>not a checkout.</em></h2>
+          <p>
+            Research purchasing has a different risk profile from consumer commerce. The lot matters, the
+            documentation matters, and the route matters. Our B2B desk quotes the specific material and destination
+            instead of pretending every SKU is a commodity.
+          </p>
+          <p>
+            You get a single commercial thread from first enquiry to dispatch: product availability, lot COA,
+            packing configuration, freight, duties, payment terms, and the receiving documents.
+          </p>
+          <div class="b2b-actions">
+            <a class="btn btn--ink" href="#rfq">Start an RFQ <Icon name="arrow-right" size={16} /></a>
+            <a class="btn btn--outline" href={site.whatsappUrl} target="_blank" rel="noopener">WhatsApp the desk <Icon name="whatsapp" size={16} /></a>
+          </div>
+        </div>
+        <aside class="b2b-snapshot">
+          <p class="b2b-snapshot__label">Buyer profile</p>
+          <h3>Who we can quote</h3>
+          <ul>
+            {buyerTypes.slice(0, 7).map((type) => <li><Icon name="check" size={13} />{type}</li>)}
+          </ul>
+          <div class="b2b-snapshot__foot">
+            <span>Orders subject to research-use and jurisdiction review.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2" style="padding-top:0;">
+    <div class="container">
+      <div class="tier-grid">
+        <div class="tier-card">
+          <span class="tier-card__n">01</span>
+          <p class="tier-card__qty">1 box / SKU</p>
+          <h3>List price</h3>
+          <p>Published USD/box price. Useful for evaluation, single-lot comparison, or a first order.</p>
+          <span class="tier-card__meta">Written quote recommended</span>
+        </div>
+        <div class="tier-card tier-card--featured">
+          <span class="tier-card__n">02</span>
+          <p class="tier-card__qty">5–9 boxes / SKU</p>
+          <h3>Volume review</h3>
+          <p>Pricing and freight are reviewed together. Consolidated shipping can be quoted across SKUs.</p>
+          <span class="tier-card__meta">Most common B2B entry</span>
+        </div>
+        <div class="tier-card">
+          <span class="tier-card__n">03</span>
+          <p class="tier-card__qty">10–24 boxes / SKU</p>
+          <h3>Program quote</h3>
+          <p>Larger allocations with lot documentation, packing plan, and delivery schedule confirmed in writing.</p>
+          <span class="tier-card__meta">Documentation review included</span>
+        </div>
+        <div class="tier-card">
+          <span class="tier-card__n">04</span>
+          <p class="tier-card__qty">25+ boxes / SKU</p>
+          <h3>Custom supply</h3>
+          <p>Multi-SKU or repeat-order supply plan. Scope, timing, and commercial terms are quoted individually.</p>
+          <span class="tier-card__meta">By written agreement</span>
+        </div>
+      </div>
+      <p class="tier-note">
+        Review thresholds are not a guaranteed discount schedule. Final price depends on the SKU, current lot,
+        quantity, destination, and freight. A quotation is valid only for the period stated on it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="b2b-docs">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>RFQ checklist</p>
+          <h2>What to send for a fast, accurate quote.</h2>
+          <p class="b2b-docs__intro">
+            The fastest quotations come from a clean SKU list. You do not need an account or a cart to start.
+          </p>
+        </div>
+        <ol class="checklist">
+          <li><span>01</span><div><strong>Product and code</strong><p>Name plus catalog abbreviation, e.g. Retatrutide RT or BPC-157 BC5.</p></div></li>
+          <li><span>02</span><div><strong>Pack and quantity</strong><p>Format (e.g. 10 mg × 10 vials) and number of boxes per SKU.</p></div></li>
+          <li><span>03</span><div><strong>Destination</strong><p>Country and state/province, plus any known import or institutional requirement.</p></div></li>
+          <li><span>04</span><div><strong>Documentation</strong><p>Lot COA needs, independent testing, labelling, or temperature-control requirements.</p></div></li>
+          <li><span>05</span><div><strong>Timing</strong><p>Target delivery window, split-shipment preference, and quote deadline.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rfq-section" id="rfq" style="background:var(--white);">
+    <div class="container">
+      <div class="rfq-layout">
+        <aside class="rfq-aside">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Direct contact</p>
+          <h2>Start the <em>conversation.</em></h2>
+          <p>
+            The form prepares a structured message in your own email or WhatsApp. Nothing is submitted to a server,
+            and no payment details are requested.
+          </p>
+          <div class="rfq-aside__contacts">
+            <div class="rfq-aside__contact"><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div class="rfq-aside__contact"><span>Phone / WhatsApp</span><a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a></div>
+            <div class="rfq-aside__contact"><span>Location</span><strong>{site.location}</strong></div>
+            <div class="rfq-aside__contact"><span>Hours</span><strong>{site.hours}</strong></div>
+          </div>
+          <p style="margin-top:20px;color:var(--muted);font-size:9px;line-height:1.65;">{complianceShort}</p>
+        </aside>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>B2B questions</p>
+          <h2>Commercial details, <em>plainly stated.</em></h2>
+        </div>
+      </div>
+      <FaqList items={faqs} openFirst />
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="One SKU or twenty"
+    title="Put the list in front of"
+    accent="a human."
+    body="Send your quantities and destination. We will confirm the lot, the price basis, the documents, and the route before anything is paid."
+    primaryLabel="Open the RFQ form"
+    primaryHref="/bulk-b2b/#rfq"
+    secondaryLabel="Message the export desk"
+  />
+</BaseLayout>

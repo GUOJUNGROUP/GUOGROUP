@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CTASection from '../components/CTASection.astro';
+import Icon from '../components/Icon.astro';
+import { homeFaqs, faqGroups, allFaqs } from '../data/faq';
+import { site } from '../lib/site';
+import { breadcrumbSchema, faqSchema, webpageSchema } from '../lib/seo';
+
+const title = 'FAQ — Research Peptides, COA & US Shipping';
+const description =
+  'Answers on research peptide purity, COA documentation, actual content, USD/box pricing, MOQ, US shipping, payment, and research-use compliance.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'FAQ' },
+];
+const schemas = [
+  webpageSchema(title, description, '/faq/'),
+  breadcrumbSchema(crumbs),
+  faqSchema(allFaqs),
+];
+---
+<BaseLayout title={title} description={description} path="/faq/" schemas={schemas}>
+  <PageHero
+    eyebrow="Frequently asked"
+    title="The answers page."
+    accent="No runaround."
+    intro="Pricing, purity, documentation, shipping, and the limits of what we can supply. If the answer is not here, the export desk is one message away."
+    crumbs={crumbs}
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>{allFaqs.length}</strong><span>Answers</span></div>
+      <div class="catalog-hero__stat"><strong>1.5×</strong><span>Price basis</span></div>
+      <div class="catalog-hero__stat"><strong>COA</strong><span>On request</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-layout">
+        <aside class="faq-aside">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Quick reference</p>
+          <h2>What buyers ask <em>most.</em></h2>
+          <p>
+            The short list covers price basis, minimums, purity, and the research-use boundary. Detailed answers
+            follow by topic.
+          </p>
+          <div class="faq-aside__contact">
+            <span>Still stuck?</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay} <Icon name="whatsapp" size={14} /></a>
+          </div>
+        </aside>
+        <div>
+          <div class="faq-featured">
+            <p class="faq-featured__label">Top questions</p>
+            <FaqList items={homeFaqs} openFirst />
+          </div>
+
+          {faqGroups.map((group, groupIndex) => (
+            <div class="faq-group" id={`faq-${groupIndex + 1}`}>
+              <div class="faq-group__head">
+                <span class="faq-group__n">{String(groupIndex + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2>{group.title}</h2>
+                  <p>{group.intro}</p>
+                </div>
+              </div>
+              <FaqList items={group.items} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:26px;">
+    <div class="container">
+      <div class="faq-disclaimer">
+        <Icon name="alert" size={18} />
+        <p>
+          Nothing on this page is medical, legal, or regulatory advice. Product availability, labelling, and lawful
+          import depend on the destination and intended research use. Buyers must perform their own due diligence
+          and comply with applicable law.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Unanswered question"
+    title="Ask it"
+    accent="directly."
+    body="Send the product, destination, and the exact question. We will answer with the current lot and commercial context, not a canned brochure."
+    primaryLabel="Contact the export desk"
+    primaryHref="/contact/"
+    secondaryLabel="Message on WhatsApp"
+  />
+</BaseLayout>

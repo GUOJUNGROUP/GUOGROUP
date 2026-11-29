@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import FaqList from '../../components/FaqList.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { comparisons } from '../../data/comparisons';
+import type { Comparison } from '../../data/comparisons';
+import { getProduct } from '../../data';
+import { formatPrice } from '../../lib/format';
+import { articleSchema, breadcrumbSchema, faqSchema, webpageSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return comparisons.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+interface Props {
+  comparison: Comparison;
+}
+const { comparison } = Astro.props;
+const [productA, productB] = comparison.productSlugs.map(getProduct);
+const [nameA, nameB] = comparison.shortTitle.split(' vs ');
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Compare', href: '/compare/' },
+  { name: comparison.shortTitle },
+];
+const title = `${comparison.shortTitle} — Research Comparison`;
+const description = comparison.description;
+const schemas = [
+  articleSchema({
+    title: comparison.title,
+    description: comparison.description,
+    path: `/compare/${comparison.slug}/`,
+    datePublished: comparison.updated,
+    dateModified: comparison.updated,
+  }),
+  webpageSchema(title, description, `/compare/${comparison.slug}/`),
+  breadcrumbSchema(crumbs),
+  faqSchema(comparison.faqs),
+];
+---
+<BaseLayout title={title} description={description} path={`/compare/${comparison.slug}/`} type="article" schemas={schemas}>
+  <PageHero
+    eyebrow={`Research comparison · reviewed ${comparison.updated}`}
+    title={nameA}
+    accent={`vs ${nameB}.`}
+    intro={comparison.intro}
+    crumbs={crumbs}
+  >
+    <div class="catalog-hero__stats">
+      <div class="catalog-hero__stat"><strong>{productA.abbr}</strong><span>{productA.name}</span></div>
+      <div class="catalog-hero__stat"><strong>{productB.abbr}</strong><span>{productB.name}</span></div>
+      <div class="catalog-hero__stat"><strong>USD</strong><span>Per box</span></div>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="compare-page-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Side by side</p>
+          <h2>Catalog facts, <em>not marketing.</em></h2>
+        </div>
+        <p>Last reviewed {comparison.updated} · catalog data and published molecular descriptions</p>
+      </div>
+
+      <div class="compare-table-wrap table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Attribute</th>
+              <th scope="col"><a href={`/products/${productA.slug}/`}>{productA.name} <span aria-hidden="true">↗</span></a></th>
+              <th scope="col"><a href={`/products/${productB.slug}/`}>{productB.name} <span aria-hidden="true">↗</span></a></th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparison.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.a}</td>
+                <td>{row.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-bottom">
+        <div class="compare-takeaway">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Research takeaway</p>
+          <h2>How to read the difference.</h2>
+          <ul class="takeaway-list">
+            {comparison.takeaway.map((item, index) => (
+              <li><span>{String(index + 1).padStart(2, '0')}</span>{item}</li>
+            ))}
+          </ul>
+          <div class="compare-caveat">
+            <Icon name="alert" size={16} />
+            <p>
+              This is not a clinical comparison, a dosing guide, or a recommendation for human use. Select material
+              based on your approved protocol and independent literature review.
+            </p>
+          </div>
+        </div>
+        <div class="compare-product-links">
+          <p class="compare-product-links__label">Open the product dossiers</p>
+          <a href={`/products/${productA.slug}/`}>
+            <span>{productA.name}</span>
+            <small>{productA.offerCount} formats · from {formatPrice(productA.priceFrom)}/box</small>
+            <Icon name="arrow-up-right" size={17} />
+          </a>
+          <a href={`/products/${productB.slug}/`}>
+            <span>{productB.name}</span>
+            <small>{productB.offerCount} formats · from {formatPrice(productB.priceFrom)}/box</small>
+            <Icon name="arrow-up-right" size={17} />
+          </a>
+        </div>
+      </div>
+
+      <div class="compare-products">
+        <div class="section-heading">
+          <div class="section-heading__main">
+            <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Catalog entries</p>
+            <h2>Review the full specification.</h2>
+          </div>
+        </div>
+        <div class="product-grid">
+          <ProductCard product={productA} />
+          <ProductCard product={productB} />
+        </div>
+      </div>
+
+      <div class="compare-faq">
+        <div class="section-heading">
+          <div class="section-heading__main">
+            <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Comparison questions</p>
+            <h2>Common <em>follow-ups.</em></h2>
+          </div>
+        </div>
+        <FaqList items={comparison.faqs} openFirst />
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Quote either compound"
+    title="The catalog is"
+    accent="the next step."
+    body="Request the current lot, actual content, and a written quotation for either product — or build a multi-SKU RFQ for the full study."
+    primaryLabel="Request a quotation"
+    secondaryLabel="Ask a technical question"
+  />
+</BaseLayout>

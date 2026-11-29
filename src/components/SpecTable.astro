@@ -1,0 +1,45 @@
+---
+import type { Product } from '../data/types';
+import { formatPrice } from '../lib/format';
+import Icon from './Icon.astro';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+---
+<p class="table-scroll-hint"><Icon name="arrow-right" size={14} /> Swipe horizontally to view all columns</p>
+<div class="table-wrap spec-table-wrap">
+  <table class="spec-table">
+    <caption class="sr-only">Specifications, actual content and USD list prices for {product.name}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Code</th>
+        <th scope="col">Pack format</th>
+        <th scope="col">Actual content</th>
+        <th scope="col">List price</th>
+        <th scope="col">SKU</th>
+      </tr>
+    </thead>
+    <tbody>
+      {product.offers.map((offer) => (
+        <tr>
+          <td><span class="code-tag">{offer.code}</span></td>
+          <td>
+            <span class="spec-table__pack">{offer.packLabel}</span>
+            {offer.duplicateQuote && <span class="spec-table__flag">Alternate quote</span>}
+          </td>
+          <td>
+            <span class="actual-value">{offer.actualContent}</span>
+            {offer.actualContentNote && <span class="spec-table__note">{offer.actualContentNote}</span>}
+          </td>
+          <td><strong>{formatPrice(offer.price)}</strong><span class="spec-table__unit">/box</span></td>
+          <td><span class="sku-value">{offer.sku}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<div class="spec-table__footer">
+  <p><Icon name="info" size={15} /> Actual content is the supplier’s reported lot value and can differ from label strength. Confirm the current lot COA before ordering.</p>
+</div>

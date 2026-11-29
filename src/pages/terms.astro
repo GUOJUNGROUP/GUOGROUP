@@ -1,0 +1,120 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../lib/site';
+
+const title = 'Terms of Sale';
+const description =
+  'Commercial terms for Mingji Bio research material orders: quotations, pricing, payment, shipping, returns, compliance, warranties, and governing law.';
+---
+<LegalPage
+  label="Terms of sale"
+  title="The commercial"
+  seoTitle={title}
+  accent="frame."
+  intro="These terms apply to quotations and orders for research materials. The written quotation and proforma invoice control the specific commercial details."
+  description={description}
+  path="/terms/"
+  updated="29 November 2026"
+>
+  <h2>1. Acceptance</h2>
+  <p>
+    These terms govern quotations, sales, and supply by {site.legalName} (“Mingji Bio”). By requesting a
+    quotation or placing an order, the buyer accepts these terms and the research-use policy. If the buyer’s
+    purchase order contains conflicting terms, Mingji Bio’s written quotation and these terms control unless
+    expressly agreed otherwise in a signed document.
+  </p>
+
+  <h2>2. Research-use condition</h2>
+  <p>
+    All products are sold for laboratory research use only and are not for human or veterinary use, diagnosis,
+    treatment, cure, prevention, cosmetic application, food, or resale as a medicine or supplement. The buyer must
+    be qualified and must comply with the research-use policy and applicable law. This condition is fundamental to
+    every sale.
+  </p>
+
+  <h2>3. Quotations and pricing</h2>
+  <p>
+    Published list prices are in US dollars per box on the 1.5× catalog basis and cover the product only. They do
+    not include freight, insurance, duties, taxes, customs brokerage, special packaging, testing, or any service
+    not expressly listed. A written quotation states its validity period and the applicable commercial terms.
+    Prices may change after the quotation expires or if the specification, quantity, destination, or lot changes.
+  </p>
+
+  <h2>4. Orders and acceptance</h2>
+  <p>
+    An order is accepted only when Mingji Bio issues a written order confirmation or proforma invoice and receives
+    any required payment or approval. We may decline or cancel an order for stock, documentation, compliance,
+    sanctions, buyer-eligibility, or destination reasons. If we cancel an order after payment and cannot supply an
+    agreed substitute, the affected amount will be refunded.
+  </p>
+
+  <h2>5. Payment</h2>
+  <p>
+    Payment methods and terms are stated on the proforma invoice. Do not send card numbers or bank credentials by
+    ordinary email. Payment instructions are valid only when issued through the quotation package from our verified
+    contact addresses. Bank charges and currency-conversion costs are the buyer’s responsibility unless stated
+    otherwise.
+  </p>
+
+  <h2>6. Shipping, title, and risk</h2>
+  <p>
+    Shipping terms are stated in the quotation (for example, EXW, FOB, DAP, or DDP where available). Risk and title
+    pass as stated in those terms. The buyer is responsible for import clearance, duties, taxes, permits, and
+    compliance unless a different arrangement is confirmed in writing. Delivery dates are estimates unless a
+    specific date is expressly guaranteed in the quotation.
+  </p>
+
+  <h2>7. Inspection and returns</h2>
+  <p>
+    The buyer must inspect the shipment promptly and report visible damage, shortage, or a documented quality
+    discrepancy within seven days of delivery. Keep the packaging and material intact and do not use compromised
+    material. Returns require prior written authorisation. Research materials are not eligible for change-of-mind
+    returns once shipped, to the extent permitted by law. If a verified quality nonconformance is our responsibility,
+    we may repair, replace, or refund the affected product at our option.
+  </p>
+
+  <h2>8. Documentation and limited warranty</h2>
+  <p>
+    We warrant that the product supplied corresponds in identity and lot to the documentation provided for that
+    shipment, subject to normal analytical variation and the stated specification. The buyer’s exclusive remedy for
+    a breach of this warranty is replacement or refund of the affected product. Except as expressly stated, products
+    are supplied without any other warranty, express or implied, including fitness for a particular purpose or
+    non-infringement, to the fullest extent permitted by law.
+  </p>
+
+  <h2>9. Limitation of liability</h2>
+  <p>
+    To the fullest extent permitted by law, Mingji Bio is not liable for indirect, incidental, special,
+    consequential, punitive, or lost-profit damages, or for loss of data, reputation, or research time. Our total
+    liability arising from an order will not exceed the amount paid to Mingji Bio for the product giving rise to
+    the claim. Nothing in these terms excludes liability that cannot lawfully be excluded.
+  </p>
+
+  <h2>10. Compliance and indemnity</h2>
+  <p>
+    The buyer is responsible for the lawful import, possession, handling, use, storage, disposal, and resale of the
+    products, and for obtaining any required permits or approvals. The buyer will indemnify Mingji Bio against claims,
+    losses, or penalties arising from the buyer’s unlawful use, misrepresentation, or breach of these terms, to the
+    extent permitted by law.
+  </p>
+
+  <h2>11. Intellectual property and brand references</h2>
+  <p>
+    Catalog content, product descriptions, and site design are owned by or licensed to Mingji Bio and may not be
+    copied for commercial use without permission. Third-party brand names, if referenced, are used only to identify
+    a catalog item or formulation style and do not imply affiliation or endorsement.
+  </p>
+
+  <h2>12. Governing law and disputes</h2>
+  <p>
+    These terms are governed by the laws of the People’s Republic of China, without regard to conflict-of-law
+    rules. The parties will first attempt to resolve a dispute through good-faith commercial discussion. If that
+    fails, the dispute will be submitted to the competent court in Guangzhou, Guangdong, China, unless a different
+    forum is required by mandatory law.
+  </p>
+
+  <h2>13. Contact</h2>
+  <p>
+    Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a> · {site.phoneDisplay}.
+  </p>
+</LegalPage>
