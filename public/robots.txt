@@ -54,4 +54,4 @@ Allow: /
 User-agent: meta-externalagent
 Allow: /
 
-Sitemap: https://mingji.com/sitemap.xml
+Sitemap: https://mjbiolab.com/sitemap.xml

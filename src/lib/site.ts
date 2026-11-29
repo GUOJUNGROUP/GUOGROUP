@@ -1,8 +1,8 @@
 export const site = {
   name: 'Mingji Bio',
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
-  domain: 'mingji.com',
-  url: 'https://mingji.com',
+  domain: 'mjbiolab.com',
+  url: 'https://mjbiolab.com',
   email: 'gjwybox2005@gmail.com',
   phoneDisplay: '+852 6196 6635',
   phoneE164: '+85261966635',

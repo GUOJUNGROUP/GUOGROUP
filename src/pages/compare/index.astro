@@ -20,13 +20,13 @@ const schemas = [
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Mingji Bio research comparisons',
-    url: 'https://mingji.com/compare/',
+    url: 'https://mjbiolab.com/compare/',
     numberOfItems: comparisons.length,
     itemListElement: comparisons.map((comparison, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: comparison.shortTitle,
-      url: `https://mingji.com/compare/${comparison.slug}/`,
+      url: `https://mjbiolab.com/compare/${comparison.slug}/`,
     })),
   },
 ];

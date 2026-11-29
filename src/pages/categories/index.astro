@@ -17,13 +17,13 @@ const categoryListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Mingji Bio research categories',
-  url: 'https://mingji.com/categories/',
+  url: 'https://mjbiolab.com/categories/',
   numberOfItems: categories.length,
   itemListElement: categories.map((category, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: category.name,
-    url: `https://mingji.com/categories/${category.slug}/`,
+    url: `https://mjbiolab.com/categories/${category.slug}/`,
   })),
 };
 const schemas = [

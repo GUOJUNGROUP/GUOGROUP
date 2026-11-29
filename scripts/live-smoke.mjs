@@ -28,8 +28,8 @@ const home = await page.evaluate(async () => {
     title: document.title,
     h1: document.querySelector('h1')?.textContent?.trim(),
     bodyFont: getComputedStyle(document.body).fontFamily,
-    manropeLoaded: document.fonts.check('16px "Manrope Variable"'),
-    newsreaderLoaded: document.fonts.check('16px "Newsreader Variable"'),
+    sourceSansLoaded: document.fonts.check('16px "Source Sans 3 Variable"'),
+    sourceSerifLoaded: document.fonts.check('16px "Source Serif 4 Variable"'),
     horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
   };
 });

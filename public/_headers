@@ -1,4 +1,4 @@
-# Cloudflare Pages headers for https://mingji.com
+# Cloudflare Workers Static Assets headers for https://mjbiolab.com
 # Security headers are applied globally. Asset caching is immutable because
 # Astro fingerprints files under /_astro/ and font assets.
 

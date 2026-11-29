@@ -21,7 +21,7 @@ const rows = JSON.parse(readFileSync(resolve(root, 'data/quotation-1.5x.json'), 
 const SITE = {
   name: 'Mingji Bio',
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
-  url: 'https://mingji.com',
+  url: 'https://mjbiolab.com',
   email: 'gjwybox2005@gmail.com',
   phone: '+852 6196 6635',
   phoneE164: '+85261966635',

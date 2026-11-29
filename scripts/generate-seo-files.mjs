@@ -19,7 +19,7 @@ const catalog = JSON.parse(readFileSync(resolve(root, 'src/data/catalog.json'), 
 const comparisonSource = readFileSync(resolve(root, 'src/data/comparisons.ts'), 'utf8');
 const comparisonSlugs = [...comparisonSource.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1]);
 
-const base = 'https://mingji.com';
+const base = 'https://mjbiolab.com';
 const today = new Date().toISOString().slice(0, 10);
 const money = (value) =>
   new Intl.NumberFormat('en-US', {

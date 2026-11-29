@@ -98,8 +98,8 @@ const home = await page.evaluate(async () => {
   return {
     bodyFont: body,
     h1Font: h1,
-    manropeLoaded: document.fonts.check('16px "Manrope Variable"'),
-    newsreaderLoaded: document.fonts.check('16px "Newsreader Variable"'),
+    sourceSansLoaded: document.fonts.check('16px "Source Sans 3 Variable"'),
+    sourceSerifLoaded: document.fonts.check('16px "Source Serif 4 Variable"'),
   };
 });
 

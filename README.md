@@ -1,6 +1,6 @@
 # Mingji Bio — Headless Research Peptide Catalog
 
-Production-ready static storefront and B2B research catalog for **Guangdong Mingji Biotechnology Co., Ltd. (Mingji Bio)**, built for `https://mingji.com`.
+Production-ready static storefront and B2B research catalog for **Guangdong Mingji Biotechnology Co., Ltd. (Mingji Bio)**, built for `https://mjbiolab.com`.
 
 The project is deliberately **not** a Shopify/WooCommerce storefront. It is a headless, pre-rendered catalog with a typed product data layer, a public JSON endpoint, transparent USD/box list pricing, and a quotation flow that works without a server-side cart. The result is a fast, crawlable, edge-cacheable site that search engines and AI answer engines can read in full.
 
@@ -15,10 +15,13 @@ The project is deliberately **not** a Shopify/WooCommerce storefront. It is a he
 | Price basis | 1.5× catalog benchmark, USD per box |
 | Purity basis | ≥99% by HPLC release specification |
 | Framework | Astro 5 static output |
+| Typography | Source Sans 3 + Source Serif 4 (OFL, self-hosted) |
 | Hosting | Cloudflare Workers Static Assets (GitHub → Worker) |
 | Worker | `guogroup` |
 | Live preview | `https://guogroup.guojun-bdc.workers.dev` |
-| Canonical domain | `https://mingji.com` (DNS binding pending) |
+| Canonical domain | `https://mjbiolab.com` |
+| `www` handling | 301 to apex via the Worker host redirect |
+| Domain status | Custom domains attached; DNS records pending |
 | Server runtime | None for the public site |
 | JavaScript | ~2.3 KB Astro prefetch + ~8 KB dependency-free enhancement script |
 | RFQ | Client-side email / WhatsApp message builder (no form database) |
@@ -95,9 +98,12 @@ mingji-bio/
 │   ├── data/                      # generated products.json / categories.json
 │   ├── images/                    # OG card, icons, logo
 │   ├── scripts/site.js            # client enhancements (no dependencies)
+│   ├── robots.txt                 # search + AI crawler policy
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   └── site.webmanifest
+├── worker/
+│   └── index.js                   # www → apex 301, then ASSETS.fetch
 ├── scripts/
 │   ├── build-catalog.mjs          # source → typed site catalog + API JSON
 │   ├── generate-seo-files.mjs     # sitemap.xml, llms.txt, llms-full.txt
@@ -232,9 +238,9 @@ Output directory: dist
 Node version:     22
 ```
 
-`wrangler.toml` configures an **assets-only Worker** with `directory = "./dist"`, `not_found_handling = "404-page"`, and `force-trailing-slash` HTML handling. There is no `main` script. Cloudflare's GitHub integration builds the repo and runs `wrangler deploy`; the resulting Worker is `guogroup`.
+`wrangler.toml` configures Workers Static Assets with `directory = "./dist"`, `not_found_handling = "404-page"`, and `force-trailing-slash` HTML handling. A small `worker/index.js` host redirect sends `www.mjbiolab.com` to the apex with a 301, then delegates all other requests to the `ASSETS` binding. There is no application backend. Cloudflare's GitHub integration builds the repo and runs `wrangler deploy`; the resulting Worker is `guogroup`.
 
-Connect the GitHub repository in **Workers & Pages → Create → Workers → Import a repository**, set the build command to `pnpm build`, and add `mingji.com` as a custom domain. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full walkthrough, domain setup, optional GitHub Actions deployment, and post-deploy verification.
+Connect the GitHub repository in **Workers & Pages → Create → Workers → Import a repository**, set the build command to `pnpm build`, and add both `mjbiolab.com` and `www.mjbiolab.com` as custom domains. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full walkthrough, domain setup, optional GitHub Actions deployment, and post-deploy verification.
 
 `public/_headers` and `public/_redirects` are supported by Workers Static Assets. The CSP (`font-src 'self' data:` covers Fontsource's inlined subset), immutable `/_astro/*` caching, CORS on `/data/*`, and content types for sitemap/LLM files are preserved. `pnpm qa:csp` verifies the real header against the built site.
 
@@ -278,7 +284,7 @@ node scripts/live-smoke.mjs https://guogroup.guojun-bdc.workers.dev
 ## Deployment boundaries
 
 - This is a **static** site. It does not process payments, store form submissions, or authenticate users.
-- The Worker is assets-only. If you add a Worker script later, add a `main` entry and keep the `assets` configuration; do not remove the static build.
+- The Worker is an assets-first static site plus a host redirect. If you add application logic later, extend `worker/index.js` and preserve the `ASSETS` binding and `run_worker_first` behavior.
 - The RFQ is a message composer, not a CRM. Orders and quotes happen in email/WhatsApp until a proper back office is connected.
 - Product availability, lead times, and payment terms are deliberately **quote-based**, not live inventory.
 - The supplier quotation is a snapshot. Re-run the import and review the catalog before claiming current stock or pricing.

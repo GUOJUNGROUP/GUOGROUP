@@ -12,7 +12,7 @@ The Worker is named `guogroup`.
 
 **Live preview:** `https://guogroup.guojun-bdc.workers.dev`
 
-The latest Cloudflare Workers build for commit `39f6777` is successful. The preview passes the local and live smoke tests. The canonical `mingji.com` domain still needs to be attached to this Worker (see section 6); until then, use the `workers.dev` preview URL.
+The latest Cloudflare Workers build on `main` is successful. The preview passes the local and live smoke tests. `mjbiolab.com` and `www.mjbiolab.com` are attached as custom domains in the Worker; their DNS records are the remaining item before the apex domain goes live.
 
 ## 1. Prerequisites
 
@@ -67,16 +67,20 @@ name = "guogroup"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+main = "./worker/index.js"
+
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "force-trailing-slash"
+run_worker_first = true
 ```
 
 Key points:
 
-- There is **no `main`** entry. This is an assets-only Worker.
-- `name` must match the Worker created in Cloudflare (`guogroup`).
+- `worker/index.js` is a small host-level redirect: it sends `www.mjbiolab.com` to `https://mjbiolab.com` with a 301, preserving path and query string.
+- Every other request is handed to `env.ASSETS.fetch`, so normal static asset routing and the custom 404 page are preserved.
 - `directory` points at the Astro output. Do not point it at `public/`.
 - `_headers` and `_redirects` are supported by Workers Static Assets and are copied from `public/` into `dist/` by Astro.
 - `force-trailing-slash` keeps the canonical URL shape consistent with the sitemap and internal links.
@@ -158,21 +162,19 @@ Do not use `wrangler pages deploy` for this Worker. That command creates a Pages
 
 ## 6. Custom domain and DNS
 
-The canonical production domain is `https://mingji.com`.
+The canonical production domain is `https://mjbiolab.com`.
 
-1. Add `mingji.com` as a zone in the same Cloudflare account, or delegate its nameservers to Cloudflare.
+1. Confirm `mjbiolab.com` is a zone in the same Cloudflare account. Its current nameservers are `piotr.ns.cloudflare.com` and `karina.ns.cloudflare.com`.
 2. Worker → **Settings → Domains & Routes → Add → Custom domain**.
-3. Enter `mingji.com` and follow the DNS prompt.
-4. Add `www.mingji.com` as a second custom domain or create a Redirect Rule:
+3. Add `mjbiolab.com` and `www.mjbiolab.com`. Both are attached in the current account.
+4. If Cloudflare does not auto-create the DNS records, add these proxied records in the `mjbiolab.com` zone:
+   - `AAAA` · name `@` · content `100::` · Proxied
+   - `AAAA` · name `www` · content `100::` · Proxied
+5. Do **not** add a separate `www` Redirect Rule: `worker/index.js` already returns a 301 from `www.mjbiolab.com` to the apex, preserving path and query string.
+6. Set **SSL/TLS → Overview → Full (strict)** and enable **Always Use HTTPS**.
+7. Keep `astro.config.mjs` `site` at `https://mjbiolab.com`.
 
-   ```text
-   https://www.mingji.com/*  →  https://mingji.com/$1  (301)
-   ```
-
-5. Set **SSL/TLS → Overview → Full (strict)** and enable **Always Use HTTPS**.
-6. Keep `astro.config.mjs` `site` at `https://mingji.com`.
-
-If `mingji.com` is registered elsewhere and not yet on Cloudflare, complete the nameserver change first. The Worker can remain available on `workers.dev` during propagation.
+If the zone is not in the account, delegate its nameservers to Cloudflare first. The Worker can remain available on `workers.dev` during propagation.
 
 ## 7. Headers, redirects and caching
 
@@ -208,7 +210,7 @@ Workers Static Assets does not expose Pages' `_routes.json`; the Worker is asset
 
 ## 8. Search and AI crawler verification
 
-1. Google Search Console → add `mingji.com` (domain property) → submit `https://mingji.com/sitemap.xml`.
+1. Google Search Console → add `mjbiolab.com` (domain property) → submit `https://mjbiolab.com/sitemap.xml`.
 2. Bing Webmaster Tools → submit the same sitemap.
 3. Confirm `robots.txt` allows `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, and `CCBot`.
 4. Inspect `/`, `/products/retatrutide/`, `/bulk-b2b/`, and `/coa-and-qc/` in Search Console.
