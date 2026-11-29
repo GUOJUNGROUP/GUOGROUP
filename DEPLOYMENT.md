@@ -1,24 +1,33 @@
-# Deployment — GitHub + Cloudflare Pages
+# Deployment — GitHub + Cloudflare Workers Static Assets
 
-This site is a static Astro build. There is no server, database, or runtime secret required for the public catalog. Cloudflare Pages serves the generated `dist/` directory from its global edge.
+This project is a static Astro build deployed as an **assets-only Cloudflare Worker**. There is no application server, database, or runtime secret required for the public catalog. The Worker serves the generated `dist/` directory from Cloudflare's edge.
+
+The production repository is:
+
+```text
+https://github.com/GUOJUNGROUP/GUOGROUP
+```
+
+The Worker is named `guogroup`.
 
 ## 1. Prerequisites
 
-- GitHub repository containing this project (private or public).
-- Cloudflare account with `mingji.com` added as a zone.
+- GitHub repository with write access.
+- Cloudflare account `bdc2c0f3fa67e99ec6537288e56f92d9`.
 - Node.js 20.11+ locally (22 recommended).
-- pnpm 11.28.5 (`corepack enable` is fine).
+- pnpm 11.28.5.
 
-Verify locally first:
+Verify locally:
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm test
 pnpm check
 pnpm build
+pnpm dlx wrangler@latest deploy --dry-run
 ```
 
-`pnpm build` must produce:
+The build must produce:
 
 ```text
 dist/index.html
@@ -38,147 +47,190 @@ dist/data/products.json
 ## 2. Push to GitHub
 
 ```bash
-git init
 git add .
 git commit -m "Build Mingji Bio headless research catalog"
-git branch -M main
-git remote add origin git@github.com:YOUR_ACCOUNT/YOUR_REPO.git
-git push -u origin main
+git push origin main
 ```
 
-Do not commit `.env` files, Cloudflare API tokens, or the original supplier workbook. The public data file already excludes supplier cost.
+Do not commit `.env` files, Cloudflare API tokens, or the original supplier workbook. The public data file excludes supplier cost.
 
-## 3. Create the Cloudflare Pages project
+## 3. The Wrangler configuration
 
-### Option A — native Git integration (recommended)
-
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select the repository and `main` branch.
-3. Use these build settings:
-
-   | Setting | Value |
-   | --- | --- |
-   | Framework preset | Astro |
-   | Build command | `pnpm build` |
-   | Build output directory | `dist` |
-   | Root directory | `/` (repository root) |
-   | Node version | `22` |
-
-4. Add `NODE_VERSION=22` as a build environment variable if the dashboard does not expose a Node selector. pnpm is read from `packageManager` (`pnpm@11.28.5`); if the build image does not honour it, add `PNPM_VERSION=11.28.5`.
-5. Deploy. The first build should produce **90 pages**.
-6. Under **Settings → Builds & deployments**, confirm the production branch is `main`. Pull requests and non-production branches become preview deployments automatically.
-
-The repository includes `wrangler.toml` with:
+`wrangler.toml` is intentionally a Workers Static Assets configuration, **not** a Pages configuration:
 
 ```toml
-name = "mingji-bio"
+name = "guogroup"
 compatibility_date = "2026-11-01"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+html_handling = "force-trailing-slash"
+```
+
+Key points:
+
+- There is **no `main`** entry. This is an assets-only Worker.
+- `name` must match the Worker created in Cloudflare (`guogroup`).
+- `directory` points at the Astro output. Do not point it at `public/`.
+- `_headers` and `_redirects` are supported by Workers Static Assets and are copied from `public/` into `dist/` by Astro.
+- `force-trailing-slash` keeps the canonical URL shape consistent with the sitemap and internal links.
+- `404-page` serves `dist/404.html` for unknown routes.
+
+### Why the first Cloudflare build failed
+
+The initial Worker was connected to a repository whose `wrangler.toml` still contained the Pages-only setting:
+
+```toml
 pages_build_output_dir = "dist"
 ```
 
-You do not need to run Wrangler to use Git integration.
+Workers Builds runs `wrangler deploy`, which ignored that Pages setting and found no `[assets]` directory, producing:
 
-### Option B — direct upload from a workstation
+```text
+If are uploading a directory of assets, you can either:
+- Specify the path to the directory of assets via the command line: (ex: `npx wrangler deploy --assets=./dist`)
+- Or add the following to your "wrangler.toml" file:
 
-```bash
-pnpm install --frozen-lockfile
-pnpm build
-npx wrangler pages deploy dist --project-name mingji-bio --branch main
+[assets]
+directory = "./dist"
 ```
 
-You must be authenticated with `npx wrangler login`, or set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the shell. Do not commit the token.
+The configuration now includes `[assets]` and has been validated locally with:
 
-### Option C — GitHub Actions
+```bash
+pnpm dlx wrangler@latest deploy --dry-run
+```
 
-`.github/workflows/deploy-cloudflare.yml` is a manual workflow:
+That dry run reads the built assets from `dist/` and exits cleanly. No `main` script is required.
 
-1. Create a Cloudflare API token with **Cloudflare Pages: Edit** for the account.
-2. Add repository secrets:
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
-3. GitHub → **Actions** → **Deploy to Cloudflare Pages** → **Run workflow**.
-4. The workflow runs tests, type checks, build, then:
+## 4. Connect GitHub to Cloudflare (Workers Builds)
 
-   ```bash
-   pages deploy dist --project-name=mingji-bio --branch=main
-   ```
+1. Cloudflare Dashboard → **Workers & Pages** → **Create**.
+2. Choose **Workers** → **Import a repository**.
+3. Select `GUOJUNGROUP/GUOGROUP`.
+4. Worker name: **`guogroup`** (must match `wrangler.toml`).
+5. Build settings:
 
-The regular `.github/workflows/ci.yml` runs on pushes and pull requests without deployment credentials.
+   | Setting | Value |
+   | --- | --- |
+   | Root directory | `/` |
+   | Build command | `pnpm build` |
+   | Deploy command | `npx wrangler deploy` |
+   | Node version | `22` |
 
-## 4. Custom domain and DNS
+6. Add `NODE_VERSION=22` as a build environment variable if the build image does not expose a Node selector.
+7. Save and deploy.
 
-1. Cloudflare Pages project → **Custom domains** → **Set up a custom domain**.
-2. Add `mingji.com`.
-3. Add `www.mingji.com` and redirect it to the apex, or create a Cloudflare Redirect Rule:
+The build should show:
+
+```text
+Build: pnpm build
+Deploy: npx wrangler deploy
+Read 211 files from the assets directory .../dist
+Uploaded ...
+Deployed guogroup triggers
+```
+
+The default URL is:
+
+```text
+https://guogroup.<your-workers-subdomain>.workers.dev
+```
+
+The exact subdomain is shown under the Worker's **Settings → Domains & Routes**.
+
+## 5. Re-deploy after a fix
+
+Cloudflare Workers Builds re-runs automatically on a push to the connected production branch (`main`). If the old deployment remains visible:
+
+1. Open **Workers & Pages → guogroup → Deployments**.
+2. Choose **Retry build** or **Deploy latest commit**.
+3. Confirm the build uses the new `wrangler.toml` with `[assets]`.
+4. If Cloudflare cached the previous commit, wait for the new commit to appear; the commit is `19348a5` or later.
+
+Do not use `wrangler pages deploy` for this Worker. That command creates a Pages project, not the `guogroup` Worker.
+
+## 6. Custom domain and DNS
+
+The canonical production domain is `https://mingji.com`.
+
+1. Add `mingji.com` as a zone in the same Cloudflare account, or delegate its nameservers to Cloudflare.
+2. Worker → **Settings → Domains & Routes → Add → Custom domain**.
+3. Enter `mingji.com` and follow the DNS prompt.
+4. Add `www.mingji.com` as a second custom domain or create a Redirect Rule:
 
    ```text
    https://www.mingji.com/*  →  https://mingji.com/$1  (301)
    ```
 
-4. If `mingji.com` is registered elsewhere, change its nameservers to Cloudflare first. If the domain is already in Cloudflare, the required `CNAME`/flattened apex record is created automatically.
 5. Set **SSL/TLS → Overview → Full (strict)** and enable **Always Use HTTPS**.
-6. Confirm the canonical host in `astro.config.mjs` is exactly `https://mingji.com`. It is already set.
+6. Keep `astro.config.mjs` `site` at `https://mingji.com`.
 
-## 5. Headers, redirects and caching
+If `mingji.com` is registered elsewhere and not yet on Cloudflare, complete the nameserver change first. The Worker can remain available on `workers.dev` during propagation.
 
-`public/_headers` is copied to `dist/_headers` and applied by Cloudflare Pages. It sets:
-- `Content-Security-Policy` with self-hosted scripts/styles, `font-src 'self' data:` for Fontsource’s inlined subset, data images, and mailto form action.
+## 7. Headers, redirects and caching
+
+`public/_headers` and `public/_redirects` are supported by Workers Static Assets. They provide:
+
+- `Content-Security-Policy` with self-hosted scripts/styles, `font-src 'self' data:` for Fontsource's inlined subset, data images, and mailto form action.
 - `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`.
 - One-year immutable caching for fingerprinted `/_astro/*` assets.
 - One-hour caching and `Access-Control-Allow-Origin: *` for `/data/*.json`.
 - Correct `Content-Type` for `sitemap.xml`, `robots.txt`, `llms.txt`, and `llms-full.txt`.
-
-`public/_redirects` protects canonical URLs and maps old or guessed paths such as `/shop/`, `/wholesale/`, `/quality/`, `/category/:slug`, and common product shortcuts. It also exposes `/llms` as `/llms.txt`.
+- Canonical trailing-slash and legacy-path redirects.
 
 After deployment:
 
 ```bash
-curl -I https://mingji.com/ | sed -n '1,30p'
-curl -I https://mingji.com/data/products.json
-curl -s https://mingji.com/robots.txt
-curl -s https://mingji.com/sitemap.xml | head
-curl -s https://mingji.com/llms.txt | head
+curl -I https://guogroup.<subdomain>.workers.dev/ | sed -n '1,30p'
+curl -I https://guogroup.<subdomain>.workers.dev/data/products.json
+curl -s https://guogroup.<subdomain>.workers.dev/robots.txt
+curl -s https://guogroup.<subdomain>.workers.dev/sitemap.xml | head
+curl -s https://guogroup.<subdomain>.workers.dev/llms.txt | head
 ```
 
 Expected:
 
 - `HTTP/2 200`
-- `content-security-policy`, `strict-transport-security`, and `x-content-type-options` present.
+- CSP and HSTS headers present.
 - `application/json; charset=utf-8` on the data endpoint.
 - `Sitemap:` line in robots.
 - 89 `<url>` entries in the sitemap.
-- `llms.txt` contains the 63-product catalog summary.
+- 63 product links in `llms.txt`.
 
-## 6. Search and AI crawler verification
+Workers Static Assets does not expose Pages' `_routes.json`; the Worker is assets-only, so no routes file is required.
+
+## 8. Search and AI crawler verification
 
 1. Google Search Console → add `mingji.com` (domain property) → submit `https://mingji.com/sitemap.xml`.
 2. Bing Webmaster Tools → submit the same sitemap.
-3. Cloudflare → **Crawler Hints** (optional) to notify search engines of changes.
-4. Confirm `robots.txt` allows `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, and `CCBot`.
-5. Use Search Console URL Inspection on `/`, `/products/retatrutide/`, `/bulk-b2b/`, and `/coa-and-qc/`.
-6. Monitor AI citation manually with brand queries such as `Mingji Bio research peptides` and product/price queries. Log citations in a spreadsheet; do not rely on rank-trackers for AI answers.
+3. Confirm `robots.txt` allows `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, and `CCBot`.
+4. Inspect `/`, `/products/retatrutide/`, `/bulk-b2b/`, and `/coa-and-qc/` in Search Console.
+5. Monitor AI citations manually for `Mingji Bio research peptides` and product/price queries.
 
-## 7. Post-deploy checks
+## 9. Post-deploy checks
 
 - [ ] All 90 pages return 200 (or the expected redirect).
-- [ ] `https://mingji.com/` redirects from `https://www.mingji.com/` with one hop.
-- [ ] No mixed content warnings in DevTools.
+- [ ] `/`, `/products/`, and `/products/retatrutide/` render with CSS and fonts.
+- [ ] No mixed-content warnings in DevTools.
 - [ ] Fonts load from `/_astro/` (no Google Fonts request).
 - [ ] Mobile menu opens and closes.
 - [ ] Catalog search finds `Semax`, `RT`, and `100 mg`.
 - [ ] Product spec selector updates price, WhatsApp href, and email href.
-- [ ] RFQ form and prefilled `?product=retatrutide&sku=RT` work.
+- [ ] RFQ form and `?product=retatrutide&sku=RT` prefill work.
 - [ ] `data/products.json` contains 63 products and no `basePrice`.
-- [ ] `llms-full.txt` includes all 63 products.
+- [ ] `llms-full.txt` includes all 63 products and 114 offers.
 - [ ] JSON-LD parses on a product page; test with Schema Markup Validator and Google Rich Results Test.
 - [ ] Lighthouse mobile: Performance ≥ 95, Accessibility 100, Best Practices 100, SEO 100 (targets, not guarantees).
 - [ ] No “FDA approved”, “cure”, “treat”, “safe for human use”, or dosing language appears anywhere.
 
-## 8. Rollback
+## 10. Rollback
 
-Cloudflare Pages keeps every deployment. In **Deployments**, select the last good production deployment → **Rollback**. If a bad data change was committed, revert the data commit, re-run `pnpm build`, and redeploy; do not patch `dist/` by hand.
+Cloudflare keeps Worker versions. In **Workers & Pages → guogroup → Deployments**, select a previous successful deployment and roll back. For a bad data change, revert the commit, rebuild, and redeploy; do not patch `dist/` by hand.
 
-## 9. Updating the catalog
+## 11. Updating the catalog
 
 1. Receive a new quotation workbook.
 2. Run:
@@ -187,10 +239,30 @@ Cloudflare Pages keeps every deployment. In **Deployments**, select the last goo
    python scripts/import-quotation.py "path/to/new-quotation.xlsx"
    pnpm build
    pnpm test
+   pnpm dlx wrangler@latest deploy --dry-run
    ```
 
 3. Review the diff in `data/quotation-1.5x.json`, `src/data/catalog.json`, `/data/*.json`, and `llms-full.txt`.
 4. Check that 114 offers are still expected; add or remove editorial metadata in `scripts/build-catalog.mjs` if the product mix changed.
-5. Commit and let Cloudflare Pages rebuild.
+5. Commit and let Cloudflare Workers Builds deploy the new version.
 
-If the new workbook changes product names, the build intentionally fails with “No editorial metadata for source product” rather than publishing an undescribed product. Add the metadata before deploying.
+If the new workbook changes product names, the build intentionally fails with “No editorial metadata for source product” rather than publishing an undescribed product.
+
+## 12. Optional GitHub Actions deployment
+
+`.github/workflows/deploy-cloudflare.yml` uses `cloudflare/wrangler-action@v3` with `command: deploy`.
+
+Add repository secrets:
+
+- `CLOUDFLARE_API_TOKEN` — token with **Account → Workers Scripts → Edit** and **Account → Workers R2 Storage → Edit** if needed for assets upload; include the target account.
+- `CLOUDFLARE_ACCOUNT_ID` — `bdc2c0f3fa67e99ec6537288e56f92d9`.
+
+Then run **Actions → Deploy to Cloudflare Workers → Run workflow**. The GitHub integration is still the primary deployment path; the Action is a fallback for manual deployments.
+
+## 13. Local production check
+
+```bash
+pnpm build
+pnpm qa:csp       # serves dist/ with the production CSP
+pnpm preview      # visual check at http://127.0.0.1:4321
+```

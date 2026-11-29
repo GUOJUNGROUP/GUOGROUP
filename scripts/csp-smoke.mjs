@@ -1,5 +1,5 @@
 /**
- * Local smoke test for the Cloudflare Pages CSP and asset paths.
+ * Local smoke test for the Cloudflare Workers Static Assets CSP and asset paths.
  * Serves dist/ with the same global security headers used in public/_headers.
  */
 import http from 'node:http';

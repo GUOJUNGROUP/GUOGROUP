@@ -1,15 +1,11 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Workers
 
-# Manual deployment path. The recommended production path is Cloudflare Pages'
-# native Git integration; this workflow is useful for previews or emergency
-# deploys from a clean GitHub runner.
+# Optional manual deployment path. The production path is Cloudflare Workers
+# Builds connected to GUOJUNGROUP/GUOGROUP; adding the two repository secrets
+# below also enables this workflow as a fallback.
+
 on:
   workflow_dispatch:
-    inputs:
-      branch:
-        description: Cloudflare Pages branch name
-        required: true
-        default: main
 
 permissions:
   contents: read
@@ -20,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy static site
+    name: Deploy static assets Worker
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: production
@@ -45,9 +41,10 @@ jobs:
       - name: Verify and build
         run: pnpm test && pnpm check && pnpm build
 
-      - name: Deploy with Wrangler
+      - name: Deploy assets-only Worker
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=mingji-bio --branch=${{ inputs.branch }}
+          wranglerVersion: '4.169.0'
+          command: deploy
