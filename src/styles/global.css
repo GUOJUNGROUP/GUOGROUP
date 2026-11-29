@@ -7280,3 +7280,512 @@ body {
     display: none;
   }
 }
+
+/* Readability v3 ¡ª functional copy only; display headlines are unchanged. */
+body {
+  font-size: 18px;
+}
+
+.btn {
+  font-size: 14px;
+}
+
+.btn--sm {
+  font-size: 13px;
+}
+
+.text-button {
+  font-size: 14px;
+}
+
+.announcement {
+  font-size: 12px;
+}
+
+.header-phone {
+  font-size: 13px;
+}
+
+.desktop-nav__link {
+  font-size: 16px;
+}
+
+.home-hero__desc {
+  font-size: 16.5px;
+}
+
+.page-hero__intro,
+.section-heading__intro {
+  font-size: 16px;
+}
+
+.home-metric span {
+  font-size: 12px;
+}
+
+.trust-item strong {
+  font-size: 14px;
+}
+
+.trust-item span {
+  font-size: 11px;
+}
+
+.hero-dossier__head {
+  font-size: 10.5px;
+}
+
+.hero-dossier__desc {
+  font-size: 14px;
+}
+
+.hero-dossier__stat span {
+  font-size: 10.5px;
+}
+
+.hero-dossier__stat strong {
+  font-size: 14px;
+}
+
+.hero-dossier__price span {
+  font-size: 11px;
+}
+
+.hero-dossier__price small {
+  font-size: 11px;
+}
+
+.hero-dossier__abbr {
+  font-size: 10.5px;
+}
+
+.product-card__status,
+.product-card__count,
+.product-card__cat,
+.product-card__code,
+.product-card__price,
+.product-card__price small {
+  font-size: 11.5px;
+}
+
+.product-card__tagline {
+  font-size: 14.5px;
+}
+
+.product-card__price strong {
+  font-size: 17px;
+}
+
+.category-card__body p {
+  font-size: 15px;
+}
+
+.category-card__foot span,
+.category-card__stats,
+.category-card__meta {
+  font-size: 11.5px;
+}
+
+.intro-side p,
+.answer-aside p {
+  font-size: 16px;
+}
+
+.intro-stat span {
+  font-size: 12px;
+}
+
+.catalog-note {
+  font-size: 14px;
+}
+
+.spec-table th {
+  font-size: 11px;
+}
+
+.spec-table td {
+  font-size: 13.5px;
+}
+
+.spec-table__pack,
+.spec-table__note {
+  font-size: 13px;
+}
+
+.spec-table__unit {
+  font-size: 10px;
+}
+
+.spec-table__footer p {
+  font-size: 11.5px;
+}
+
+.actual-value {
+  font-size: 13px;
+}
+
+.pill {
+  font-size: 11px;
+}
+
+.product-info__abbr {
+  font-size: 14px;
+}
+
+.product-info__summary {
+  font-size: 16px;
+}
+
+.product-info__klass {
+  font-size: 14px;
+}
+
+.product-fact span {
+  font-size: 11.5px;
+}
+
+.product-fact strong {
+  font-size: 14px;
+}
+
+.product-visual__grid-label,
+.product-visual__lot {
+  font-size: 10px;
+}
+
+.product-visual__caption {
+  font-size: 11px;
+}
+
+.product-content-main p {
+  font-size: 16px;
+}
+
+.product-content-aside p,
+.documentation-box p {
+  font-size: 15px;
+}
+
+.focus-list li {
+  font-size: 14px;
+}
+
+.purchase-panel__label {
+  font-size: 12.5px;
+}
+
+.purchase-panel__sub {
+  font-size: 12px;
+}
+
+.purchase-panel__actual,
+.purchase-panel__actual-label {
+  font-size: 12px;
+}
+
+.purchase-panel__actual strong {
+  font-size: 13.5px;
+}
+
+.spec-option__pack {
+  font-size: 13px;
+}
+
+.spec-option__bottom {
+  font-size: 13.5px;
+}
+
+.spec-option__bottom span {
+  font-size: 12px;
+}
+
+.purchase-panel__note {
+  font-size: 12px;
+}
+
+.tier-card p {
+  font-size: 15px;
+}
+
+.tier-card__qty {
+  font-size: 10.5px;
+}
+
+.tier-card__meta {
+  font-size: 10.5px;
+}
+
+.tier-note {
+  font-size: 12.5px;
+}
+
+.b2b-intro__copy p,
+.b2b-docs__intro {
+  font-size: 15.5px;
+}
+
+.b2b-snapshot li {
+  font-size: 14px;
+}
+
+.b2b-snapshot__label {
+  font-size: 11px;
+}
+
+.b2b-snapshot__foot {
+  font-size: 12px;
+}
+
+.lab-capability__copy > p {
+  font-size: 16px;
+}
+
+.lab-capability__grid strong {
+  font-size: 16px;
+}
+
+.lab-capability__grid span {
+  font-size: 12px;
+}
+
+.lab-capability__caption {
+  font-size: 11px;
+}
+
+.checklist strong {
+  font-size: 14px;
+}
+
+.checklist p {
+  font-size: 13.5px;
+}
+
+.field label {
+  font-size: 13px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-size: 16px;
+}
+
+.rfq-form__head-note {
+  font-size: 12px;
+}
+
+.rfq-form__status,
+.rfq-form__fallback {
+  font-size: 12px;
+}
+
+.rfq-aside > p {
+  font-size: 15px;
+}
+
+.rfq-aside__contact {
+  font-size: 14px;
+}
+
+.rfq-aside__contact span {
+  font-size: 11.5px;
+}
+
+.faq-item__q {
+  font-size: 16.5px;
+}
+
+.faq-item__answer p {
+  font-size: 15px;
+}
+
+.faq-aside > p {
+  font-size: 15px;
+}
+
+.faq-group__head p {
+  font-size: 14.5px;
+}
+
+.faq-disclaimer p {
+  font-size: 12.5px;
+}
+
+.faq-aside__contact a {
+  font-size: 13.5px;
+}
+
+.footer-brand__line {
+  font-size: 14.5px;
+}
+
+.footer-col h2 {
+  font-size: 11px;
+}
+
+.footer-col a {
+  font-size: 14.5px;
+}
+
+.footer-contact a,
+.footer-contact span {
+  font-size: 13px;
+}
+
+.footer-compliance p {
+  font-size: 13px;
+}
+
+.footer-compliance__label {
+  font-size: 12px;
+}
+
+.footer-bottom {
+  font-size: 12.5px;
+}
+
+.footer-quote__eyebrow {
+  font-size: 11px;
+}
+
+.cta-panel__note {
+  font-size: 11.5px;
+}
+
+.about-split__copy p,
+.about-value p {
+  font-size: 16px;
+}
+
+.about-compliance__rows > div {
+  font-size: 13.5px;
+}
+
+.contact-card > p,
+.contact-row {
+  font-size: 14.5px;
+}
+
+.prose p,
+.prose li,
+.prose table,
+.compare-table,
+.compare-card p {
+  font-size: 15.5px;
+}
+
+.logo__sub {
+  font-size: 9px;
+}
+
+.order-ticker__head {
+  font-size: 11px;
+}
+
+.order-ticker__row {
+  font-size: 12px;
+}
+
+.order-ticker__row span:last-child {
+  font-size: 9.5px;
+}
+
+.order-ticker__foot {
+  font-size: 10px;
+}
+
+@media (min-width: 1161px) and (max-width: 1320px) {
+  .desktop-nav__link {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1160px) {
+  .desktop-nav__link {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-hero__desc,
+  .page-hero__intro {
+    font-size: 16px;
+  }
+
+  .home-metric span {
+    font-size: 10.5px;
+  }
+
+  .trust-item span {
+    font-size: 10.5px;
+  }
+
+  .product-card__status,
+  .product-card__count,
+  .product-card__cat,
+  .product-card__code,
+  .product-card__price,
+  .product-card__price small {
+    font-size: 11px;
+  }
+
+  .product-card__tagline {
+    font-size: 14px;
+  }
+
+  .category-card__body p {
+    font-size: 14.5px;
+  }
+
+  .category-card__foot span,
+  .category-card__stats,
+  .category-card__meta {
+    font-size: 10.5px;
+  }
+
+  .spec-table th {
+    font-size: 10.5px;
+  }
+
+  .spec-table td {
+    font-size: 12.5px;
+  }
+
+  .product-content-main p {
+    font-size: 15.5px;
+  }
+
+  .faq-item__q {
+    font-size: 16px;
+  }
+
+  .faq-item__answer p {
+    font-size: 14.5px;
+  }
+
+  .footer-brand__line {
+    font-size: 13.5px;
+  }
+
+  .footer-col a {
+    font-size: 13.5px;
+  }
+
+  .footer-compliance p {
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    font-size: 11.5px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .order-ticker__row {
+    font-size: 11.5px;
+  }
+}
