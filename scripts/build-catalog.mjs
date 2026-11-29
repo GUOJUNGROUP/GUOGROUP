@@ -1400,7 +1400,7 @@ for (const category of categories) {
 const offers = catalog.flatMap((p) => p.offers);
 const data = {
   schemaVersion: '1.0.0',
-  generatedAt: new Date().toISOString(),
+  generatedAt: '2026-11-29T00:00:00.000Z',
   site: SITE,
   stats: {
     products: catalog.length,
