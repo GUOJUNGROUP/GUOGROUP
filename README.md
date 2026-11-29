@@ -17,6 +17,8 @@ The project is deliberately **not** a Shopify/WooCommerce storefront. It is a he
 | Framework | Astro 5 static output |
 | Hosting | Cloudflare Workers Static Assets (GitHub → Worker) |
 | Worker | `guogroup` |
+| Live preview | `https://guogroup.guojun-bdc.workers.dev` |
+| Canonical domain | `https://mingji.com` (DNS binding pending) |
 | Server runtime | None for the public site |
 | JavaScript | ~2.3 KB Astro prefetch + ~8 KB dependency-free enhancement script |
 | RFQ | Client-side email / WhatsApp message builder (no form database) |
@@ -104,6 +106,7 @@ mingji-bio/
 │   ├── generate-brand-assets.py   # OG card / icons / logo
 │   ├── qa.mjs                     # Playwright + axe QA (local)
 │   ├── csp-smoke.mjs              # production CSP smoke test
+│   ├── live-smoke.mjs             # live Worker smoke test
 │   ├── chrome-path.mjs            # cross-platform Chrome/Edge lookup
 │   ├── audit-seo-files.py         # sitemap / robots / llms count checks
 │   └── audit-product-schema.py    # Product JSON-LD inspection
@@ -264,6 +267,12 @@ Run the production-header smoke test separately (it starts its own local server 
 
 ```bash
 pnpm qa:csp
+```
+
+Run the live deployment smoke test against Cloudflare:
+
+```bash
+node scripts/live-smoke.mjs https://guogroup.guojun-bdc.workers.dev
 ```
 
 ## Deployment boundaries

@@ -10,6 +10,10 @@ https://github.com/GUOJUNGROUP/GUOGROUP
 
 The Worker is named `guogroup`.
 
+**Live preview:** `https://guogroup.guojun-bdc.workers.dev`
+
+The latest Cloudflare Workers build for commit `39f6777` is successful. The preview passes the local and live smoke tests. The canonical `mingji.com` domain still needs to be attached to this Worker (see section 6); until then, use the `workers.dev` preview URL.
+
 ## 1. Prerequisites
 
 - GitHub repository with write access.
