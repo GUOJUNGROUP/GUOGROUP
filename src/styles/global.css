@@ -7238,3 +7238,45 @@ body {
     font-size: 9.5px;
   }
 }
+
+/* Mobile order ticker: keep one compact row visible above the browser chrome. */
+@media (max-width: 760px) {
+  .order-ticker {
+    display: block;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 190px;
+  }
+
+  .order-ticker:hover,
+  .order-ticker:focus-within {
+    width: 190px;
+  }
+
+  .order-ticker__head {
+    padding: 9px 10px 8px;
+    font-size: 10px;
+  }
+
+  .order-ticker__window,
+  .order-ticker:hover .order-ticker__window,
+  .order-ticker:focus-within .order-ticker__window {
+    height: 24px;
+  }
+
+  .order-ticker__row {
+    height: 24px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .order-ticker__row span:last-child {
+    display: none;
+  }
+
+  .order-ticker__foot,
+  .order-ticker:hover .order-ticker__foot,
+  .order-ticker:focus-within .order-ticker__foot {
+    display: none;
+  }
+}
