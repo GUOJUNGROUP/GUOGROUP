@@ -6,6 +6,7 @@ import CategoryCard from '../components/CategoryCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import FaqList from '../components/FaqList.astro';
+import CatalogSearch from '../components/CatalogSearch.astro';
 import CTASection from '../components/CTASection.astro';
 import { categories, featuredProducts, getProduct, stats } from '../data';
 import { homeFaqs } from '../data/faq';
@@ -16,7 +17,7 @@ import { faqSchema, itemListSchema, webpageSchema } from '../lib/seo';
 const heroProduct = getProduct('retatrutide');
 const heroOffer = heroProduct.offers.find((offer) => offer.packLabel.startsWith('10 mg')) ?? heroProduct.offers[0];
 
-const title = 'Research Peptides & Lab Materials | Mingji Bio';
+const title = 'Research Peptides & Lab Materials | MJ Lab';
 const description =
   'US-focused B2B supply of 63 research peptides and 114 box formats. Published USD pricing, actual content, lot COA support, and direct quotes from Guangzhou.';
 
@@ -40,6 +41,12 @@ const schemas = [
             A 114-SKU catalog with published USD/box pricing, disclosed actual content, and lot-specific COA
             support — built for US laboratories, distributors, and serious research buyers.
           </p>
+          <CatalogSearch
+            id="home-catalog-search"
+            theme="dark"
+            class="home-hero__search"
+            placeholder="Search 63 compounds, codes, or pack sizes"
+          />
           <div class="home-hero__actions">
             <a class="btn btn--lime btn--lg" href="/products/">
               Browse the catalog
@@ -150,7 +157,7 @@ const schemas = [
         </div>
         <div class="intro-side reveal">
           <p>
-            Most catalogs stop at a compound name and a number. Mingji Bio publishes the full box configuration,
+            Most catalogs stop at a compound name and a number. MJ Lab publishes the full box configuration,
             the measured actual content, the USD list price, and the documentation path — so your procurement
             team can review the material before it ships.
           </p>
@@ -262,7 +269,7 @@ const schemas = [
             Pricing, purity, documentation and US supply — answered without a sales call. This block is written as
             a concise reference for research and procurement teams.
           </p>
-          <span class="answer-aside__meta"><span aria-hidden="true"></span>Reviewed 29 Nov 2026 · Mingji Bio</span>
+          <span class="answer-aside__meta"><span aria-hidden="true"></span>Reviewed 29 Nov 2026 · MJ Lab</span>
         </div>
         <FaqList items={homeFaqs} openFirst />
       </div>

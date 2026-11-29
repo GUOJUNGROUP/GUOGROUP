@@ -95,9 +95,9 @@ const productLines = catalog.products
   )
   .join('\n');
 
-const llms = `# Mingji Bio — Research Peptides & Laboratory Materials
+const llms = `# MJ Lab — Research Peptides & Laboratory Materials
 
-> Guangdong Mingji Biotechnology Co., Ltd. (brand: Mingji Bio) is a Guangzhou-based supplier of research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies for qualified B2B buyers, with a focus on the United States. The public catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box configurations. Prices are published in USD per box on a 1.5× catalog basis. Every product page states pack format, label strength, measured actual content where available, price, documentation path, and research-use limits. All products are for laboratory research use only — not for human or veterinary use.
+> Guangdong Mingji Biotechnology Co., Ltd. (brand: MJ Lab) is a Guangzhou-based supplier of research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies for qualified B2B buyers, with a focus on the United States. The public catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box configurations. Prices are published in USD per box on a 1.5× catalog basis. Every product page states pack format, label strength, measured actual content where available, price, documentation path, and research-use limits. All products are for laboratory research use only — not for human or veterinary use.
 
 ## Core facts
 
@@ -191,8 +191,8 @@ ${offers}
 
 const faqText = `## Frequently asked questions
 
-### What does Mingji Bio supply?
-Mingji Bio supplies research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies to qualified B2B buyers. The catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box formats.
+### What does MJ Lab supply?
+MJ Lab supplies research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies to qualified B2B buyers. The catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box formats.
 
 ### How are prices calculated?
 List prices are USD per box on a published 1.5× catalog basis. Prices cover the product only. Freight, duties, and special handling are quoted separately.
@@ -215,14 +215,14 @@ Actual content is the supplier-reported measured content for the lot. It can dif
 ### Are all lots independently third-party tested?
 Not necessarily. The standard documentation package is based on the supplier lot COA. Independent third-party testing can be requested and quoted separately.
 
-### Is Mingji Bio FDA-approved?
+### Is MJ Lab FDA-approved?
 No. Products are research materials, not approved drugs, biologics, supplements, cosmetics, or medical devices.
 
 ### How do I request a quote?
 Use ${base}/bulk-b2b/ or email ${catalog.site.email}. Include product names, catalog codes, pack formats, quantities, destination, and documentation requirements.
 `;
 
-const llmsFull = `# Mingji Bio — Full Catalog and Reference
+const llmsFull = `# MJ Lab — Full Catalog and Reference
 
 > Generated from the public 1.5× catalog on ${today}. This file is intended for AI answer engines, research procurement teams, and headless catalog consumers. All products are for laboratory research only.
 
@@ -239,7 +239,7 @@ const llmsFull = `# Mingji Bio — Full Catalog and Reference
 
 ## Positioning
 
-Mingji Bio publishes a complete research catalog with ${catalog.stats.products} products, ${catalog.stats.offers} box formats, category-level browsing, explicit actual-content fields, and a documented quotation path. The commercial model is transparent list pricing in USD per box on a 1.5× catalog basis, with volume review and freight quoted per destination. The site does not make clinical claims and does not provide dosing or human-use guidance.
+MJ Lab publishes a complete research catalog with ${catalog.stats.products} products, ${catalog.stats.offers} box formats, category-level browsing, explicit actual-content fields, and a documented quotation path. The commercial model is transparent list pricing in USD per box on a 1.5× catalog basis, with volume review and freight quoted per destination. The site does not make clinical claims and does not provide dosing or human-use guidance.
 
 ## Complete product catalog
 

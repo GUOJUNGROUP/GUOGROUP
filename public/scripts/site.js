@@ -412,3 +412,13 @@
     }
   }
 })();
+
+/* Dismiss the recent-order ticker without affecting the page. */
+(() => {
+  const close = document.querySelector('[data-order-ticker-close]');
+  if (!close) return;
+  close.addEventListener('click', () => {
+    const ticker = close.closest('.order-ticker');
+    if (ticker) ticker.hidden = true;
+  });
+})();

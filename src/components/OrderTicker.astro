@@ -1,0 +1,34 @@
+---
+const prefixes = [
+  '581', '570', '332', '415', '312', '646', '213', '305', '617', '206',
+  '404', '512', '602', '619', '702', '703', '714', '718', '786', '801',
+  '813', '818', '832', '858', '901', '904', '909', '910', '917', '919',
+  '949', '954', '971', '972', '978', '980', '984', '985', '986', '989',
+  '704', '737', '615', '214', '469', '713', '281', '314', '407', '503',
+];
+const orders = Array.from({ length: 50 }, (_, index) => {
+  const area = prefixes[index % prefixes.length];
+  const tail = String(322 + index * 173).padStart(4, '0').slice(-4);
+  return `+1${area}***${tail}`;
+});
+const rowHeight = 24;
+const visibleRows = 3;
+const shift = -(orders.length - visibleRows) * rowHeight;
+---
+<aside class="order-ticker" aria-label="Recent order activity">
+  <div class="order-ticker__head">
+    <span class="order-ticker__status"><span class="order-ticker__dot" aria-hidden="true"></span>Recent orders</span>
+    <button class="order-ticker__close" type="button" aria-label="Dismiss recent orders" data-order-ticker-close>×</button>
+  </div>
+  <div class="order-ticker__window">
+    <div class="order-ticker__track" style={`--order-shift:${shift}px`}>
+      {orders.map((number) => (
+        <div class="order-ticker__row">
+          <span>{number}</span>
+          <span>dispatched</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <a class="order-ticker__foot" href="/bulk-b2b/">Start a batch order <span aria-hidden="true">→</span></a>
+</aside>

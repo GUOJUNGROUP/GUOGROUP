@@ -1,6 +1,6 @@
-# Mingji Bio — Headless Research Peptide Catalog
+# MJ Lab — Headless Research Peptide Catalog
 
-Production-ready static storefront and B2B research catalog for **Guangdong Mingji Biotechnology Co., Ltd. (Mingji Bio)**, built for `https://mjbiolab.com`.
+Production-ready static storefront and B2B research catalog for **Guangdong Mingji Biotechnology Co., Ltd. (MJ Lab)**, built for `https://mjbiolab.com`.
 
 The project is deliberately **not** a Shopify/WooCommerce storefront. It is a headless, pre-rendered catalog with a typed product data layer, a public JSON endpoint, transparent USD/box list pricing, and a quotation flow that works without a server-side cart. The result is a fast, crawlable, edge-cacheable site that search engines and AI answer engines can read in full.
 
@@ -91,15 +91,17 @@ mingji-bio/
 ├── data/
 │   ├── quotation-1.5x.json        # public 1.5× rows, no supplier cost
 │   └── README.md                  # pricing/provenance + normalization notes
-├── assets/fonts/                  # OFL fonts used for generated social art
+├── assets/
+│   ├── brand/                     # MJ Lab logo source
+│   └── fonts/                     # OFL fonts used for generated social art
 ├── public/
 │   ├── _headers                   # security, cache, CORS, content types
 │   ├── _redirects                 # canonical URL protection
 │   ├── data/                      # generated products.json / categories.json
-│   ├── images/                    # OG card, icons, logo
+│   ├── images/                    # logo, OG card, lab photo, icons
 │   ├── scripts/site.js            # client enhancements (no dependencies)
 │   ├── robots.txt                 # search + AI crawler policy
-│   ├── favicon.svg
+│   ├── favicon.png
 │   ├── apple-touch-icon.png
 │   └── site.webmanifest
 ├── worker/
@@ -117,7 +119,7 @@ mingji-bio/
 │   ├── audit-seo-files.py         # sitemap / robots / llms count checks
 │   └── audit-product-schema.py    # Product JSON-LD inspection
 ├── src/
-│   ├── components/                # Header, Footer, cards, spec table, RFQ
+│   ├── components/                # Header, Footer, search, cards, spec table, RFQ, order ticker
 │   ├── data/
 │   │   ├── catalog.json           # generated; do not edit by hand
 │   │   ├── types.ts               # Catalog / Product / Offer types
@@ -193,7 +195,7 @@ Additional infrastructure:
 
 The site uses high-information-density fact blocks and question-led sections rather than generic marketing copy:
 
-- “What does Mingji Bio supply?”
+- “What does MJ Lab supply?”
 - “How are the published USD prices calculated?”
 - “What does Actual Content mean?”
 - “Can I review a COA before ordering?”
@@ -209,7 +211,7 @@ The RFQ form is intentionally client-side:
 1. Buyer enters company, contact, SKU list, quantities, destination, and documentation requirements.
 2. The page builds a structured email or WhatsApp message.
 3. Buyer sends it from their own account to `gjwybox2005@gmail.com` or `+852 6196 6635`.
-4. Mingji Bio replies with a line-item quotation, lot availability, COA, freight, duties, and payment terms.
+4. MJ Lab replies with a line-item quotation, lot availability, COA, freight, duties, and payment terms.
 
 This avoids storing personal data on the site and avoids a payment/checkout surface that does not fit a research-supply quotation. If a server-side CRM integration is required later, add a Worker script with a transactional email provider and add consent, rate limiting, spam protection, and retention rules; do not expose API keys in the browser.
 

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-11-29T00:00:00.000Z",
   "site": {
-    "name": "Mingji Bio",
+    "name": "MJ Lab",
     "legalName": "Guangdong Mingji Biotechnology Co., Ltd.",
     "url": "https://mjbiolab.com",
     "email": "gjwybox2005@gmail.com",
@@ -888,6 +888,197 @@
       "abbrDisplay": "NJ100 / NJ500 / NJ1000",
       "specSummary": "100 mg × 10 vials · 500 mg × 10 vials · 1000 mg × 10 vials",
       "actualSummary": "100 mg · 500 mg · 1000 mg"
+    },
+    {
+      "id": "relaxation-pm",
+      "slug": "relaxation-pm",
+      "name": "Relaxation PM",
+      "abbr": "RP226",
+      "category": "vitamins-specialty",
+      "categoryName": "Vitamins, Antioxidants & Specialty",
+      "categoryShort": "Specialty",
+      "klass": "Multi-component specialty research formulation",
+      "tagline": "Specialty relaxation research formulation",
+      "summary": "Relaxation PM is a multi-component specialty research formulation supplied in 10 mL vials. Exact composition and strength are lot-specific and should be confirmed on the COA.",
+      "focus": [
+        "Specialty formulation characterisation",
+        "Multi-component identity testing",
+        "Laboratory-only handling research"
+      ],
+      "aliases": [
+        "RP226"
+      ],
+      "purity": "≥99% (HPLC release specification)",
+      "format": "Liquid formulation",
+      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
+      "coa": "Lot-specific COA available on request",
+      "use": "For laboratory research use only. Not for human or veterinary use.",
+      "note": null,
+      "featured": 7,
+      "offers": [
+        {
+          "id": "relaxation-pm-094",
+          "sku": "MJ-RP226-094",
+          "sourceRow": 94,
+          "code": "RP226",
+          "rawSpec": "10mL*10vials",
+          "packLabel": "10 mL × 10 vials",
+          "strength": "10 mL",
+          "vialCount": 10,
+          "inferredVials": false,
+          "price": 78,
+          "currency": "USD",
+          "priceUnit": "Box",
+          "actualContent": "N/A",
+          "actualContentRaw": "N/A",
+          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
+          "duplicateQuote": false
+        }
+      ],
+      "priceFrom": 78,
+      "priceTo": 78,
+      "offerCount": 1,
+      "codes": [
+        "RP226"
+      ],
+      "abbrDisplay": "RP226",
+      "specSummary": "10 mL × 10 vials",
+      "actualSummary": "N/A"
+    },
+    {
+      "id": "vitamin-d2",
+      "slug": "vitamin-d2",
+      "name": "Vitamin D2 Injection",
+      "abbr": "D2",
+      "category": "vitamins-specialty",
+      "categoryName": "Vitamins, Antioxidants & Specialty",
+      "categoryShort": "Specialty",
+      "klass": "Vitamin D2 laboratory reference formulation",
+      "tagline": "D2 laboratory reference",
+      "summary": "Vitamin D2 laboratory reference formulation supplied in 1 mL : 5 mg ampoules, six per box. For analytical and formulation research only; not for injection.",
+      "focus": [
+        "Vitamin D2 analytical reference work",
+        "Formulation compatibility research",
+        "Identity and strength documentation"
+      ],
+      "aliases": [
+        "Ergocalciferol",
+        "Vitamin D2 Injection"
+      ],
+      "purity": "≥99% (HPLC release specification)",
+      "format": "Aqueous laboratory solution",
+      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
+      "coa": "Lot-specific COA available on request",
+      "use": "For laboratory research use only. Not for human or veterinary use.",
+      "note": null,
+      "featured": 8,
+      "offers": [
+        {
+          "id": "vitamin-d2-111",
+          "sku": "MJ-D2-111",
+          "sourceRow": 111,
+          "code": "D2",
+          "rawSpec": "1ML:5MG*6",
+          "packLabel": "1 mL : 5 mg × 6 vials",
+          "strength": "1 mL : 5 mg",
+          "vialCount": 6,
+          "inferredVials": false,
+          "price": 53,
+          "currency": "USD",
+          "priceUnit": "Box",
+          "actualContent": "N/A",
+          "actualContentRaw": "N/A",
+          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
+          "duplicateQuote": false
+        }
+      ],
+      "priceFrom": 53,
+      "priceTo": 53,
+      "offerCount": 1,
+      "codes": [
+        "D2"
+      ],
+      "abbrDisplay": "D2",
+      "specSummary": "1 mL : 5 mg × 6 vials",
+      "actualSummary": "N/A"
+    },
+    {
+      "id": "glutathione",
+      "slug": "glutathione",
+      "name": "Glutathione (Branded)",
+      "abbr": "GSH",
+      "category": "vitamins-specialty",
+      "categoryName": "Vitamins, Antioxidants & Specialty",
+      "categoryShort": "Specialty",
+      "klass": "Reduced glutathione antioxidant",
+      "tagline": "ATUOMOLAN / FUAN glutathione",
+      "summary": "Reduced glutathione antioxidant research material, available in two branded presentations with lot-specific documentation. For laboratory research only.",
+      "focus": [
+        "Glutathione redox biology",
+        "Antioxidant formulation research",
+        "Branded presentation comparison"
+      ],
+      "aliases": [
+        "GSH",
+        "Reduced Glutathione",
+        "ATUOMOLAN",
+        "FUAN"
+      ],
+      "purity": "≥99% (HPLC release specification)",
+      "format": "Lyophilized powder",
+      "storage": "Store sealed at -20 °C, protected from light; confirm lot-specific storage on the COA.",
+      "coa": "Lot-specific COA available on request",
+      "use": "For laboratory research use only. Not for human or veterinary use.",
+      "note": null,
+      "featured": 9,
+      "offers": [
+        {
+          "id": "glutathione-112",
+          "sku": "MJ-GSH-112",
+          "sourceRow": 112,
+          "code": "ATUOMOLAN",
+          "rawSpec": "0.6g*10",
+          "packLabel": "0.6 g × 10 vials",
+          "strength": "0.6 g",
+          "vialCount": 10,
+          "inferredVials": false,
+          "price": 53,
+          "currency": "USD",
+          "priceUnit": "Box",
+          "actualContent": "N/A",
+          "actualContentRaw": "N/A",
+          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
+          "duplicateQuote": false
+        },
+        {
+          "id": "glutathione-113",
+          "sku": "MJ-GSH-113",
+          "sourceRow": 113,
+          "code": "FUAN",
+          "rawSpec": "1.5g*10",
+          "packLabel": "1.5 g × 10 vials",
+          "strength": "1.5 g",
+          "vialCount": 10,
+          "inferredVials": false,
+          "price": 135,
+          "currency": "USD",
+          "priceUnit": "Box",
+          "actualContent": "N/A",
+          "actualContentRaw": "N/A",
+          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
+          "duplicateQuote": false
+        }
+      ],
+      "priceFrom": 53,
+      "priceTo": 135,
+      "offerCount": 2,
+      "codes": [
+        "ATUOMOLAN",
+        "FUAN"
+      ],
+      "abbrDisplay": "ATUOMOLAN / FUAN",
+      "specSummary": "0.6 g × 10 vials · 1.5 g × 10 vials",
+      "actualSummary": "N/A"
     },
     {
       "id": "5-amino-1mq",
@@ -2310,84 +2501,6 @@
       "actualSummary": "BPC-157 10 mg + GHK-Cu 50 mg + TB-500 10 mg"
     },
     {
-      "id": "glutathione",
-      "slug": "glutathione",
-      "name": "Glutathione (Branded)",
-      "abbr": "GSH",
-      "category": "vitamins-specialty",
-      "categoryName": "Vitamins, Antioxidants & Specialty",
-      "categoryShort": "Specialty",
-      "klass": "Reduced glutathione antioxidant",
-      "tagline": "Glutathione antioxidant reference",
-      "summary": "Reduced glutathione antioxidant research material, available in two branded presentations with lot-specific documentation. For laboratory research only.",
-      "focus": [
-        "Glutathione redox biology",
-        "Antioxidant formulation research",
-        "Branded presentation comparison"
-      ],
-      "aliases": [
-        "GSH",
-        "Reduced Glutathione",
-        "ATUOMOLAN",
-        "FUAN"
-      ],
-      "purity": "≥99% (HPLC release specification)",
-      "format": "Lyophilized powder",
-      "storage": "Store sealed at -20 °C, protected from light; confirm lot-specific storage on the COA.",
-      "coa": "Lot-specific COA available on request",
-      "use": "For laboratory research use only. Not for human or veterinary use.",
-      "note": null,
-      "featured": null,
-      "offers": [
-        {
-          "id": "glutathione-112",
-          "sku": "MJ-GSH-112",
-          "sourceRow": 112,
-          "code": "ATUOMOLAN",
-          "rawSpec": "0.6g*10",
-          "packLabel": "0.6 g × 10 vials",
-          "strength": "0.6 g",
-          "vialCount": 10,
-          "inferredVials": false,
-          "price": 52.5,
-          "currency": "USD",
-          "priceUnit": "Box",
-          "actualContent": "N/A",
-          "actualContentRaw": "N/A",
-          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
-          "duplicateQuote": false
-        },
-        {
-          "id": "glutathione-113",
-          "sku": "MJ-GSH-113",
-          "sourceRow": 113,
-          "code": "FUAN",
-          "rawSpec": "1.5g*10",
-          "packLabel": "1.5 g × 10 vials",
-          "strength": "1.5 g",
-          "vialCount": 10,
-          "inferredVials": false,
-          "price": 135,
-          "currency": "USD",
-          "priceUnit": "Box",
-          "actualContent": "N/A",
-          "actualContentRaw": "N/A",
-          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
-          "duplicateQuote": false
-        }
-      ],
-      "priceFrom": 52.5,
-      "priceTo": 135,
-      "offerCount": 2,
-      "codes": [
-        "ATUOMOLAN",
-        "FUAN"
-      ],
-      "abbrDisplay": "ATUOMOLAN / FUAN",
-      "specSummary": "0.6 g × 10 vials · 1.5 g × 10 vials",
-      "actualSummary": "N/A"
-    },
-    {
       "id": "hair-skin-nails-blend",
       "slug": "hair-skin-nails-blend",
       "name": "Healthy Hair, Skin & Nails Blend",
@@ -3599,62 +3712,6 @@
       "actualSummary": "12 mg"
     },
     {
-      "id": "relaxation-pm",
-      "slug": "relaxation-pm",
-      "name": "Relaxation PM",
-      "abbr": "RP226",
-      "category": "vitamins-specialty",
-      "categoryName": "Vitamins, Antioxidants & Specialty",
-      "categoryShort": "Specialty",
-      "klass": "Multi-component specialty research formulation",
-      "tagline": "Specialty relaxation research formulation",
-      "summary": "Relaxation PM is a multi-component specialty research formulation supplied in 10 mL vials. Exact composition and strength are lot-specific and should be confirmed on the COA.",
-      "focus": [
-        "Specialty formulation characterisation",
-        "Multi-component identity testing",
-        "Laboratory-only handling research"
-      ],
-      "aliases": [
-        "RP226"
-      ],
-      "purity": "≥99% (HPLC release specification)",
-      "format": "Liquid formulation",
-      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
-      "coa": "Lot-specific COA available on request",
-      "use": "For laboratory research use only. Not for human or veterinary use.",
-      "note": null,
-      "featured": null,
-      "offers": [
-        {
-          "id": "relaxation-pm-094",
-          "sku": "MJ-RP226-094",
-          "sourceRow": 94,
-          "code": "RP226",
-          "rawSpec": "10mL*10vials",
-          "packLabel": "10 mL × 10 vials",
-          "strength": "10 mL",
-          "vialCount": 10,
-          "inferredVials": false,
-          "price": 78,
-          "currency": "USD",
-          "priceUnit": "Box",
-          "actualContent": "N/A",
-          "actualContentRaw": "N/A",
-          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
-          "duplicateQuote": false
-        }
-      ],
-      "priceFrom": 78,
-      "priceTo": 78,
-      "offerCount": 1,
-      "codes": [
-        "RP226"
-      ],
-      "abbrDisplay": "RP226",
-      "specSummary": "10 mL × 10 vials",
-      "actualSummary": "N/A"
-    },
-    {
       "id": "retatrutide-cagrilintide-25",
       "slug": "retatrutide-cagrilintide-25",
       "name": "Retatrutide + Cagrilintide 25 mg Blend",
@@ -4641,61 +4698,6 @@
       "codes": [],
       "abbrDisplay": "N/A",
       "specSummary": "2 mL : 0.5 g × 10 vials",
-      "actualSummary": "N/A"
-    },
-    {
-      "id": "vitamin-d2",
-      "slug": "vitamin-d2",
-      "name": "Vitamin D2 (Lab Reference)",
-      "abbr": "D2",
-      "category": "vitamins-specialty",
-      "categoryName": "Vitamins, Antioxidants & Specialty",
-      "categoryShort": "Specialty",
-      "klass": "Vitamin D2 laboratory reference formulation",
-      "tagline": "Vitamin D2 reference solution",
-      "summary": "Vitamin D2 laboratory reference formulation supplied in 1 mL : 5 mg ampoules, six per box. For analytical and formulation research only; not for injection.",
-      "focus": [
-        "Vitamin D2 analytical reference work",
-        "Formulation compatibility research",
-        "Identity and strength documentation"
-      ],
-      "aliases": [
-        "Ergocalciferol",
-        "Vitamin D2 Injection"
-      ],
-      "purity": "≥99% (HPLC release specification)",
-      "format": "Aqueous laboratory solution",
-      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
-      "coa": "Lot-specific COA available on request",
-      "use": "For laboratory research use only. Not for human or veterinary use.",
-      "note": null,
-      "featured": null,
-      "offers": [
-        {
-          "id": "vitamin-d2-111",
-          "sku": "MJ-D2-111",
-          "sourceRow": 111,
-          "code": "N/A",
-          "rawSpec": "1ML:5MG*6",
-          "packLabel": "1 mL : 5 mg × 6 vials",
-          "strength": "1 mL : 5 mg",
-          "vialCount": 6,
-          "inferredVials": false,
-          "price": 51,
-          "currency": "USD",
-          "priceUnit": "Box",
-          "actualContent": "N/A",
-          "actualContentRaw": "N/A",
-          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
-          "duplicateQuote": false
-        }
-      ],
-      "priceFrom": 51,
-      "priceTo": 51,
-      "offerCount": 1,
-      "codes": [],
-      "abbrDisplay": "N/A",
-      "specSummary": "1 mL : 5 mg × 6 vials",
       "actualSummary": "N/A"
     }
   ]

@@ -79,9 +79,11 @@ def make_og():
     draw = ImageDraw.Draw(image)
 
     # Brand lockup
-    draw_mark(draw, 72, 54, 42, LIME, 2)
-    draw.text((126, 60), "MINGJI", font=font(SANS, 23), fill=PAPER)
-    draw.text((126, 87), "B I O T E C H N O L O G Y", font=font(SANS, 8), fill=(160, 174, 165))
+    logo = Image.open(OUT / "mj-lab-logo.png").convert("RGBA")
+    logo.thumbnail((58, 58), Image.Resampling.LANCZOS)
+    image.paste(logo, (72, 44), logo)
+    draw.text((144, 58), "MJ LAB", font=font(SANS, 25, 700), fill=PAPER)
+    draw.text((144, 87), "R E S E A R C H   B I O L A B", font=font(SANS, 8), fill=(160, 174, 165))
 
     draw.text((72, 146), "GUANGZHOU  →  UNITED STATES   /   B2B RESEARCH SUPPLY", font=font(SANS, 12), fill=(160, 174, 165))
 
@@ -120,7 +122,7 @@ def make_og():
     draw.rounded_rectangle([base_x + 78, base_y + 112, base_x + 90, base_y + 384], radius=7, fill=(255, 255, 255, 32))
     # label
     draw.rectangle([base_x + 82, base_y + 170, base_x + 198, base_y + 330], fill=(247, 241, 225))
-    draw.text((base_x + 95, base_y + 184), "MINGJI BIO", font=font(SANS, 7), fill=(80, 94, 85))
+    draw.text((base_x + 95, base_y + 184), "MJ LAB", font=font(SANS, 7), fill=(80, 94, 85))
     draw.text((base_x + 95, base_y + 207), "RT", font=font(SANS, 29), fill=INK)
     draw.line([(base_x + 95, base_y + 247), (base_x + 154, base_y + 247)], fill=(180, 175, 160), width=1)
     draw.text((base_x + 95, base_y + 260), "10 MG  ×  10 VIALS", font=font(SANS, 5), fill=(80, 94, 85))
@@ -132,29 +134,20 @@ def make_og():
 
 
 def make_icon(size, filename):
-    scale = 4
-    s = size * scale
-    image = Image.new("RGB", (s, s), INK)
-    draw = ImageDraw.Draw(image)
-    # subtle ring
-    draw.ellipse([s * 0.1, s * 0.1, s * 0.9, s * 0.9], outline=(217, 245, 111, 35), width=max(1, scale))
-    draw_mark(draw, s * 0.16, s * 0.16, s * 0.68, LIME, max(2, 2 * scale))
-    image = image.resize((size, size), Image.Resampling.LANCZOS)
-    image.save(OUT / filename, optimize=True)
+    logo = Image.open(OUT / "mj-lab-logo.png").convert("RGBA")
+    icon = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    icon.alpha_composite(logo.resize((size, size), Image.Resampling.LANCZOS))
+    icon.quantize(colors=96, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG).save(
+        OUT / filename, optimize=True
+    )
     print(filename)
 
 
 def make_logo():
-    size = 512
-    scale = 2
-    s = size * scale
-    image = Image.new("RGB", (s, s), INK)
-    draw = ImageDraw.Draw(image)
-    draw_mark(draw, s * 0.22, s * 0.14, s * 0.56, LIME, 4 * scale)
-    draw.text((s * 0.22, s * 0.73), "MINGJI", font=font(SANS, 32 * scale, 700), fill=PAPER)
-    draw.text((s * 0.23, s * 0.80), "B I O T E C H N O L O G Y", font=font(SANS, 9 * scale), fill=(150, 166, 157))
-    image = image.resize((size, size), Image.Resampling.LANCZOS)
-    image.save(OUT / "mingji-logo.png", optimize=True)
+    master = Image.open(OUT / "mj-lab-logo.png").convert("RGBA")
+    master.quantize(colors=96, method=Image.FASTOCTREE, dither=Image.FLOYDSTEINBERG).save(
+        OUT / "mingji-logo.png", optimize=True
+    )
     print("mingji-logo.png")
 
 

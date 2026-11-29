@@ -19,7 +19,7 @@ const root = resolve(__dirname, '..');
 const rows = JSON.parse(readFileSync(resolve(root, 'data/quotation-1.5x.json'), 'utf8'));
 
 const SITE = {
-  name: 'Mingji Bio',
+  name: 'MJ Lab',
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
   url: 'https://mjbiolab.com',
   email: 'gjwybox2005@gmail.com',
@@ -913,6 +913,7 @@ const productMeta = {
     ],
     aliases: ['RP226'],
     format: 'Liquid formulation',
+    featured: 7,
   },
   'L-carnitine': {
     name: 'L-Carnitine',
@@ -1137,12 +1138,12 @@ const productMeta = {
     format: 'Aqueous laboratory solution',
   },
   'Vitamin D2 Injection': {
-    name: 'Vitamin D2 (Lab Reference)',
+    name: 'Vitamin D2 Injection',
     abbr: 'D2',
     slug: 'vitamin-d2',
     category: 'vitamins-specialty',
     klass: 'Vitamin D2 laboratory reference formulation',
-    tagline: 'Vitamin D2 reference solution',
+    tagline: 'D2 laboratory reference',
     summary:
       'Vitamin D2 laboratory reference formulation supplied in 1 mL : 5 mg ampoules, six per box. For analytical and formulation research only; not for injection.',
     focus: [
@@ -1152,6 +1153,7 @@ const productMeta = {
     ],
     aliases: ['Ergocalciferol', 'Vitamin D2 Injection'],
     format: 'Aqueous laboratory solution',
+    featured: 8,
   },
   'Glutathione(brand)': {
     name: 'Glutathione (Branded)',
@@ -1159,7 +1161,7 @@ const productMeta = {
     slug: 'glutathione',
     category: 'vitamins-specialty',
     klass: 'Reduced glutathione antioxidant',
-    tagline: 'Glutathione antioxidant reference',
+    tagline: 'ATUOMOLAN / FUAN glutathione',
     summary:
       'Reduced glutathione antioxidant research material, available in two branded presentations with lot-specific documentation. For laboratory research only.',
     focus: [
@@ -1169,6 +1171,7 @@ const productMeta = {
     ],
     aliases: ['GSH', 'Reduced Glutathione', 'ATUOMOLAN', 'FUAN'],
     format: 'Lyophilized powder',
+    featured: 9,
   },
   'Benzyl Alcohol 0.9%': {
     name: 'Benzyl Alcohol 0.9%',
@@ -1337,7 +1340,7 @@ for (const row of rows) {
   const product = productsBySource.get(key);
   const pack = parsePack(row.spec);
   const actual = normalizeActual(row.actualContent);
-  let code = ['VIP', 'SLU332', 'Vitamin B6 Injection', 'Vitamin B1 Injection', 'Vitamin B Injection', 'Vitamin B12 Injection', 'Vitamin C Injection', 'Vitamin D2 Injection'].includes(key)
+  let code = ['VIP', 'SLU332', 'Vitamin B6 Injection', 'Vitamin B1 Injection', 'Vitamin B Injection', 'Vitamin B12 Injection', 'Vitamin C Injection'].includes(key)
     ? 'N/A'
     : row.abbreviation.trim();
   if (key === '5-AMINO-1MQ') code = `${pack.strength.split(' ')[0]}AM`;

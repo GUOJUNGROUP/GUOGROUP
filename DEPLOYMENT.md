@@ -52,7 +52,7 @@ dist/data/products.json
 
 ```bash
 git add .
-git commit -m "Build Mingji Bio headless research catalog"
+git commit -m "Build MJ Lab headless research catalog"
 git push origin main
 ```
 
@@ -212,7 +212,7 @@ Workers Static Assets does not expose Pages' `_routes.json`; the Worker is asset
 2. Bing Webmaster Tools → submit the same sitemap.
 3. Confirm `robots.txt` allows `Googlebot`, `Bingbot`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, and `CCBot`.
 4. Inspect `/`, `/products/retatrutide/`, `/bulk-b2b/`, and `/coa-and-qc/` in Search Console.
-5. Monitor AI citations manually for `Mingji Bio research peptides` and product/price queries.
+5. Monitor AI citations manually for `MJ Lab research peptides` and product/price queries.
 
 ## 9. Post-deploy checks
 

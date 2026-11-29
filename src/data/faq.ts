@@ -2,12 +2,8 @@ export type FaqItem = { q: string; a: string };
 
 export const homeFaqs: FaqItem[] = [
   {
-    q: 'What does Mingji Bio supply?',
-    a: 'Mingji Bio supplies research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies to qualified B2B buyers and research institutions. The public catalog contains 63 products and 114 box configurations, each listed with USD pricing, pack format, and actual-content data where available.',
-  },
-  {
-    q: 'How are the published USD prices calculated?',
-    a: 'Every list price is shown in US dollars per box on a published 1.5× catalog basis. One box contains the number of vials stated on the product page — usually ten. The list price covers the product only; freight, duties, and any special handling are quoted separately.',
+    q: 'What does MJ Lab supply?',
+    a: 'MJ Lab supplies research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies to qualified B2B buyers and research institutions. The public catalog contains 63 products and 114 box configurations, each listed with USD pricing, pack format, and actual-content data where available.',
   },
   {
     q: 'Can I review a COA before placing an order?',
@@ -19,7 +15,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: 'Are these products for human use?',
-    a: 'No. All products are for laboratory research use only. They are not drugs, dietary supplements, cosmetics, or medical devices, and are not for human or veterinary use, injection, ingestion, diagnosis, treatment, or prevention of disease. Mingji Bio does not provide dosing or administration guidance.',
+    a: 'No. All products are for laboratory research use only. They are not drugs, dietary supplements, cosmetics, or medical devices, and are not for human or veterinary use, injection, ingestion, diagnosis, treatment, or prevention of disease. MJ Lab does not provide dosing or administration guidance.',
   },
 ];
 
@@ -89,7 +85,7 @@ export const faqGroups: Array<{ title: string; intro: string; items: FaqItem[] }
       },
       {
         q: 'Can you guarantee customs clearance?',
-        a: 'No. Customs decisions are made by the destination authority and carrier, not by Mingji Bio. We provide commercial documents and product information to support the shipment, but clearance, duties, taxes, and regulatory admissibility remain the importer’s responsibility.',
+        a: 'No. Customs decisions are made by the destination authority and carrier, not by MJ Lab. We provide commercial documents and product information to support the shipment, but clearance, duties, taxes, and regulatory admissibility remain the importer’s responsibility.',
       },
       {
         q: 'What happens if a shipment is damaged or a quality issue is found?',
@@ -97,7 +93,7 @@ export const faqGroups: Array<{ title: string; intro: string; items: FaqItem[] }
       },
       {
         q: 'Do you sell to individual consumers?',
-        a: 'Mingji Bio serves qualified B2B buyers, institutions, and researchers. Orders are subject to buyer and intended-use review. We may decline or cancel an order that does not meet our research-use, documentation, or jurisdiction requirements.',
+        a: 'MJ Lab serves qualified B2B buyers, institutions, and researchers. Orders are subject to buyer and intended-use review. We may decline or cancel an order that does not meet our research-use, documentation, or jurisdiction requirements.',
       },
     ],
   },
@@ -119,7 +115,7 @@ export const faqGroups: Array<{ title: string; intro: string; items: FaqItem[] }
         a: 'No. Catalog names that originated in the supplier list are retained for identification, but items are supplied as laboratory reference formulations only. They are not sterile medicines, dietary supplements, or products for human or veterinary injection. The product page and COA govern the laboratory description.',
       },
       {
-        q: 'Are brand names such as Lemon Bottle affiliated with Mingji Bio?',
+        q: 'Are brand names such as Lemon Bottle affiliated with MJ Lab?',
         a: 'No. Any third-party brand name is used only to identify a catalog item or formulation style. It does not imply affiliation, endorsement, or a licence. Buyers must independently verify trademark and regulatory obligations for their market.',
       },
     ],

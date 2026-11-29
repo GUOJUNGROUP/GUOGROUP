@@ -842,9 +842,9 @@
   {
     "sourceRow": 111,
     "sourceName": "Vitamin D2 Injection",
-    "abbreviation": "GGH",
+    "abbreviation": "D2",
     "spec": "1ML:5MG*6",
-    "listPriceUsd": 51.0,
+    "listPriceUsd": 53.0,
     "actualContent": "N/A"
   },
   {
@@ -852,7 +852,7 @@
     "sourceName": "Glutathione(brand)",
     "abbreviation": "ATUOMOLAN",
     "spec": "0.6g*10",
-    "listPriceUsd": 52.5,
+    "listPriceUsd": 53.0,
     "actualContent": "N/A"
   },
   {

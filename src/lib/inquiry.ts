@@ -16,12 +16,12 @@ export function inquirySubject(input: InquiryInput = {}): string {
     const code = input.offer ? ` / ${input.offer.code}` : '';
     return `Research quote request — ${input.product.name}${code}`;
   }
-  return 'B2B research supply inquiry — Mingji Bio';
+  return 'B2B research supply inquiry — MJ Lab';
 }
 
 export function inquiryMessage(input: InquiryInput = {}): string {
   const lines: string[] = [];
-  lines.push('Hello Mingji Bio team,');
+  lines.push('Hello MJ Lab team,');
   lines.push('');
   lines.push('I would like to request a written quotation for laboratory research material.');
   lines.push('');

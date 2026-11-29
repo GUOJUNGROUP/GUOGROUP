@@ -7,16 +7,19 @@ interface Props {
 const { compact = false, light = false, class: className = '' } = Astro.props;
 ---
 <a class:list={['logo', { 'logo--light': light, 'logo--compact': compact }, className]} href="/">
-  <svg class="logo__mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-    <path d="M21 2.8 36.9 12v18L21 39.2 5.1 30V12L21 2.8Z" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M13.1 28.2V14l7.9 7.4 7.9-7.4v14.2" stroke="currentColor" stroke-width="2"/>
-    <circle cx="21" cy="21.4" r="2.2" fill="currentColor"/>
-    <circle cx="13.1" cy="14" r="1.6" fill="currentColor"/>
-    <circle cx="28.9" cy="14" r="1.6" fill="currentColor"/>
-  </svg>
+  <img
+    class="logo__mark"
+    src="/images/mj-lab-logo-128.webp"
+    srcset="/images/mj-lab-logo-128.webp 1x, /images/mj-lab-logo-256.webp 2x"
+    width="128"
+    height="128"
+    alt=""
+    aria-hidden="true"
+    decoding="async"
+  />
   <span class="logo__type">
-    <span class="logo__name">MINGJI</span>
-    {!compact && <span class="logo__sub">BIOTECHNOLOGY</span>}
+    <span class="logo__name">MJ LAB</span>
+    {!compact && <span class="logo__sub">RESEARCH BIOLAB</span>}
   </span>
   <span class="sr-only">— home</span>
 </a>

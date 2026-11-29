@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Mingji Bio',
+  name: 'MJ Lab',
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
   domain: 'mjbiolab.com',
   url: 'https://mjbiolab.com',
@@ -34,7 +34,7 @@ export const footerLinks = {
     { href: '/data/products.json', label: 'Product data (JSON)' },
   ],
   company: [
-    { href: '/about/', label: 'About Mingji Bio' },
+    { href: '/about/', label: 'About MJ Lab' },
     { href: '/coa-and-qc/', label: 'Quality & COA' },
     { href: '/bulk-b2b/', label: 'B2B & bulk supply' },
     { href: '/contact/', label: 'Contact' },

@@ -23,7 +23,7 @@ const {
 
 const canonical = new URL(path, site.url).toString();
 const imageUrl = new URL(image, site.url).toString();
-const fullTitle = title.includes('Mingji Bio') ? title : `${title} | Mingji Bio`;
+const fullTitle = title.includes('MJ Lab') ? title : `${title} | MJ Lab`;
 const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 ---
 <title>{fullTitle}</title>

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
+import CatalogSearch from '../../components/CatalogSearch.astro';
 import CTASection from '../../components/CTASection.astro';
 import { categories, stats } from '../../data';
 import { breadcrumbSchema, webpageSchema } from '../../lib/seo';
@@ -16,7 +17,7 @@ const crumbs = [
 const categoryListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Mingji Bio research categories',
+  name: 'MJ Lab research categories',
   url: 'https://mjbiolab.com/categories/',
   numberOfItems: categories.length,
   itemListElement: categories.map((category, index) => ({
@@ -50,6 +51,13 @@ const schemas = [
 
   <section class="section">
     <div class="container">
+      <div class="category-search-block">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Find a product</p>
+        <CatalogSearch
+          id="category-catalog-search"
+          placeholder="Search all 63 compounds, codes, or pack sizes"
+        />
+      </div>
       <h2 class="sr-only">Research categories</h2>
       <div class="category-overview">
         {categories.map((category, index) => <CategoryCard category={category} index={index} />)}
