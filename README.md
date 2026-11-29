@@ -15,7 +15,7 @@ The project is deliberately **not** a Shopify/WooCommerce storefront. It is a he
 | Price basis | 1.5× catalog benchmark, USD per box |
 | Purity basis | ≥99% by HPLC release specification |
 | Framework | Astro 5 static output |
-| Typography | Source Sans 3 + Source Serif 4 (OFL, self-hosted) |
+| Typography | IBM Plex Sans (OFL, self-hosted) |
 | Hosting | Cloudflare Workers Static Assets (GitHub → Worker) |
 | Worker | `guogroup` |
 | Live preview | `https://guogroup.guojun-bdc.workers.dev` |

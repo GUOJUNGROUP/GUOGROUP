@@ -28,8 +28,7 @@ const home = await page.evaluate(async () => {
     title: document.title,
     h1: document.querySelector('h1')?.textContent?.trim(),
     bodyFont: getComputedStyle(document.body).fontFamily,
-    sourceSansLoaded: document.fonts.check('16px "Source Sans 3 Variable"'),
-    sourceSerifLoaded: document.fonts.check('16px "Source Serif 4 Variable"'),
+    ibmPlexLoaded: document.fonts.check('16px "IBM Plex Sans Variable"'),
     horizontalOverflow: document.documentElement.scrollWidth - window.innerWidth,
   };
 });

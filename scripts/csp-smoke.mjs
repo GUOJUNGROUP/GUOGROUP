@@ -98,8 +98,7 @@ const home = await page.evaluate(async () => {
   return {
     bodyFont: body,
     h1Font: h1,
-    sourceSansLoaded: document.fonts.check('16px "Source Sans 3 Variable"'),
-    sourceSerifLoaded: document.fonts.check('16px "Source Serif 4 Variable"'),
+    ibmPlexLoaded: document.fonts.check('16px "IBM Plex Sans Variable"'),
   };
 });
 

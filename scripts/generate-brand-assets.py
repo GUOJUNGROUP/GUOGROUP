@@ -18,18 +18,16 @@ LIME = (217, 245, 111)
 CORAL = (212, 107, 72)
 MUTED = (126, 138, 131)
 
-SERIF = str(FONT_DIR / "SourceSerif4.ttf")
-SERIF_ITALIC = str(FONT_DIR / "SourceSerif4-Italic.ttf")
-SANS = str(FONT_DIR / "SourceSans3.ttf")
+SANS = str(FONT_DIR / "IBMPlexSans.ttf")
+SERIF = SANS
+SERIF_ITALIC = SANS
 
 
 def font(path, size, weight=600):
     fnt = ImageFont.truetype(path, size)
     try:
-        if "SourceSans3" in path:
-            fnt.set_variation_by_axes([weight])
-        elif "SourceSerif4" in path:
-            fnt.set_variation_by_axes([min(72, max(8, size)), weight])
+        if "IBMPlexSans" in path:
+            fnt.set_variation_by_axes([weight, 100])
     except Exception:
         pass
     return fnt
@@ -87,9 +85,9 @@ def make_og():
 
     draw.text((72, 146), "GUANGZHOU  →  UNITED STATES   /   B2B RESEARCH SUPPLY", font=font(SANS, 12), fill=(160, 174, 165))
 
-    draw.text((72, 196), "Research-grade", font=font(SERIF, 74, 500), fill=PAPER)
-    draw.text((72, 268), "peptides, without", font=font(SERIF, 74, 500), fill=PAPER)
-    draw.text((72, 340), "the black box.", font=font(SERIF_ITALIC, 80, 500), fill=LIME)
+    draw.text((72, 196), "Research-grade", font=font(SERIF, 74, 600), fill=PAPER)
+    draw.text((72, 268), "peptides, without", font=font(SERIF, 74, 600), fill=PAPER)
+    draw.text((72, 340), "the black box.", font=font(SERIF_ITALIC, 80, 600), fill=LIME)
 
     draw.text(
         (74, 456),
@@ -103,7 +101,7 @@ def make_og():
     stats = [("63", "COMPOUNDS"), ("114", "BOX FORMATS"), ("≥99%", "HPLC SPEC")]
     x = 72
     for value, label in stats:
-        draw.text((x, 538), value, font=font(SERIF, 30, 500), fill=PAPER)
+        draw.text((x, 538), value, font=font(SERIF, 30, 600), fill=PAPER)
         draw.text((x, 580), label, font=font(SANS, 8), fill=(150, 166, 157))
         x += 195
 
