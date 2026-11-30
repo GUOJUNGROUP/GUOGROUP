@@ -1,0 +1,10 @@
+name = "mjbiolab-backup"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Static-only backup Worker. No custom domain, no routes, no DNS.
+# The production service remains `guogroup`.
+[assets]
+directory = "./backup-dist"
+not_found_handling = "404-page"
+html_handling = "force-trailing-slash"

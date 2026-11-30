@@ -9,3 +9,6 @@ Thumbs.db
 pnpm-debug.log*
 *.local
 .wrangler/
+
+backup-dist/
+
