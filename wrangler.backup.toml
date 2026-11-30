@@ -1,6 +1,10 @@
 name = "mjbiolab-backup"
 compatibility_date = "2026-11-01"
-workers_dev = true
+
+# The backup is intentionally unpublished. It is stored in Cloudflare but has
+# no workers.dev URL, no custom domain, and no route. Set to true only for an
+# emergency activation, then redeploy.
+workers_dev = false
 
 # Static-only backup Worker. No custom domain, no routes, no DNS.
 # The production service remains `guogroup`.

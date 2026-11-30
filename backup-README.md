@@ -3,7 +3,10 @@
 This directory is a **static emergency backup**, not the production site.
 
 - Production: `https://mjbiolab.com`
-- Backup Worker: `mjbiolab-backup` (workers.dev only)
+- Backup Worker: `mjbiolab-backup`
+- **The backup is unpublished:** `workers_dev = false`, no custom domain, no route, no DNS.
+- To use it in an emergency, set `workers_dev = true`, redeploy, then attach a
+  temporary hostname only if needed. Re-disable it after the incident.
 - No custom domain, no routes, no DNS changes.
 - `robots.txt` and `_headers` deliberately mark the backup `noindex`.
 
@@ -21,7 +24,9 @@ exports and any local credentials.
 
 ## If GitHub becomes unavailable
 
-1. Open the backup workers.dev URL and verify the site.
-2. Download the source archive from the backup if needed.
-3. Point the production domain / DNS at the backup Worker only after an
+1. Set `workers_dev = true` in `wrangler.backup.toml` and redeploy, or attach a
+   temporary hostname in Cloudflare.
+2. Open the temporary backup URL and verify the site.
+3. Download the source archive from the backup if needed.
+4. Point the production domain / DNS at the backup Worker only after an
    explicit decision; the backup itself is intentionally `noindex`.
