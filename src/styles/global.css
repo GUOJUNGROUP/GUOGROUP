@@ -7793,3 +7793,34 @@ body {
 .rfq-form__status:empty {
   display: none;
 }
+
+.rfq-form__status.is-success,
+.rfq-form__status.is-error {
+  display: block;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.rfq-form__status.is-success {
+  border-color: rgba(120, 150, 55, 0.55);
+  background: rgba(217, 245, 111, 0.18);
+  color: var(--ink);
+}
+
+.rfq-form__status.is-error {
+  border-color: rgba(212, 107, 72, 0.55);
+  background: rgba(212, 107, 72, 0.08);
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .rfq-form__status.is-success,
+  .rfq-form__status.is-error {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}

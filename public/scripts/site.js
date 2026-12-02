@@ -363,19 +363,15 @@
       return true;
     }
 
-    rfq.addEventListener('submit', (event) => {
-      if (!valid()) {
-        event.preventDefault();
-        return;
-      }
+    rfq.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!valid()) return;
 
       const fields = Object.fromEntries(new FormData(rfq).entries());
 
       // Both are honeypots. A filled field means a bot.
-      if (fields.website || fields.botcheck) {
-        event.preventDefault();
-        return;
-      }
+      if (fields.website || fields.botcheck) return;
 
       const setField = (name, nextValue) => {
         const field = rfq.elements.namedItem(name);
@@ -388,8 +384,49 @@
       setField('submitted_at', new Date().toISOString());
       setField('message', message());
 
-      // No success/confirmation message. The form posts into the hidden iframe.
-      if (status) status.textContent = '';
+      const submit = $('button[type="submit"]', rfq);
+      if (submit) {
+        submit.disabled = true;
+        submit.setAttribute('aria-busy', 'true');
+      }
+
+      if (status) {
+        status.textContent = '';
+        status.classList.remove('is-success', 'is-error');
+      }
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(rfq).entries())),
+        });
+        const result = await response.json().catch(() => null);
+
+        if (response.ok && result?.success) {
+          if (status) {
+            status.textContent = 'Thank you — we have received your inquiry and will reply within one business day.';
+            status.classList.add('is-success');
+          }
+        } else if (status) {
+          status.textContent = 'We could not submit the form. Please email gjwybox2005@gmail.com or message +852 6196 6635.';
+          status.classList.add('is-error');
+        }
+      } catch (error) {
+        console.error('RFQ submission failed', error);
+        if (status) {
+          status.textContent = 'We could not submit the form. Please email gjwybox2005@gmail.com or message +852 6196 6635.';
+          status.classList.add('is-error');
+        }
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.removeAttribute('aria-busy');
+        }
+      }
     });
 
     if (whatsappButton) {
