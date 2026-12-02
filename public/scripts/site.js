@@ -313,13 +313,10 @@
   const rfq = $('[data-rfq-form]');
   if (rfq) {
     const status = $('[data-rfq-status]', rfq);
-    const submitButton = $('button[type="submit"]', rfq);
     const whatsappButton = $('[data-rfq-whatsapp]', rfq);
     const copyButton = $('[data-rfq-copy]', rfq);
     const productsField = rfq.elements.namedItem('products');
     const quantitiesField = rfq.elements.namedItem('quantities');
-    const web3formsEndpoint = rfq.dataset.web3formsEndpoint || 'https://api.web3forms.com/submit';
-    const web3formsKey = rfq.dataset.web3formsKey || '';
 
     function value(name) {
       const field = rfq.elements.namedItem(name);
@@ -366,61 +363,33 @@
       return true;
     }
 
-    rfq.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      if (!valid()) return;
+    rfq.addEventListener('submit', (event) => {
+      if (!valid()) {
+        event.preventDefault();
+        return;
+      }
 
       const fields = Object.fromEntries(new FormData(rfq).entries());
 
       // Both are honeypots. A filled field means a bot.
-      if (fields.website || fields.botcheck) return;
+      if (fields.website || fields.botcheck) {
+        event.preventDefault();
+        return;
+      }
 
-      const payload = {
-        access_key: web3formsKey,
-        subject: `New B2B RFQ — ${value('company') || 'Website'}`,
-        from_name: 'MJ Bio Lab Website',
-        replyto: value('email'),
-        name: value('name'),
-        company: value('company'),
-        email: value('email'),
-        phone: value('phone'),
-        buyerType: value('buyerType'),
-        country: value('country'),
-        products: value('products'),
-        quantities: value('quantities'),
-        notes: value('notes'),
-        researchUse: fields.researchUse ? 'confirmed' : 'not confirmed',
-        privacy: fields.privacy ? 'confirmed' : 'not confirmed',
-        page_url: window.location.href,
-        submitted_at: new Date().toISOString(),
-        message: message(),
+      const setField = (name, nextValue) => {
+        const field = rfq.elements.namedItem(name);
+        if (field && typeof field.value === 'string') field.value = nextValue;
       };
 
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.setAttribute('aria-busy', 'true');
-      }
-      if (status) status.textContent = '';
+      setField('subject', `New B2B RFQ — ${value('company') || 'Website'}`);
+      setField('replyto', value('email'));
+      setField('page_url', window.location.href);
+      setField('submitted_at', new Date().toISOString());
+      setField('message', message());
 
-      try {
-        const response = await fetch(web3formsEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify(payload),
-        });
-        if (!response.ok) console.error('RFQ submission returned', response.status);
-      } catch (error) {
-        // Intentionally silent in the UI: this form must not show a post-submit message.
-        console.error('RFQ submission failed', error);
-      } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.removeAttribute('aria-busy');
-        }
-      }
+      // No success/confirmation message. The form posts into the hidden iframe.
+      if (status) status.textContent = '';
     });
 
     if (whatsappButton) {

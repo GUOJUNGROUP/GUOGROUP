@@ -6,12 +6,18 @@ import Icon from './Icon.astro';
   class="rfq-form"
   data-rfq-form
   data-web3forms-key="57d11fb9-5717-4a81-8483-d66c393236be"
-  data-web3forms-endpoint="https://api.web3forms.com/submit"
-  action={`mailto:${site.email}`}
+  action="https://api.web3forms.com/submit"
   method="post"
-  enctype="text/plain"
-  novalidate
+  target="rfq-sink"
 >
+  <input type="hidden" name="access_key" value="57d11fb9-5717-4a81-8483-d66c393236be" />
+  <input type="hidden" name="subject" value="New B2B RFQ — MJ Bio Lab Website" />
+  <input type="hidden" name="from_name" value="MJ Bio Lab Website" />
+  <input type="hidden" name="replyto" value="" />
+  <input type="hidden" name="page_url" value="https://mjbiolab.com/bulk-b2b/" />
+  <input type="hidden" name="submitted_at" value="" />
+  <textarea name="message" hidden></textarea>
+
   <div class="rfq-form__head">
     <div>
       <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Request for quotation</p>
@@ -90,8 +96,9 @@ import Icon from './Icon.astro';
     Prefer your own email? Write to <a href={`mailto:${site.email}`}>{site.email}</a> or message <a href={site.whatsappUrl} target="_blank" rel="noopener">{site.phoneDisplay}</a>.
   </p>
   <p class="rfq-form__compliance"><Icon name="alert" size={14} /> {complianceShort}</p>
-  <div class="hp-field" aria-hidden="true">
-    <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-    <label>Leave this empty too<input type="text" name="botcheck" tabindex="-1" autocomplete="off" /></label>
-  </div>
+    <div class="hp-field" aria-hidden="true">
+      <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      <label>Leave this empty too<input type="text" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+    </div>
 </form>
+<iframe name="rfq-sink" title="RFQ submission target" hidden></iframe>
