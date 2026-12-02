@@ -246,7 +246,7 @@
 
     function messageFor(item) {
       return [
-        'Hello Mingji Bio team,',
+        'Hello MJ Bio Lab team,',
         '',
         'I would like to request a written quotation for laboratory research material.',
         '',
@@ -313,10 +313,13 @@
   const rfq = $('[data-rfq-form]');
   if (rfq) {
     const status = $('[data-rfq-status]', rfq);
+    const submitButton = $('button[type="submit"]', rfq);
     const whatsappButton = $('[data-rfq-whatsapp]', rfq);
     const copyButton = $('[data-rfq-copy]', rfq);
     const productsField = rfq.elements.namedItem('products');
     const quantitiesField = rfq.elements.namedItem('quantities');
+    const web3formsEndpoint = rfq.dataset.web3formsEndpoint || 'https://api.web3forms.com/submit';
+    const web3formsKey = rfq.dataset.web3formsKey || '';
 
     function value(name) {
       const field = rfq.elements.namedItem(name);
@@ -325,7 +328,7 @@
 
     function message() {
       const lines = [
-        'Hello Mingji Bio team,',
+        'Hello MJ Bio Lab team,',
         '',
         'I would like to request a written quotation for laboratory research material.',
         '',
@@ -363,12 +366,61 @@
       return true;
     }
 
-    rfq.addEventListener('submit', (event) => {
+    rfq.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!valid()) return;
-      const subject = `B2B research quote request — ${value('company') || 'New inquiry'}`;
-      window.location.href = `mailto:${siteEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message())}`;
-      if (status) status.textContent = 'Your email client should open with the RFQ prepared. Review and send it when ready.';
+
+      const fields = Object.fromEntries(new FormData(rfq).entries());
+
+      // Both are honeypots. A filled field means a bot.
+      if (fields.website || fields.botcheck) return;
+
+      const payload = {
+        access_key: web3formsKey,
+        subject: `New B2B RFQ — ${value('company') || 'Website'}`,
+        from_name: 'MJ Bio Lab Website',
+        replyto: value('email'),
+        name: value('name'),
+        company: value('company'),
+        email: value('email'),
+        phone: value('phone'),
+        buyerType: value('buyerType'),
+        country: value('country'),
+        products: value('products'),
+        quantities: value('quantities'),
+        notes: value('notes'),
+        researchUse: fields.researchUse ? 'confirmed' : 'not confirmed',
+        privacy: fields.privacy ? 'confirmed' : 'not confirmed',
+        page_url: window.location.href,
+        submitted_at: new Date().toISOString(),
+        message: message(),
+      };
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-busy', 'true');
+      }
+      if (status) status.textContent = '';
+
+      try {
+        const response = await fetch(web3formsEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) console.error('RFQ submission returned', response.status);
+      } catch (error) {
+        // Intentionally silent in the UI: this form must not show a post-submit message.
+        console.error('RFQ submission failed', error);
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-busy');
+        }
+      }
     });
 
     if (whatsappButton) {

@@ -7789,3 +7789,7 @@ body {
     font-size: 11.5px;
   }
 }
+
+.rfq-form__status:empty {
+  display: none;
+}

@@ -35,7 +35,7 @@ The project is deliberately **not** a Shopify/WooCommerce storefront. It is a he
 3. **Headless data layer.** The canonical catalog is `data/quotation-1.5x.json` → `src/data/catalog.json` (typed via `src/data/types.ts`) → public JSON endpoints under `/data/`. A future CMS, ERP, PIM, or Cloudflare Function can replace the build-time JSON without rewriting page templates.
 4. **Zero marginal hosting cost.** Cloudflare Workers Static Assets serve the build from the global edge with generous free-tier limits. There is no application server to patch, scale, or pay for at idle.
 5. **Edge headers and redirects.** `public/_headers` and `public/_redirects` are deployed with the site for security headers, immutable asset caching, CORS on JSON data, canonical redirects, and AI crawler access.
-6. **Email/WhatsApp RFQ without a backend.** For a high-consideration B2B product, a considered written quotation is better than a card checkout. The RFQ form prepares a structured message in the buyer's own email client or WhatsApp. No payment data, no database, no spam surface.
+6. **Web3Forms + WhatsApp RFQ.** For a high-consideration B2B product, a considered written quotation is better than a card checkout. The form submits through Web3Forms to the sales inbox; WhatsApp remains available. No payment data and no CRM database are stored on the site.
 
 ### Architecture
 
@@ -206,14 +206,18 @@ These facts are mirrored into `llms.txt`, `llms-full.txt`, JSON-LD, and the visi
 
 ## RFQ flow
 
-The RFQ form is intentionally client-side:
+The RFQ form submits through Web3Forms:
 
 1. Buyer enters company, contact, SKU list, quantities, destination, and documentation requirements.
-2. The page builds a structured email or WhatsApp message.
-3. Buyer sends it from their own account to `gjwybox2005@gmail.com` or `+852 6196 6635`.
+2. The page posts the submission to Web3Forms using the public access key.
+3. Web3Forms delivers it to `gjwybox2005@gmail.com`; WhatsApp remains available as a second route.
 4. MJ Lab replies with a line-item quotation, lot availability, COA, freight, duties, and payment terms.
 
-This avoids storing personal data on the site and avoids a payment/checkout surface that does not fit a research-supply quotation. If a server-side CRM integration is required later, add a Worker script with a transactional email provider and add consent, rate limiting, spam protection, and retention rules; do not expose API keys in the browser.
+The page does not store the submission in a local database. Web3Forms is a third-party processor;
+configure its allowed domain to `mjbiolab.com` and keep the honeypot fields enabled to limit spam.
+The access key is intentionally client-side, so domain restriction and rate limiting belong in the
+Web3Forms dashboard. If a server-side CRM is added later, use a transactional email provider with
+consent, rate limiting, spam protection, and retention rules.
 
 ## Quality and compliance
 
@@ -287,7 +291,7 @@ node scripts/live-smoke.mjs https://guogroup.guojun-bdc.workers.dev
 
 - This is a **static** site. It does not process payments, store form submissions, or authenticate users.
 - The Worker is an assets-first static site plus a host redirect. If you add application logic later, extend `worker/index.js` and preserve the `ASSETS` binding and `run_worker_first` behavior.
-- The RFQ is a message composer, not a CRM. Orders and quotes happen in email/WhatsApp until a proper back office is connected.
+- The RFQ is a Web3Forms submission plus WhatsApp fallback, not a CRM. Orders and quotes happen in email/WhatsApp until a proper back office is connected.
 - Product availability, lead times, and payment terms are deliberately **quote-based**, not live inventory.
 - The supplier quotation is a snapshot. Re-run the import and review the catalog before claiming current stock or pricing.
 - All legal text is a commercial framework, not legal advice. Have U.S. counsel review claims, labelling, import, and research-use language before launch.

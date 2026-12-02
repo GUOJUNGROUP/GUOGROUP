@@ -5,6 +5,8 @@ import Icon from './Icon.astro';
 <form
   class="rfq-form"
   data-rfq-form
+  data-web3forms-key="57d11fb9-5717-4a81-8483-d66c393236be"
+  data-web3forms-endpoint="https://api.web3forms.com/submit"
   action={`mailto:${site.email}`}
   method="post"
   enctype="text/plain"
@@ -15,7 +17,7 @@ import Icon from './Icon.astro';
       <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Request for quotation</p>
       <h2 id="rfq-title">Tell us what your program needs.</h2>
     </div>
-    <p class="rfq-form__head-note">No payment details. No auto-subscribe. The form prepares an email or WhatsApp message for you to send from your own account.</p>
+    <p class="rfq-form__head-note">No payment details. No auto-subscribe. Submit directly, or send the RFQ via WhatsApp from your own account.</p>
   </div>
 
   <div class="form-grid">
@@ -74,8 +76,8 @@ import Icon from './Icon.astro';
 
   <div class="rfq-form__actions">
     <button class="btn btn--ink" type="submit">
-      Prepare email RFQ
-      <Icon name="mail" size={16} />
+      Submit RFQ
+      <Icon name="arrow-up-right" size={16} />
     </button>
     <button class="btn btn--outline" type="button" data-rfq-whatsapp>
       Send via WhatsApp
@@ -90,5 +92,6 @@ import Icon from './Icon.astro';
   <p class="rfq-form__compliance"><Icon name="alert" size={14} /> {complianceShort}</p>
   <div class="hp-field" aria-hidden="true">
     <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <label>Leave this empty too<input type="text" name="botcheck" tabindex="-1" autocomplete="off" /></label>
   </div>
 </form>
