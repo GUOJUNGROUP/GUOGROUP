@@ -4,7 +4,7 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const siteEmail = 'gjwybox2005@gmail.com';
+  const siteEmail = 'info@mjbiolab.com';
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -412,13 +412,13 @@
             status.classList.add('is-success');
           }
         } else if (status) {
-          status.textContent = 'We could not submit the form. Please email gjwybox2005@gmail.com or message +852 6196 6635.';
+          status.textContent = 'We could not submit the form. Please email info@mjbiolab.com or message +852 6196 6635.';
           status.classList.add('is-error');
         }
       } catch (error) {
         console.error('RFQ submission failed', error);
         if (status) {
-          status.textContent = 'We could not submit the form. Please email gjwybox2005@gmail.com or message +852 6196 6635.';
+          status.textContent = 'We could not submit the form. Please email info@mjbiolab.com or message +852 6196 6635.';
           status.classList.add('is-error');
         }
       } finally {

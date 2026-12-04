@@ -210,7 +210,7 @@ The RFQ form submits through Web3Forms:
 
 1. Buyer enters company, contact, SKU list, quantities, destination, and documentation requirements.
 2. The page posts the submission to Web3Forms using the public access key.
-3. Web3Forms delivers it to `gjwybox2005@gmail.com`; WhatsApp remains available as a second route.
+3. Web3Forms delivers it to `info@mjbiolab.com`; WhatsApp remains available as a second route.
 4. MJ Lab replies with a line-item quotation, lot availability, COA, freight, duties, and payment terms.
 
 The page does not store the submission in a local database. Web3Forms is a third-party processor;

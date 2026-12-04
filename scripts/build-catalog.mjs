@@ -22,7 +22,7 @@ const SITE = {
   name: 'MJ Lab',
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
   url: 'https://mjbiolab.com',
-  email: 'gjwybox2005@gmail.com',
+  email: 'info@mjbiolab.com',
   phone: '+852 6196 6635',
   phoneE164: '+85261966635',
   whatsapp: 'https://wa.me/85261966635',

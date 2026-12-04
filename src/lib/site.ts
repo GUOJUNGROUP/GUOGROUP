@@ -3,7 +3,7 @@ export const site = {
   legalName: 'Guangdong Mingji Biotechnology Co., Ltd.',
   domain: 'mjbiolab.com',
   url: 'https://mjbiolab.com',
-  email: 'gjwybox2005@gmail.com',
+  email: 'info@mjbiolab.com',
   phoneDisplay: '+852 6196 6635',
   phoneE164: '+85261966635',
   whatsappUrl: 'https://wa.me/85261966635',
