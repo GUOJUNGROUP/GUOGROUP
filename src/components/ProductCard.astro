@@ -2,7 +2,7 @@
 import type { Product } from '../data/types';
 import { formatPrice } from '../lib/format';
 import Icon from './Icon.astro';
-import VialArt from './VialArt.astro';
+import ProductImage from './ProductImage.astro';
 
 interface Props {
   product: Product;
@@ -48,13 +48,12 @@ const searchText = [
     <div class:list={['product-card__visual', `tone-${tone}`]}>
       <span class="product-card__code">{product.abbrDisplay}</span>
       <span class="product-card__status">Research use</span>
-      <VialArt
-        name={product.name}
-        label={product.abbr}
-        seed={product.slug}
+      <ProductImage
+        product={product}
         tone={tone}
         size="sm"
         class="product-card__vial"
+        loading="lazy"
       />
       <span class="product-card__count">{product.offerCount} {product.offerCount === 1 ? 'format' : 'formats'}</span>
     </div>

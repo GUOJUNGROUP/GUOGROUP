@@ -1019,20 +1019,20 @@ const productMeta = {
     note: 'Brand names, if referenced, are used only to describe the catalog item and do not imply affiliation or endorsement.',
   },
   lc553: {
-    name: 'LC553',
+    name: 'Super Shred 553 (LC553)',
     abbr: 'LC553',
     slug: 'lc553',
     category: 'vitamins-specialty',
     klass: 'Specialty lipotropic research solution',
-    tagline: 'Specialty solution LC553',
+    tagline: 'Lipotropic solution LC553',
     summary:
-      'LC553 is a specialty lipotropic research solution identified by catalog code. Composition and strength are lot-specific and listed on the COA.',
+      'Super Shred 553 (catalog code LC553) is a specialty lipotropic research solution. Composition and strength are lot-specific and listed on the COA.',
     focus: [
       'Lipotropic formulation research',
       'Solution identity and stability',
       'Laboratory-only handling research',
     ],
-    aliases: ['lc553'],
+    aliases: ['lc553', 'Super Shred 553'],
     format: 'Liquid formulation',
   },
   GGH: {

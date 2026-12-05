@@ -1,0 +1,39 @@
+---
+import type { Product } from '../data/types';
+import productImages from '../data/product-images.json';
+import VialArt from './VialArt.astro';
+
+interface Props {
+  product: Product;
+  class?: string;
+  tone?: string;
+  size?: 'sm' | 'md' | 'lg';
+  seed?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  product,
+  class: className = '',
+  tone = 'lime',
+  size = 'md',
+  seed = product.slug,
+  loading = 'lazy',
+} = Astro.props;
+const image = productImages[product.slug as keyof typeof productImages];
+---
+
+{image ? (
+  <img
+    src={image.src}
+    width={image.width}
+    height={image.height}
+    alt={`MJ Bio Lab ${product.name} research vial`}
+    class:list={['product-image', className]}
+    loading={loading}
+    decoding="async"
+    fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+  />
+) : (
+  <VialArt name={product.name} label={product.abbr} seed={seed} tone={tone} size={size} class={className} />
+)}

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import VialArt from '../../components/VialArt.astro';
+import ProductImage from '../../components/ProductImage.astro';
 import PurchasePanel from '../../components/PurchasePanel.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import FaqList from '../../components/FaqList.astro';
@@ -108,13 +108,12 @@ const schemas = [
           <div class:list={['product-visual', `tone-${tone}`]}>
             <span class="product-visual__grid-label">MJ / {product.abbr} / Research material</span>
             <span class="product-visual__lot">{product.codes[0] || 'CATALOG'} · RM</span>
-            <VialArt
-              name={product.name}
-              label={product.abbr}
-              seed={product.slug}
+            <ProductImage
+              product={product}
               tone={tone}
               size="lg"
               class="product-visual__vial"
+              loading="eager"
             />
             <div class="product-visual__caption">
               <span>{product.format}</span>

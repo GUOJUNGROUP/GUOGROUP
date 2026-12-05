@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import VialArt from '../components/VialArt.astro';
+import ProductImage from '../components/ProductImage.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -94,7 +94,7 @@ const schemas = [
                 </p>
               </div>
               <div class="hero-dossier__vial">
-                <VialArt name="Retatrutide" label="RT" seed="hero-reta" tone="lime" size="md" />
+                <ProductImage product={heroProduct} tone="lime" size="md" class="hero-dossier__photo" loading="eager" />
               </div>
             </div>
             <div class="hero-dossier__stats">
@@ -176,8 +176,8 @@ const schemas = [
               <span>Quoted box formats</span>
             </div>
             <div class="intro-stat">
-              <strong>1.5×</strong>
-              <span>Published price basis</span>
+              <strong>{stats.products}</strong>
+              <span>Catalog compounds</span>
             </div>
           </div>
           <p style="margin-top:24px;color:var(--muted);font-size:12px;line-height:1.7;">

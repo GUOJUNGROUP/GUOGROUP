@@ -1,0 +1,317 @@
+{
+  "glow70": {
+    "src": "/images/products/glow70.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "klow80": {
+    "src": "/images/products/klow80.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "5-amino-1mq": {
+    "src": "/images/products/5-amino-1mq.webp",
+    "width": 522,
+    "height": 1000
+  },
+  "ahk-cu": {
+    "src": "/images/products/ahk-cu.webp",
+    "width": 527,
+    "height": 1000
+  },
+  "aod9604": {
+    "src": "/images/products/aod9604.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "ara-290": {
+    "src": "/images/products/ara-290.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "acetic-acid": {
+    "src": "/images/products/acetic-acid.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "aicar": {
+    "src": "/images/products/aicar.webp",
+    "width": 524,
+    "height": 1000
+  },
+  "bac-water": {
+    "src": "/images/products/bac-water.webp",
+    "width": 440,
+    "height": 1000
+  },
+  "bpc-157": {
+    "src": "/images/products/bpc-157.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "bpc-157-tb-500-20": {
+    "src": "/images/products/bpc-157-tb-500-20.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "bpc-157-tb-500-10": {
+    "src": "/images/products/bpc-157-tb-500-10.webp",
+    "width": 524,
+    "height": 1000
+  },
+  "benzyl-alcohol": {
+    "src": "/images/products/benzyl-alcohol.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "cjc-1295-dac": {
+    "src": "/images/products/cjc-1295-dac.webp",
+    "width": 527,
+    "height": 1000
+  },
+  "cjc-1295-no-dac": {
+    "src": "/images/products/cjc-1295-no-dac.webp",
+    "width": 522,
+    "height": 1000
+  },
+  "cjc-1295-ipamorelin-20": {
+    "src": "/images/products/cjc-1295-ipamorelin-20.webp",
+    "width": 532,
+    "height": 1000
+  },
+  "cjc-1295-ipamorelin-10": {
+    "src": "/images/products/cjc-1295-ipamorelin-10.webp",
+    "width": 523,
+    "height": 1000
+  },
+  "cagrilintide": {
+    "src": "/images/products/cagrilintide.webp",
+    "width": 518,
+    "height": 1000
+  },
+  "dsip": {
+    "src": "/images/products/dsip.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "epitalon": {
+    "src": "/images/products/epitalon.webp",
+    "width": 524,
+    "height": 1000
+  },
+  "foxo4-dri": {
+    "src": "/images/products/foxo4-dri.webp",
+    "width": 513,
+    "height": 1000
+  },
+  "ggh": {
+    "src": "/images/products/ggh.webp",
+    "width": 437,
+    "height": 1000
+  },
+  "ghk-cu": {
+    "src": "/images/products/ghk-cu.webp",
+    "width": 520,
+    "height": 1000
+  },
+  "ghrp-6": {
+    "src": "/images/products/ghrp-6.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "glutathione": {
+    "src": "/images/products/glutathione.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "hair-skin-nails-blend": {
+    "src": "/images/products/hair-skin-nails-blend.webp",
+    "width": 437,
+    "height": 1000
+  },
+  "igf-1-lr3": {
+    "src": "/images/products/igf-1-lr3.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "ipamorelin": {
+    "src": "/images/products/ipamorelin.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "kpv": {
+    "src": "/images/products/kpv.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "kisspeptin-10": {
+    "src": "/images/products/kisspeptin-10.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "l-carnitine": {
+    "src": "/images/products/l-carnitine.webp",
+    "width": 524,
+    "height": 1000
+  },
+  "ll-37": {
+    "src": "/images/products/ll-37.webp",
+    "width": 436,
+    "height": 1000
+  },
+  "lemon-bottle": {
+    "src": "/images/products/lemon-bottle.webp",
+    "width": 437,
+    "height": 1000
+  },
+  "mots-c": {
+    "src": "/images/products/mots-c.webp",
+    "width": 522,
+    "height": 1000
+  },
+  "matrixyl": {
+    "src": "/images/products/matrixyl.webp",
+    "width": 525,
+    "height": 1000
+  },
+  "melanotan-ii": {
+    "src": "/images/products/melanotan-ii.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "nad-plus": {
+    "src": "/images/products/nad-plus.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "oxytocin": {
+    "src": "/images/products/oxytocin.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "pt-141": {
+    "src": "/images/products/pt-141.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "pinealon": {
+    "src": "/images/products/pinealon.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "relaxation-pm": {
+    "src": "/images/products/relaxation-pm.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "retatrutide-cagrilintide-25": {
+    "src": "/images/products/retatrutide-cagrilintide-25.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "retatrutide": {
+    "src": "/images/products/retatrutide.webp",
+    "width": 529,
+    "height": 1000
+  },
+  "slu-pp-332": {
+    "src": "/images/products/slu-pp-332.webp",
+    "width": 523,
+    "height": 1000
+  },
+  "ss-31": {
+    "src": "/images/products/ss-31.webp",
+    "width": 529,
+    "height": 1000
+  },
+  "super-human-blend": {
+    "src": "/images/products/super-human-blend.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "selank": {
+    "src": "/images/products/selank.webp",
+    "width": 523,
+    "height": 1000
+  },
+  "semax": {
+    "src": "/images/products/semax.webp",
+    "width": 524,
+    "height": 1000
+  },
+  "snap-8": {
+    "src": "/images/products/snap-8.webp",
+    "width": 525,
+    "height": 1000
+  },
+  "lc553": {
+    "src": "/images/products/lc553.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "tb-500": {
+    "src": "/images/products/tb-500.webp",
+    "width": 526,
+    "height": 1000
+  },
+  "tesamorelin": {
+    "src": "/images/products/tesamorelin.webp",
+    "width": 522,
+    "height": 1000
+  },
+  "thymosin-alpha-1": {
+    "src": "/images/products/thymosin-alpha-1.webp",
+    "width": 532,
+    "height": 1000
+  },
+  "tirzepatide": {
+    "src": "/images/products/tirzepatide.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "vip": {
+    "src": "/images/products/vip.webp",
+    "width": 533,
+    "height": 1000
+  },
+  "vitamin-b-complex": {
+    "src": "/images/products/vitamin-b-complex.webp",
+    "width": 448,
+    "height": 1000
+  },
+  "vitamin-b1": {
+    "src": "/images/products/vitamin-b1.webp",
+    "width": 438,
+    "height": 1000
+  },
+  "vitamin-b12": {
+    "src": "/images/products/vitamin-b12.webp",
+    "width": 437,
+    "height": 1000
+  },
+  "vitamin-b6": {
+    "src": "/images/products/vitamin-b6.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "vitamin-c": {
+    "src": "/images/products/vitamin-c.webp",
+    "width": 455,
+    "height": 1000
+  },
+  "vitamin-d2": {
+    "src": "/images/products/vitamin-d2.webp",
+    "width": 440,
+    "height": 1000
+  },
+  "lipotropic-b12": {
+    "src": "/images/products/lipotropic-b12.webp",
+    "width": 437,
+    "height": 1000
+  },
+  "lipotropic-fatblaster": {
+    "src": "/images/products/lipotropic-fatblaster.webp",
+    "width": 455,
+    "height": 1000
+  }
+}

@@ -2975,62 +2975,6 @@
       "actualSummary": "N/A"
     },
     {
-      "id": "lc553",
-      "slug": "lc553",
-      "name": "LC553",
-      "abbr": "LC553",
-      "category": "vitamins-specialty",
-      "categoryName": "Vitamins, Antioxidants & Specialty",
-      "categoryShort": "Specialty",
-      "klass": "Specialty lipotropic research solution",
-      "tagline": "Specialty solution LC553",
-      "summary": "LC553 is a specialty lipotropic research solution identified by catalog code. Composition and strength are lot-specific and listed on the COA.",
-      "focus": [
-        "Lipotropic formulation research",
-        "Solution identity and stability",
-        "Laboratory-only handling research"
-      ],
-      "aliases": [
-        "lc553"
-      ],
-      "purity": "≥99% (HPLC release specification)",
-      "format": "Liquid formulation",
-      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
-      "coa": "Lot-specific COA available on request",
-      "use": "For laboratory research use only. Not for human or veterinary use.",
-      "note": null,
-      "featured": null,
-      "offers": [
-        {
-          "id": "lc553-103",
-          "sku": "MJ-LC553-103",
-          "sourceRow": 103,
-          "code": "LC553",
-          "rawSpec": "10ml*vials",
-          "packLabel": "10 mL × 10 vials",
-          "strength": "10 mL",
-          "vialCount": 10,
-          "inferredVials": true,
-          "price": 90,
-          "currency": "USD",
-          "priceUnit": "Box",
-          "actualContent": "N/A",
-          "actualContentRaw": "N/A",
-          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
-          "duplicateQuote": false
-        }
-      ],
-      "priceFrom": 90,
-      "priceTo": 90,
-      "offerCount": 1,
-      "codes": [
-        "LC553"
-      ],
-      "abbrDisplay": "LC553",
-      "specSummary": "10 mL × 10 vials",
-      "actualSummary": "N/A"
-    },
-    {
       "id": "lemon-bottle",
       "slug": "lemon-bottle",
       "name": "Lemon Bottle",
@@ -4178,6 +4122,63 @@
         "SHB"
       ],
       "abbrDisplay": "SHB",
+      "specSummary": "10 mL × 10 vials",
+      "actualSummary": "N/A"
+    },
+    {
+      "id": "lc553",
+      "slug": "lc553",
+      "name": "Super Shred 553 (LC553)",
+      "abbr": "LC553",
+      "category": "vitamins-specialty",
+      "categoryName": "Vitamins, Antioxidants & Specialty",
+      "categoryShort": "Specialty",
+      "klass": "Specialty lipotropic research solution",
+      "tagline": "Lipotropic solution LC553",
+      "summary": "Super Shred 553 (catalog code LC553) is a specialty lipotropic research solution. Composition and strength are lot-specific and listed on the COA.",
+      "focus": [
+        "Lipotropic formulation research",
+        "Solution identity and stability",
+        "Laboratory-only handling research"
+      ],
+      "aliases": [
+        "lc553",
+        "Super Shred 553"
+      ],
+      "purity": "≥99% (HPLC release specification)",
+      "format": "Liquid formulation",
+      "storage": "Store sealed at 2–8 °C, protected from light; confirm lot-specific storage on the COA.",
+      "coa": "Lot-specific COA available on request",
+      "use": "For laboratory research use only. Not for human or veterinary use.",
+      "note": null,
+      "featured": null,
+      "offers": [
+        {
+          "id": "lc553-103",
+          "sku": "MJ-LC553-103",
+          "sourceRow": 103,
+          "code": "LC553",
+          "rawSpec": "10ml*vials",
+          "packLabel": "10 mL × 10 vials",
+          "strength": "10 mL",
+          "vialCount": 10,
+          "inferredVials": true,
+          "price": 90,
+          "currency": "USD",
+          "priceUnit": "Box",
+          "actualContent": "N/A",
+          "actualContentRaw": "N/A",
+          "actualContentNote": "Not listed on the source quotation; confirm on the lot COA.",
+          "duplicateQuote": false
+        }
+      ],
+      "priceFrom": 90,
+      "priceTo": 90,
+      "offerCount": 1,
+      "codes": [
+        "LC553"
+      ],
+      "abbrDisplay": "LC553",
       "specSummary": "10 mL × 10 vials",
       "actualSummary": "N/A"
     },

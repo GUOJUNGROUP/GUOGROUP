@@ -6536,7 +6536,7 @@ p a:not(.btn) {
   display: block;
 }
 
-/* Readability v2 ！ enlarge body/UI copy, but leave display headlines alone. */
+/* Readability v2  -  enlarge body/UI copy, but leave display headlines alone. */
 body {
   font-size: 17px;
 }
@@ -7012,7 +7012,7 @@ body {
   }
 }
 
-/* Readability v2 ！ remaining micro labels. */
+/* Readability v2  -  remaining micro labels. */
 .hero-dossier__price span {
   font-size: 10px;
 }
@@ -7062,7 +7062,7 @@ body {
   }
 }
 
-/* Readability v2 ！ table and card labels. */
+/* Readability v2  -  table and card labels. */
 @media (min-width: 961px) {
   .spec-table {
     table-layout: fixed;
@@ -7281,7 +7281,7 @@ body {
   }
 }
 
-/* Readability v3 ！ functional copy only; display headlines are unchanged. */
+/* Readability v3  -  functional copy only; display headlines are unchanged. */
 body {
   font-size: 18px;
 }
@@ -7822,5 +7822,67 @@ body {
   .rfq-form__status.is-error {
     font-size: 13px;
     padding: 10px 12px;
+  }
+}
+
+/* Published product photography */
+img.product-image {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.product-card__vial.product-image {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 184px;
+  max-width: 86%;
+  margin-top: 24px;
+  filter: none;
+}
+
+.product-visual__vial.product-image {
+  width: auto;
+  height: clamp(330px, 40vw, 470px);
+  max-width: 64%;
+  filter: none;
+}
+
+.hero-dossier__photo {
+  width: 128px;
+  max-width: 100%;
+  height: auto;
+  filter: none;
+}
+
+@media (max-width: 960px) {
+  .product-card__vial.product-image {
+    height: 166px;
+  }
+
+  .product-visual__vial.product-image {
+    height: clamp(280px, 42vw, 350px);
+    max-width: 74%;
+  }
+
+  .hero-dossier__photo {
+    width: 102px;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card__vial.product-image {
+    height: 156px;
+  }
+
+  .product-visual__vial.product-image {
+    height: 250px;
+    max-width: 82%;
+  }
+
+  .hero-dossier__photo {
+    width: 86px;
   }
 }
