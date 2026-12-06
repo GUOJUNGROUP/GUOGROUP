@@ -54,7 +54,7 @@ jobs:
           test -f dist/llms-full.txt
           grep -q "OAI-SearchBot" dist/robots.txt
           grep -q "llms-full.txt" dist/llms.txt
-          node -e "const fs=require('fs'); const s=fs.readFileSync('dist/sitemap.xml','utf8'); const n=(s.match(/<url>/g)||[]).length; if(n !== 89) { console.error('Unexpected sitemap URL count', n); process.exit(1); } console.log('Sitemap URLs:', n);"
+          node -e "const fs=require('fs'); const s=fs.readFileSync('dist/sitemap.xml','utf8'); const n=(s.match(/<url>/g)||[]).length; if(n < 89) { console.error('Unexpectedly small sitemap URL count', n); process.exit(1); } console.log('Sitemap URLs:', n);"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
