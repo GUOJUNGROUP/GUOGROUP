@@ -1,0 +1,847 @@
+[
+  {
+    "slug": "catalog-codes-explained",
+    "title": "How to Read an MJ Bio Lab Catalog Code",
+    "category": "Catalog literacy",
+    "date": "2026-12-06",
+    "readTime": "3 min read",
+    "excerpt": "A catalog code is an ordering handle, not a pharmacopoeial name. Here is what to combine before an RFQ.",
+    "intro": "The catalog uses short codes such as RT, BC5, CP10 and NJ100. They make quoting faster, but they only work when the code is read alongside the compound name and the pack label.",
+    "sections": [
+      {
+        "heading": "What the code identifies",
+        "paragraphs": [
+          "A code typically points to one compound plus a strength or presentation. The same compound can carry more than one code when the catalog lists several box formats. A code is therefore a line identifier, not a complete specification.",
+          "Two suppliers can use the same letters for different products. Treat every code as local to this catalog and confirm it against the product page before you send an order."
+        ]
+      },
+      {
+        "heading": "What the code does not tell you",
+        "paragraphs": [
+          "It does not establish identity, purity, actual content or lot number. Those belong to the lot COA and the written quotation. A code also does not tell you the vial count unless the pack label is included."
+        ]
+      },
+      {
+        "heading": "The three-field check",
+        "bullets": [
+          "Compound name — the identity anchor.",
+          "Catalog code — the exact line you want quoted.",
+          "Pack label — strength, vial count and box format.",
+          "If any one of the three is missing, ask before the quotation is issued."
+        ]
+      }
+    ],
+    "takeaway": "Quote with the compound name, catalog code and pack label together. A code on its own is not a specification."
+  },
+  {
+    "slug": "multiple-box-formats",
+    "title": "Why One Compound Has Several Box Formats",
+    "category": "Catalog literacy",
+    "date": "2026-12-05",
+    "readTime": "3 min read",
+    "excerpt": "Several formats are not duplicates. They are different strengths, pack counts and price points for the same compound.",
+    "intro": "A compound such as Retatrutide can appear in many box formats. The catalog keeps them separate because the pack label, per-box price and actual content can differ.",
+    "sections": [
+      {
+        "heading": "Format is part of the product",
+        "paragraphs": [
+          "A 5 mg × 10 vial box and a 20 mg × 10 vial box are not interchangeable in a protocol or a budget. The price per box rises with strength, but the price per vial and the price per milligram may move in a different direction.",
+          "The format also determines how much material arrives and how many independent units your receiving team must log."
+        ]
+      },
+      {
+        "heading": "Compare like with like",
+        "paragraphs": [
+          "Before comparing two quotations, align the strength, vial count, box count and documentation. A lower box price can still be the more expensive option once those fields are normalized.",
+          "For early feasibility work, a smaller format can be useful even when the per-milligram price is higher. For repeat work, the larger format may reduce handling and freight overhead."
+        ]
+      }
+    ],
+    "takeaway": "Choose a format from the protocol and the receiving plan, not from the largest number in the price column."
+  },
+  {
+    "slug": "actual-content-in-catalog",
+    "title": "What Actual Content Means in This Catalog",
+    "category": "Catalog literacy",
+    "date": "2026-12-04",
+    "readTime": "3 min read",
+    "excerpt": "Actual content is a lot-level measured value. It is not label strength and it is not vial fill weight.",
+    "intro": "Each product page separates label strength from actual content. The distinction matters whenever a calculation depends on how much material is really present.",
+    "sections": [
+      {
+        "heading": "Three different numbers",
+        "bullets": [
+          "Label strength — the nominal strength printed on the pack.",
+          "Actual content — the supplier-reported measured content for a lot.",
+          "Fill weight — the total mass in the vial, including salts, water and excipients."
+        ]
+      },
+      {
+        "heading": "Why the difference appears",
+        "paragraphs": [
+          "Moisture, counter-ions, residual solvents and the analytical method can all move measured content away from the label. The catalog publishes the reported value so the gap is visible rather than hidden in a footnote.",
+          "Actual content is lot-specific. Do not carry a value from one lot to the next without checking the new COA."
+        ]
+      }
+    ],
+    "takeaway": "Use actual content for planning and reconciliation, but confirm the current lot before relying on any number."
+  },
+  {
+    "slug": "pack-counts-and-vials",
+    "title": "Pack Counts: Boxes, Vials and What Actually Arrives",
+    "category": "Catalog literacy",
+    "date": "2026-12-03",
+    "readTime": "3 min read",
+    "excerpt": "A box is not a vial. Confirm the pack count before you convert a quotation into a receiving plan.",
+    "intro": "Most catalog lines are quoted as a box containing multiple vials. The pack count is part of the commercial unit, not a detail to sort out after the invoice arrives.",
+    "sections": [
+      {
+        "heading": "Read the commercial unit",
+        "paragraphs": [
+          "The price shown is normally USD per box. The box label states how many vials are included. Ten vials is common, but the catalog contains exceptions, including six-vial and ampoule formats.",
+          "Ordering five boxes is not the same as ordering five vials. Confirm the unit before you multiply."
+        ]
+      },
+      {
+        "heading": "Receiving check",
+        "bullets": [
+          "Compare the carton count with the quotation.",
+          "Count vials per box and record the lot number.",
+          "Photograph any crushed, opened or unlabelled carton before storage.",
+          "If the count differs, quarantine the shipment and contact the supplier before distributing it."
+        ]
+      }
+    ],
+    "takeaway": "Convert boxes to vials only after the pack label is confirmed in writing."
+  },
+  {
+    "slug": "duplicate-quotation-lines",
+    "title": "Why Duplicate SKU Lines Appear in the Catalog",
+    "category": "Catalog literacy",
+    "date": "2026-12-02",
+    "readTime": "3 min read",
+    "excerpt": "Two lines can describe the same compound and pack while carrying different codes or prices.",
+    "intro": "The catalog is built from supplier quotation rows, not from a cleaned product master. That is why a compound can have several near-identical rows.",
+    "sections": [
+      {
+        "heading": "Duplicates are usually source rows",
+        "paragraphs": [
+          "A supplier may quote the same pack twice at different prices, or repeat a line under a slightly different code. The catalog preserves the rows rather than silently merging them, so the buyer can see what was actually quoted.",
+          "Each row receives its own SKU and can be quoted separately. A duplicate-looking line is not automatically an error."
+        ]
+      },
+      {
+        "heading": "How to resolve one",
+        "bullets": [
+          "Compare the catalog code, pack label and actual content.",
+          "Check whether one row is a newer quote than the other.",
+          "Ask for the line you want by SKU rather than by compound name alone.",
+          "Do not assume the lower price is the current one."
+        ]
+      }
+    ],
+    "takeaway": "Treat each SKU as a separate commercial line until the supplier confirms that two rows are the same offer."
+  },
+  {
+    "slug": "search-by-sku",
+    "title": "Search by SKU, Not Just Compound Name",
+    "category": "RFQ & quotation",
+    "date": "2026-12-01",
+    "readTime": "3 min read",
+    "excerpt": "A name search can return several formats. A code search gets you closer to the line you actually want.",
+    "intro": "The catalog search accepts compound names, aliases and catalog codes. For procurement work, the code is usually the fastest path to a precise line.",
+    "sections": [
+      {
+        "heading": "Search in two steps",
+        "paragraphs": [
+          "Start with the compound name if you do not know the code. Once the product page opens, use the code and pack label to identify the exact format rather than stopping at the first match.",
+          "Codes are also useful when two products share a word, or when a brand name differs from the catalog name."
+        ]
+      },
+      {
+        "heading": "When the search misses",
+        "bullets": [
+          "Try the abbreviation without spaces or punctuation.",
+          "Try the compound alias shown on the product page.",
+          "Use the product JSON if you need to search every field at once.",
+          "Send the code and pack label to the team if the line still cannot be found."
+        ]
+      }
+    ],
+    "takeaway": "Name search finds the compound; code search finds the quotation line."
+  },
+  {
+    "slug": "multi-sku-rfq",
+    "title": "Building a Multi-SKU RFQ That Gets a Clean Quote",
+    "category": "RFQ & quotation",
+    "date": "2026-11-30",
+    "readTime": "4 min read",
+    "excerpt": "A clean RFQ is a table, not a paragraph. Give the team enough structure to quote each line once.",
+    "intro": "Multi-SKU requests fail when every line is described differently. A small amount of structure makes the quotation easier to review and the order easier to receive.",
+    "sections": [
+      {
+        "heading": "The minimum table",
+        "bullets": [
+          "Compound name and catalog code.",
+          "Pack label and number of boxes.",
+          "Destination country and state or province.",
+          "Required documentation, such as a lot COA.",
+          "Target delivery window and quotation deadline."
+        ]
+      },
+      {
+        "heading": "What to leave out",
+        "paragraphs": [
+          "You do not need an account, a cart or payment details to request a quotation. Do not send personal health information or clinical plans; the RFQ is for laboratory material and procurement details.",
+          "If a line is flexible, say so. If it is fixed, say that too. The supplier cannot optimize around an unstated constraint."
+        ]
+      }
+    ],
+    "takeaway": "One row per SKU, one pack label per row, and one destination for the shipment."
+  },
+  {
+    "slug": "line-item-quotation",
+    "title": "How to Read a Line-Item Quotation",
+    "category": "RFQ & quotation",
+    "date": "2026-11-29",
+    "readTime": "3 min read",
+    "excerpt": "A quotation is not a website price with a signature. Each column has a job.",
+    "intro": "The written quotation is the commercial record. It should make the code, pack, quantity, price and validity easy to check line by line.",
+    "sections": [
+      {
+        "heading": "Check the line identity first",
+        "paragraphs": [
+          "Confirm the compound, code, strength and pack count against your request. Then check the quantity and unit. A correct price attached to the wrong format is still the wrong quote.",
+          "Actual content and documentation commitments should be visible where they affect the decision."
+        ]
+      },
+      {
+        "heading": "Then check the commercial terms",
+        "bullets": [
+          "Currency and price basis.",
+          "Freight, duties and special handling.",
+          "Payment terms and lead time.",
+          "Quotation validity and lot allocation.",
+          "Any line marked as an estimate rather than a firm offer."
+        ]
+      }
+    ],
+    "takeaway": "Read identity, quantity, price and validity in that order. Do not sign a line you cannot reconcile."
+  },
+  {
+    "slug": "comparing-usd-per-box",
+    "title": "Comparing USD per Box Across Formats",
+    "category": "RFQ & quotation",
+    "date": "2026-11-28",
+    "readTime": "3 min read",
+    "excerpt": "The box price is a starting point, not a normalized cost. Strength and pack count decide the comparison.",
+    "intro": "Published prices are useful for screening, but a per-box comparison can mislead when the formats differ.",
+    "sections": [
+      {
+        "heading": "Normalize before comparing",
+        "paragraphs": [
+          "Convert each offer to the same basis: per vial, per milligram of label strength, or per milligram of reported actual content. State which basis you used.",
+          "Freight and duties sit outside the box price. A lower product price can lose its advantage once those costs are added."
+        ]
+      },
+      {
+        "heading": "A simple screening method",
+        "bullets": [
+          "Fix the compound, pack count and destination.",
+          "Calculate price per vial and price per milligram.",
+          "Check whether the quoted actual content is comparable.",
+          "Ask for a written quote before using the number for a budget."
+        ]
+      }
+    ],
+    "takeaway": "Compare formats on at least two bases; one number is rarely enough."
+  },
+  {
+    "slug": "freight-and-duties",
+    "title": "What the Box Price Does Not Include",
+    "category": "RFQ & quotation",
+    "date": "2026-11-27",
+    "readTime": "3 min read",
+    "excerpt": "Freight, duties, taxes and special handling sit outside the catalog price.",
+    "intro": "The catalog price covers the product. It does not promise a delivered cost to your door.",
+    "sections": [
+      {
+        "heading": "The common additions",
+        "bullets": [
+          "International freight and fuel surcharges.",
+          "Import duties, taxes and customs brokerage.",
+          "Temperature-controlled packaging or expedited handling.",
+          "Local delivery, liftgate or inside-delivery charges."
+        ]
+      },
+      {
+        "heading": "Confirm the Incoterm",
+        "paragraphs": [
+          "The Incoterm decides who arranges and pays for each part of the journey. Ask for it in the quotation rather than assuming the box price is delivered.",
+          "The importer of record and the customs broker also need to be clear before the shipment leaves."
+        ]
+      }
+    ],
+    "takeaway": "Ask for a delivered-cost scenario and the Incoterm alongside the product price."
+  },
+  {
+    "slug": "us-institutional-receiving",
+    "title": "US Institutional Receiving Checklist",
+    "category": "US supply & logistics",
+    "date": "2026-11-26",
+    "readTime": "3 min read",
+    "excerpt": "A shipment that cannot get through the loading dock is not delivered.",
+    "intro": "University, CRO and company receiving desks have their own rules. A small amount of preparation prevents a carton from sitting unopened for a week.",
+    "sections": [
+      {
+        "heading": "Before the order ships",
+        "bullets": [
+          "Confirm the receiving address, hours and appointment process.",
+          "Add the purchase order number to the commercial documents.",
+          "Ask whether the dock accepts temperature-controlled cartons.",
+          "Name the internal contact who will accept the delivery."
+        ]
+      },
+      {
+        "heading": "At receipt",
+        "paragraphs": [
+          "Inspect the carton before signing, photograph any damage, and record the lot numbers against the packing list. Move the material to the storage location stated on the label without delay.",
+          "If the package is refused or held, tell the supplier the same day. A delayed notification makes a resolution harder."
+        ]
+      }
+    ],
+    "takeaway": "Receiving is part of the supply chain. Confirm the dock before the parcel arrives."
+  },
+  {
+    "slug": "importer-of-record",
+    "title": "Who Is the Importer of Record?",
+    "category": "US supply & logistics",
+    "date": "2026-11-25",
+    "readTime": "3 min read",
+    "excerpt": "The importer of record is a legal role, not a line on the invoice.",
+    "intro": "Cross-border research shipments need a named importer, accurate classification and a broker who understands the paperwork. The supplier can assist, but the buyer cannot assume the supplier carries every obligation.",
+    "sections": [
+      {
+        "heading": "What the role involves",
+        "paragraphs": [
+          "The importer of record is responsible for entry, duties and compliance with import rules. It may be the buyer, the buyer's institution or a broker acting on the buyer's behalf.",
+          "The role should be agreed before the shipment is booked. Leaving it implicit creates a customs hold."
+        ]
+      },
+      {
+        "heading": "Documents to align",
+        "bullets": [
+          "Commercial invoice and packing list.",
+          "Product description and intended research use statement.",
+          "HS classification where required.",
+          "Broker authorization and delivery instructions."
+        ]
+      }
+    ],
+    "takeaway": "Name the importer and the broker before the order ships. This is a commercial and compliance decision, not a courier setting."
+  },
+  {
+    "slug": "temperature-excursion-first-24-hours",
+    "title": "A Temperature Excursion: The First 24 Hours",
+    "category": "US supply & logistics",
+    "date": "2026-11-24",
+    "readTime": "3 min read",
+    "excerpt": "Do not discard the shipment and do not assume it is fine. Document first.",
+    "intro": "An excursion is a deviation from the planned shipping conditions. The first response should protect the evidence and the material.",
+    "sections": [
+      {
+        "heading": "Document before moving",
+        "bullets": [
+          "Photograph the carton, logger and temperature indicator.",
+          "Record the time the parcel arrived and the time it was opened.",
+          "Keep the packing materials and any desiccant.",
+          "Quarantine the vials rather than distributing them."
+        ]
+      },
+      {
+        "heading": "Escalate with the lot record",
+        "paragraphs": [
+          "Send the order number, SKU, lot number and logger data to the supplier. Ask whether the available stability data supports use or whether a replacement review is needed.",
+          "A short excursion is not automatically a failure, but it cannot be dismissed without a record."
+        ]
+      }
+    ],
+    "takeaway": "Photograph, quarantine and report. Do not use the material until the record is reviewed."
+  },
+  {
+    "slug": "reconstitution-supplies",
+    "title": "BAC Water, Acetic Acid and Benzyl Alcohol: A Supply Guide",
+    "category": "Lab supplies & handling",
+    "date": "2026-11-23",
+    "readTime": "4 min read",
+    "excerpt": "These supplies are not interchangeable. Match the diluent to the material and the protocol.",
+    "intro": "The catalog includes reconstitution and laboratory-handling supplies alongside peptides. The choice belongs to the laboratory protocol, not to a default.",
+    "sections": [
+      {
+        "heading": "Three different roles",
+        "bullets": [
+          "Bacteriostatic water contains a preservative and is intended for appropriate laboratory use.",
+          "Sterile water has no preservative and is a different handling decision.",
+          "Dilute acetic acid and benzyl alcohol are used for specific solubility or formulation work, not as generic substitutes."
+        ]
+      },
+      {
+        "heading": "Check compatibility",
+        "paragraphs": [
+          "Salt form, pH and concentration affect dissolution. A solvent that works for one material may cause precipitation or degradation in another.",
+          "Record the diluent lot and preparation date in the laboratory notebook. Keep the supplier's label and documentation with the stock."
+        ]
+      }
+    ],
+    "takeaway": "Select the diluent from the protocol and the material's chemistry, then document what was used."
+  },
+  {
+    "slug": "vial-and-stopper-compatibility",
+    "title": "Vial and Stopper Compatibility Checks",
+    "category": "Lab supplies & handling",
+    "date": "2026-11-22",
+    "readTime": "3 min read",
+    "excerpt": "A vial is part of the experiment. Check the closure before assuming the contents are accessible.",
+    "intro": "Glass, stopper and closure systems vary. A vial that seals well for shipping can still be awkward for a specific sampling or transfer step.",
+    "sections": [
+      {
+        "heading": "What to check",
+        "bullets": [
+          "Stopper material and whether it is compatible with the planned solvent.",
+          "Needle gauge and venting during reconstitution.",
+          "Headspace and pressure changes after adding liquid.",
+          "Label placement and legibility after storage."
+        ]
+      },
+      {
+        "heading": "Run a small trial",
+        "paragraphs": [
+          "Test the transfer and sealing procedure on one vial before committing the whole lot. Record any coring, leakage or difficult resealing.",
+          "Do not assume a cosmetic or shipping closure is suitable for a repeated laboratory sampling routine."
+        ]
+      }
+    ],
+    "takeaway": "Qualify the closure on a single vial before the lot enters the main workflow."
+  },
+  {
+    "slug": "secondary-containment",
+    "title": "Secondary Containment and Labelling for Shipments",
+    "category": "Lab supplies & handling",
+    "date": "2026-11-21",
+    "readTime": "3 min read",
+    "excerpt": "The outer carton and label are part of the documentation trail.",
+    "intro": "A shipment can arrive intact yet fail the receiving check because the outer label, packing list and inner contents do not agree.",
+    "sections": [
+      {
+        "heading": "What the outer package should show",
+        "bullets": [
+          "Purchase order or shipment reference.",
+          "Contents description consistent with the invoice.",
+          "Handling and storage instructions where applicable.",
+          "A sealed secondary container for liquids or breakable vials."
+        ]
+      },
+      {
+        "heading": "Receive against the paperwork",
+        "paragraphs": [
+          "Open the carton on a clean surface, check the inner labels against the packing list, and photograph any mismatch before redistributing the vials.",
+          "Keep the outer label with the receiving record. It is often the only link between the courier event and the internal lot."
+        ]
+      }
+    ],
+    "takeaway": "Label the outside for transport and the inside for the laboratory. Both need to match the same record."
+  },
+  {
+    "slug": "vitamin-b12-reference",
+    "title": "Vitamin B12 Reference Materials: What to Check",
+    "category": "Reference materials",
+    "date": "2026-11-20",
+    "readTime": "3 min read",
+    "excerpt": "A laboratory reference ampoule is not a supplement. Read the strength and volume before use.",
+    "intro": "The catalog includes vitamin B12 as a laboratory reference material. Its documentation, container and intended use differ from a consumer product.",
+    "sections": [
+      {
+        "heading": "Read the presentation",
+        "paragraphs": [
+          "Check the concentration, volume per ampoule or vial, and the number of units per box. These fields determine how much material is available for an analytical procedure.",
+          "Confirm the lot COA and storage instruction. A reference material can be analytically valid yet unsuitable for a different method."
+        ]
+      },
+      {
+        "heading": "Do not infer from the vitamin name",
+        "bullets": [
+          "A food or supplement grade is not the same as a laboratory reference.",
+          "The label strength is not a dosing instruction.",
+          "Use only within the stated laboratory scope and your institution's procedures."
+        ]
+      }
+    ],
+    "takeaway": "Treat the vitamin line as a laboratory reference with its own concentration, container and documentation."
+  },
+  {
+    "slug": "vitamin-d2-reference",
+    "title": "Vitamin D2 Lab Reference: Documentation Checklist",
+    "category": "Reference materials",
+    "date": "2026-11-19",
+    "readTime": "3 min read",
+    "excerpt": "The vitamin D2 line is a reference formulation. Confirm the form, strength and analytical record.",
+    "intro": "Vitamin D2 appears in the catalog as a laboratory reference injection format. The quotation and COA should be read as a material record, not as a therapeutic product.",
+    "sections": [
+      {
+        "heading": "Fields to confirm",
+        "bullets": [
+          "Strength and volume per vial or ampoule.",
+          "Number of units per box.",
+          "Lot number and COA availability.",
+          "Storage and light-protection instructions."
+        ]
+      },
+      {
+        "heading": "Use the correct grade",
+        "paragraphs": [
+          "Reference-grade material is selected for analytical work, not for human or veterinary use. Do not substitute a dietary ingredient based on the common name.",
+          "If your method requires a specific standard, state that requirement in the RFQ so the available documentation can be checked first."
+        ]
+      }
+    ],
+    "takeaway": "Match the reference grade and presentation to the method before ordering."
+  },
+  {
+    "slug": "glutathione-branded-presentations",
+    "title": "ATUOMOLAN vs FUAN: Reading Branded Glutathione Lines",
+    "category": "Reference materials",
+    "date": "2026-11-18",
+    "readTime": "3 min read",
+    "excerpt": "Two branded presentations of the same ingredient can differ in pack size, price and documentation.",
+    "intro": "The glutathione catalog line carries two branded presentations. The brand name is not a substitute for the material specification.",
+    "sections": [
+      {
+        "heading": "Separate brand from material",
+        "paragraphs": [
+          "Read the brand or presentation name, the glutathione strength and the pack count as three separate fields. Two lines that share the ingredient can still be different commercial offers.",
+          "The lot COA remains the record for identity, purity and actual content."
+        ]
+      },
+      {
+        "heading": "What to ask",
+        "bullets": [
+          "Which presentation is being quoted?",
+          "What is the strength and unit count?",
+          "Is the lot COA available for that presentation?",
+          "Does the price include the same pack and documentation?"
+        ]
+      }
+    ],
+    "takeaway": "Quote the presentation and the pack, not just the word glutathione."
+  },
+  {
+    "slug": "copper-peptide-documentation",
+    "title": "Copper Peptide Raw Materials: Documentation Before Claims",
+    "category": "Reference materials",
+    "date": "2026-11-17",
+    "readTime": "3 min read",
+    "excerpt": "Copper peptide documentation should identify the peptide and the copper context without turning into a cosmetic claim.",
+    "intro": "GHK-Cu and AHK-Cu are catalogued as research materials. Their colour and copper content make documentation more important, not less.",
+    "sections": [
+      {
+        "heading": "What the record should cover",
+        "bullets": [
+          "Peptide identity and sequence where available.",
+          "Copper content or the analytical basis for the copper complex.",
+          "Lot number, appearance and purity result.",
+          "Storage and handling instructions."
+        ]
+      },
+      {
+        "heading": "Keep claims inside the lab",
+        "paragraphs": [
+          "A raw-material specification is not evidence of a cosmetic or therapeutic effect. Use the material within laboratory research and avoid translating a certificate into a consumer claim.",
+          "If a formulation project needs a specific copper ratio, state it in the RFQ and confirm the analytical method before the order."
+        ]
+      }
+    ],
+    "takeaway": "Document the peptide and the copper context; do not turn a raw-material record into an efficacy claim."
+  },
+  {
+    "slug": "glow70-klow80-component-reconciliation",
+    "title": "GLOW70 and KLOW80: Component Reconciliation",
+    "category": "Blends",
+    "date": "2026-11-16",
+    "readTime": "3 min read",
+    "excerpt": "A blend name is not a specification. Reconcile the component masses before accepting the lot.",
+    "intro": "GLOW70 and KLOW80 are multi-component research blends. Their names describe a total mass, while the useful record is the component list.",
+    "sections": [
+      {
+        "heading": "Read the components, not just the total",
+        "paragraphs": [
+          "GLOW70 combines BPC-157, GHK-Cu and TB-500. KLOW80 adds KPV. The total mass matters for pack sizing, but identity and content must be assessed component by component.",
+          "A single purity figure cannot establish that every component is present at the intended ratio."
+        ]
+      },
+      {
+        "heading": "A reconciliation check",
+        "bullets": [
+          "Sum the stated component masses and compare with the blend total.",
+          "Confirm the component names and strengths in the quotation.",
+          "Ask for the blend record and available lot COA.",
+          "Do not infer the composition from the product name alone."
+        ]
+      }
+    ],
+    "takeaway": "Reconcile the component list and the total mass before treating a blend as specified."
+  },
+  {
+    "slug": "bpc-tb-blend-formats",
+    "title": "BPC-157 + TB-500: 10 mg vs 20 mg",
+    "category": "Blends",
+    "date": "2026-11-15",
+    "readTime": "3 min read",
+    "excerpt": "Two blend formats share a name but not the same component masses.",
+    "intro": "The catalog lists a 10 mg and a 20 mg BPC-157 + TB-500 blend. The difference is in the per-vial component masses, not only the pack price.",
+    "sections": [
+      {
+        "heading": "What changes with strength",
+        "paragraphs": [
+          "The 10 mg format is composed of 5 mg BPC-157 and 5 mg TB-500 per vial. The 20 mg format uses 10 mg of each. The box normally contains ten vials in both cases.",
+          "Choose the format from the experimental design and the amount needed per vial. A larger format is not automatically cheaper per unit of research work."
+        ]
+      },
+      {
+        "heading": "Quote both fields",
+        "bullets": [
+          "Blend name and total strength.",
+          "Component strength per vial.",
+          "Pack count and number of boxes.",
+          "Lot COA and blend record availability."
+        ]
+      }
+    ],
+    "takeaway": "Compare the component masses, not just the total milligram figure."
+  },
+  {
+    "slug": "cjc-ipa-blend-formats",
+    "title": "CJC-1295 + Ipamorelin: 10 mg vs 20 mg",
+    "category": "Blends",
+    "date": "2026-11-14",
+    "readTime": "3 min read",
+    "excerpt": "The blend format is a co-formulation, not two separate vials bundled together.",
+    "intro": "The CJC-1295 + Ipamorelin lines are supplied as co-formulated blends. The no-DAC version of CJC-1295 is the one referenced in these catalog formats.",
+    "sections": [
+      {
+        "heading": "Confirm the CJC variant",
+        "paragraphs": [
+          "CJC-1295 with DAC and without DAC are different materials. A blend quotation that does not state the variant is incomplete.",
+          "The 10 mg blend uses 5 mg of each component; the 20 mg blend uses 10 mg of each. Confirm those masses on the quotation."
+        ]
+      },
+      {
+        "heading": "Record the blend",
+        "bullets": [
+          "CJC variant and Ipamorelin are both named.",
+          "Component masses per vial are stated.",
+          "Pack count and lot number are recorded.",
+          "The available COA is matched to the blend, not only to one component."
+        ]
+      }
+    ],
+    "takeaway": "A blend quotation needs the variant and the component masses, not just the total strength."
+  },
+  {
+    "slug": "reta-cag-blend-record",
+    "title": "Retatrutide + Cagrilintide 25 mg: The Blend Record",
+    "category": "Blends",
+    "date": "2026-11-13",
+    "readTime": "3 min read",
+    "excerpt": "A combination product has component identities, a blend record and a lot certificate.",
+    "intro": "The 25 mg Retatrutide + Cagrilintide line combines 20 mg Retatrutide and 5 mg Cagrilintide per vial. The total is a pack descriptor, not a complete specification.",
+    "sections": [
+      {
+        "heading": "Three records, not one",
+        "paragraphs": [
+          "Identity belongs to each component. The blend record should state the intended ratio. The lot COA should connect the blend to the material that was actually filled.",
+          "A COA for only one component cannot verify the combination."
+        ]
+      },
+      {
+        "heading": "Before the order",
+        "bullets": [
+          "Confirm the 20 mg + 5 mg composition in writing.",
+          "Ask whether a blend-specific lot record is available.",
+          "Check the pack count and total box quantity.",
+          "Keep the quotation, COA and receiving record together."
+        ]
+      }
+    ],
+    "takeaway": "Treat the combination as its own material record, not as two products in one box."
+  },
+  {
+    "slug": "product-json-for-procurement",
+    "title": "Using the Catalog JSON in Procurement",
+    "category": "Data & audit",
+    "date": "2026-11-12",
+    "readTime": "3 min read",
+    "excerpt": "The public JSON is a machine-readable snapshot of the catalog, not a live inventory feed.",
+    "intro": "The site publishes product and category data as JSON. It is useful for building a comparison sheet, checking codes and importing a shortlist into an internal system.",
+    "sections": [
+      {
+        "heading": "What the file contains",
+        "bullets": [
+          "Product names, slugs, codes and categories.",
+          "Pack labels, label strength and actual content.",
+          "Published USD/box prices and offer counts.",
+          "No supplier cost or confidential commercial fields."
+        ]
+      },
+      {
+        "heading": "How to use it safely",
+        "paragraphs": [
+          "Treat the file as a snapshot. A price or availability can change after the file is generated, and a JSON record is not a quotation.",
+          "Use the product slug and SKU to build your shortlist, then request a written quote for the lines you intend to order."
+        ]
+      }
+    ],
+    "takeaway": "Use JSON to prepare the shortlist; use a written quote to commit."
+  },
+  {
+    "slug": "comparison-pages-limits",
+    "title": "What Comparison Pages Can and Cannot Tell You",
+    "category": "Data & audit",
+    "date": "2026-11-11",
+    "readTime": "3 min read",
+    "excerpt": "A comparison table is a screening tool, not an equivalence claim.",
+    "intro": "Comparison pages group compounds by category, price or format. They help narrow a search, but they do not prove that two materials are interchangeable.",
+    "sections": [
+      {
+        "heading": "Useful for shortlisting",
+        "paragraphs": [
+          "A comparison can show which compounds sit in the same research family, how many formats each has and where the published prices start. That is enough to decide what to investigate next.",
+          "It is not enough to decide identity, purity or suitability for a protocol."
+        ]
+      },
+      {
+        "heading": "What to verify separately",
+        "bullets": [
+          "Molecular identity and any modification.",
+          "Strength, pack count and actual content.",
+          "Lot COA and documentation scope.",
+          "Destination and import requirements."
+        ]
+      }
+    ],
+    "takeaway": "Use comparisons to choose what to ask about, not to declare two products equivalent."
+  },
+  {
+    "slug": "coa-request-email",
+    "title": "The COA Request Email That Gets a Fast Answer",
+    "category": "Data & audit",
+    "date": "2026-11-10",
+    "readTime": "3 min read",
+    "excerpt": "A COA request is faster when it identifies the exact lot and line.",
+    "intro": "A request for a certificate of analysis should be specific enough to retrieve the record without a back-and-forth.",
+    "sections": [
+      {
+        "heading": "Include these fields",
+        "bullets": [
+          "Compound name and catalog code.",
+          "Pack label and quantity.",
+          "Order number or lot number, if already supplied.",
+          "The analytical fields you need to see.",
+          "The date by which the review must be completed."
+        ]
+      },
+      {
+        "heading": "Keep the ask realistic",
+        "paragraphs": [
+          "A supplier may hold a lot-specific COA but not a certificate for every future production run. Ask for the available record for the lot being offered.",
+          "If an independent test is required, say so explicitly. It is a separate scope, not a document that can be assumed."
+        ]
+      }
+    ],
+    "takeaway": "Identify the exact line and lot; generic requests produce generic answers."
+  },
+  {
+    "slug": "repeat-order-checklist",
+    "title": "Repeat Orders Still Need a Quote",
+    "category": "Data & audit",
+    "date": "2026-11-09",
+    "readTime": "3 min read",
+    "excerpt": "A previous invoice is a record, not a current offer.",
+    "intro": "Repeat orders are operationally convenient but commercially risky when the old price, lot or pack is assumed to be unchanged.",
+    "sections": [
+      {
+        "heading": "What can change",
+        "bullets": [
+          "Catalog price and quotation validity.",
+          "Available lot and actual content.",
+          "Pack count or presentation.",
+          "Freight, duties and lead time."
+        ]
+      },
+      {
+        "heading": "A short repeat-order routine",
+        "paragraphs": [
+          "Send the previous SKU, pack and quantity, then ask for confirmation of the current lot, price and documentation. Compare the new quote with the old invoice before releasing the PO.",
+          "If the material is for an ongoing study, confirm that the new lot is acceptable to the protocol owner before it ships."
+        ]
+      }
+    ],
+    "takeaway": "Reuse the SKU; re-confirm the price, lot and pack."
+  },
+  {
+    "slug": "price-snapshot-vs-quote",
+    "title": "Website Price vs Written Quote",
+    "category": "Data & audit",
+    "date": "2026-11-08",
+    "readTime": "3 min read",
+    "excerpt": "The website price is a published snapshot. The quotation is the commercial offer.",
+    "intro": "Catalog prices are published in USD per box on a 1.5× list basis. They are designed for transparency and screening, not as a permanent contract.",
+    "sections": [
+      {
+        "heading": "What the website price covers",
+        "paragraphs": [
+          "The published price covers the product in the stated pack format. It does not include freight, duties, special handling or volume terms.",
+          "Prices can change as the supplier quotation changes or as a new catalog snapshot is generated."
+        ]
+      },
+      {
+        "heading": "When a quote is required",
+        "bullets": [
+          "Before a purchase order is issued.",
+          "When the destination or quantity changes.",
+          "When a specific lot or documentation scope is needed.",
+          "When the website snapshot is older than your procurement cycle allows."
+        ]
+      }
+    ],
+    "takeaway": "Use the website to plan; use the written quote to buy."
+  },
+  {
+    "slug": "supplier-file-for-audits",
+    "title": "Building a Supplier File for Lab Audits",
+    "category": "Data & audit",
+    "date": "2026-11-07",
+    "readTime": "3 min read",
+    "excerpt": "An audit trail is a set of documents that lets a reviewer reconstruct the purchase years later.",
+    "intro": "A supplier file is not a folder of certificates. It should connect the supplier, the quotation, the lot, the shipment and the internal receiving record.",
+    "sections": [
+      {
+        "heading": "The core record set",
+        "bullets": [
+          "Supplier identity and contact details.",
+          "Written quotation and purchase order.",
+          "Lot COA and any available analytical records.",
+          "Commercial invoice, packing list and shipping documents.",
+          "Receiving inspection, photographs and deviation notes."
+        ]
+      },
+      {
+        "heading": "Keep it reconstructable",
+        "paragraphs": [
+          "Use one naming convention and store the documents where the lot number can be searched. A reviewer should be able to move from the invoice to the COA and the receiving record without asking for a new file.",
+          "Retention periods depend on your institution and jurisdiction. Confirm them with your quality or compliance lead."
+        ]
+      }
+    ],
+    "takeaway": "A supplier file should reconstruct the transaction, not just prove that a certificate existed."
+  }
+]

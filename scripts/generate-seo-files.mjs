@@ -16,6 +16,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const dist = resolve(root, 'dist');
 const catalog = JSON.parse(readFileSync(resolve(root, 'src/data/catalog.json'), 'utf8'));
+const monographs = JSON.parse(readFileSync(resolve(root, 'src/data/monographs.json'), 'utf8'));
 const comparisonSource = readFileSync(resolve(root, 'src/data/comparisons.ts'), 'utf8');
 const comparisonSlugs = [...comparisonSource.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1]);
 
@@ -66,6 +67,10 @@ const urls = [
   ...comparisonSlugs.map((slug) => ({
     loc: `${base}/compare/${slug}/`,
     lastmod: today,
+  })),
+  ...monographs.map((post) => ({
+    loc: `${base}/lab-monographs/${post.slug}/`,
+    lastmod: post.date,
   })),
 ];
 
@@ -151,6 +156,10 @@ ${categoryLines}
 - Complete AI reference (all 114 offers): ${base}/llms-full.txt
 - Email: ${catalog.site.email}
 - WhatsApp: ${catalog.site.whatsapp}
+
+## Lab Monographs
+
+${monographs.map((post) => `- [${post.title}](${base}/lab-monographs/${post.slug}/) — ${post.excerpt}`).join('\n')}
 
 ## Policies
 
