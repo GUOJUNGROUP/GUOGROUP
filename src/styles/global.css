@@ -5029,16 +5029,6 @@ p a:not(.btn) {
   color: var(--coral);
 }
 
-.about-compliance__notice {
-  max-width: 1100px;
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  color: var(--body);
-  font-size: clamp(13px, 1.05vw, 15px);
-  line-height: 1.75;
-}
-
 /* 404 --------------------------------------------------------------------- */
 .not-found {
   display: grid;
