@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CTASection from '../../components/CTASection.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../lib/site';
+import { breadcrumbSchema, webpageSchema } from '../../lib/seo';
+
+const title = 'Lab Monographs — MJ Bio Lab';
+const description =
+  'Long-form laboratory monographs from MJ Bio Lab on analytical documentation, research-material sourcing, and laboratory operations. Written for research and procurement teams.';
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Lab Monographs' },
+];
+const schemas = [
+  webpageSchema(title, description, '/lab-monographs/'),
+  breadcrumbSchema(crumbs),
+];
+
+const scope = [
+  {
+    n: '01',
+    icon: 'file',
+    title: 'Analytical records',
+    body: 'How to read a lot COA, separate identity from purity, and compare measured content with label strength.',
+  },
+  {
+    n: '02',
+    icon: 'molecule',
+    title: 'Compound sourcing',
+    body: 'Practical notes on catalog codes, pack formats, lot traceability, and the questions that belong in an RFQ.',
+  },
+  {
+    n: '03',
+    icon: 'shield',
+    title: 'Quality systems',
+    body: 'Documentation workflows, sample retention, discrepancy handling, and the limits of a supplier record.',
+  },
+  {
+    n: '04',
+    icon: 'flask',
+    title: 'Laboratory operations',
+    body: 'Handling, storage, reconstitution, and planning notes for qualified laboratory teams.',
+  },
+];
+
+const forthcoming = [
+  {
+    n: '01',
+    title: 'Reading a lot COA: identity, HPLC, and actual content',
+    body: 'What each field can establish, what it cannot establish, and the reconciliation checks to run before a repeat order.',
+  },
+  {
+    n: '02',
+    title: 'Label strength is not the same as measured content',
+    body: 'Why fill weight, moisture, counter-ions, and analytical method make the two numbers diverge.',
+  },
+  {
+    n: '03',
+    title: 'The RFQ fields that prevent a bad quotation',
+    body: 'A compact checklist for SKU, pack count, destination, documentation, and timing.',
+  },
+  {
+    n: '04',
+    title: 'Lot traceability from quotation to shipment',
+    body: 'How to keep the quoted material, vial label, COA, and invoice pointed at the same lot.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/lab-monographs/" schemas={schemas}>
+  <PageHero
+    eyebrow="Editorial library"
+    title="Lab Monographs"
+    accent="for the bench."
+    intro="Long-form notes for laboratory and procurement teams. Each monograph takes one analytical, sourcing, or documentation question and works through the practical detail — without dosing, clinical, or human-use guidance."
+    crumbs={crumbs}
+  >
+    <div class="quality-page-hero__seal">
+      <Icon name="file" size={20} />
+      <span><strong>MJ bio Lab</strong> editorial library<br />Research and procurement readers</span>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-heading__main">
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Editorial scope</p>
+          <h2>One subject, <em>worked through properly.</em></h2>
+          <p class="section-heading__intro">
+            The library is intentionally narrow. It covers the records and decisions that sit between a research
+            protocol and a delivered lot.
+          </p>
+        </div>
+      </div>
+      <div class="quality-doc-grid">
+        {scope.map((item) => (
+          <div class="quality-doc">
+            <span class="quality-doc__meta">Topic {item.n}</span>
+            <span class="quality-doc__icon"><Icon name={item.icon} size={18} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper-2">
+    <div class="container">
+      <div class="b2b-docs">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Editorial calendar</p>
+          <h2>Forthcoming <em>monographs.</em></h2>
+          <p class="b2b-docs__intro">
+            Drafts are reviewed against the same documentation standard used in the catalog. Publication dates are
+            announced through the library; there is no fixed schedule.
+          </p>
+        </div>
+        <ol class="checklist">
+          {forthcoming.map((item) => (
+            <li>
+              <span>{item.n}</span>
+              <div>
+                <strong>{item.title}</strong>
+                <p>{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="catalog-note">
+        <strong>Editorial note.</strong> Lab Monographs are written for laboratory research and procurement readers.
+        They do not provide dosing, administration, clinical, or human-use guidance. All products referenced in the
+        catalog are for laboratory research use only.
+      </p>
+    </div>
+  </section>
+
+  <CTASection
+    eyebrow="Editorial requests"
+    title="Need a question"
+    accent="written down?"
+    body="Send the analytical, sourcing, or documentation topic your team needs covered. We review suggestions against the editorial scope and the available lot documentation."
+    primaryHref={`mailto:${site.email}?subject=Lab%20Monographs%20suggestion`}
+    primaryLabel="Suggest a monograph"
+    secondaryLabel="Message on WhatsApp"
+  />
+</BaseLayout>

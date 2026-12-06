@@ -45,6 +45,7 @@ const staticPaths = [
   '/faq/',
   '/compare/',
   '/about/',
+  '/lab-monographs/',
   '/contact/',
   '/shipping/',
   '/research-use-policy/',
@@ -145,6 +146,7 @@ ${categoryLines}
 
 - Request a quotation: ${base}/bulk-b2b/
 - Review quality and COA process: ${base}/coa-and-qc/
+- Lab Monographs editorial library: ${base}/lab-monographs/
 - Full product data: ${base}/data/products.json
 - Complete AI reference (all 114 offers): ${base}/llms-full.txt
 - Email: ${catalog.site.email}

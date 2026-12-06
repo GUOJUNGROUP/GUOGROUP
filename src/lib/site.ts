@@ -38,6 +38,7 @@ export const footerLinks = {
     { href: '/coa-and-qc/', label: 'Quality & COA' },
     { href: '/bulk-b2b/', label: 'B2B & bulk supply' },
     { href: '/contact/', label: 'Contact' },
+    { href: '/lab-monographs/', label: 'Lab Monographs' },
   ],
   support: [
     { href: '/faq/', label: 'FAQ' },
