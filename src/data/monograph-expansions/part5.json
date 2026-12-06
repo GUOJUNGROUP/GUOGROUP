@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "glow70-klow80-component-reconciliation",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The 70 and 80 are arithmetic, not assay values",
+        "paragraphs": [
+          "The blend names are sums of label masses. GLOW70 is 10 mg BPC-157 + 50 mg GHK-Cu + 10 mg TB-500 = 70 mg; KLOW80 adds 10 mg KPV to reach 80 mg. That arithmetic catches a quotation that states the total but omits the parts. It does not describe measured content, which belongs to the lot record.",
+          "GHK-Cu supplies 50 of the 70 mg in GLOW70, about 71%, and 50 of the 80 mg in KLOW80, about 63%. A percentage variance on the largest component moves the total far more than the same variance on either 10 mg peptide. A component-weighted check is more informative than a pass or fail on the total."
+        ]
+      },
+      {
+        "heading": "GLOW70 to KLOW80 is a composition change, not an upgrade",
+        "paragraphs": [
+          "The two lines share BPC-157 at 10 mg, GHK-Cu at 50 mg and TB-500 at 10 mg per vial. KLOW80 does not increase any of those masses; it adds KPV at 10 mg. The list prices reflect a different line, not a larger one: USD 370.50 per box for MJ-GLOW70-065 against USD 412.50 for MJ-KLOW80-066, a USD 42.00 difference per box.",
+          "The denominator changes, so every ratio changes. BPC-157 is 10/70, or 14.3%, of GLOW70 but 10/80, or 12.5%, of KLOW80. TB-500 moves on the same basis, while GHK-Cu falls from 71.4% to 62.5%. A study designed around the GLOW70 ratio is not served by KLOW80, even though the only addition is a fourth component."
+        ]
+      },
+      {
+        "heading": "A component-weighted reconciliation sheet",
+        "paragraphs": [
+          "Build the sheet around per-vial label mass rather than per-box price. One row per component, with columns for label mass, stated actual mass, variance in milligrams, variance as a share of that component, and share of the blend total.",
+          "A hypothetical lot could report GHK-Cu at 51.2 mg against 50 mg while TB-500 sits at 9.8 mg against 10 mg. The total is 71.0 mg, close enough to 70 mg to pass a crude check, yet the components moved in opposite directions. The total alone would have hidden that."
+        ],
+        "bullets": [
+          "GLOW70 rows: BPC-157 10 mg, GHK-Cu 50 mg, TB-500 10 mg; label total 70 mg.",
+          "KLOW80 rows: the same three components plus KPV 10 mg; label total 80 mg.",
+          "Keep label and measured values in separate columns; a single blended figure hides which component moved.",
+          "Show variance against the component, not only against the blend total."
+        ]
+      },
+      {
+        "heading": "What the blend record should state",
+        "paragraphs": [
+          "Two documents answer different questions. The blend record describes the intended formulation: component identities, label mass per vial, total and ratio. The lot COA describes what was measured for a specific lot. One without the other leaves the reconciliation incomplete.",
+          "Ask how GHK-Cu is reported. The label states the peptide-copper complex mass, not elemental copper; the two are not interchangeable in a calculation. A record that reports only copper, or only peptide, needs that basis written down before it is reconciled to the 50 mg label."
+        ],
+        "bullets": [
+          "Blend identifier, SKU and pack label, for example MJ-KLOW80-066, 80 mg × 10 vials.",
+          "Component names in full, including the salt or complex form where it applies.",
+          "Label mass per component and the calculated total.",
+          "The analytical basis for each component, or which method covers which peak.",
+          "Lot number and the date the record was issued."
+        ]
+      },
+      {
+        "heading": "Quote and receiving checks for the two repair blends",
+        "paragraphs": [
+          "When the quotation arrives, confirm that the line names the blend and carries the component split. A line reading only GLOW70 70 mg or KLOW80 80 mg is a pack descriptor, not a component record. Ask for the split before the purchase order is released.",
+          "At receipt, compare the carton label with the quotation and the COA. The most likely mismatch is a KLOW80 carton against a GLOW70 order. The higher total can look like an upgrade, but it is a different formulation with a different ratio. Hold the carton, photograph the label and resolve the line before the vials enter inventory."
+        ],
+        "bullets": [
+          "SKU and code: MJ-GLOW70-065 and GLOW70, or MJ-KLOW80-066 and KLOW80.",
+          "Pack: 70 mg or 80 mg × 10 vials, with the number of boxes.",
+          "Component masses per vial, not only the total strength.",
+          "Lot number and blend-record availability."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "bpc-tb-blend-formats",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "One ratio, two scales",
+        "paragraphs": [
+          "Both catalog lines are 1:1 BPC-157 to TB-500. BB10 is 5 mg + 5 mg per vial; BB20 is 10 mg + 10 mg. The ratio does not change between them, so the choice is about working mass per vial and the number of vials a study needs, not about a different formulation.",
+          "The pack arithmetic is easy to state and easy to get wrong. MJ-BB10-063 is 10 mg × 10 vials at USD 190.50 per box; MJ-BB20-064 is 20 mg × 10 vials at USD 355.50. Per vial that is USD 19.05 against USD 35.55. Per milligram of label strength it is USD 1.905 against USD 1.7775, so the larger box is about 6.7% cheaper per milligram at list. That is a scale effect, not a composition difference."
+        ]
+      },
+      {
+        "heading": "Matching boxes to vial count",
+        "paragraphs": [
+          "Start with the number of vials the work needs, then convert. One box is ten vials in both formats. Two boxes of BB10 give 20 vials at 10 mg total each, or 5 mg + 5 mg. Two boxes of BB20 give 20 vials at 20 mg total each, or 10 mg + 10 mg. The vial count is the same; the material is double.",
+          "A worked example: a requirement for 200 mg of total blend label can be met by two BB10 boxes, at 20 vials of 10 mg, or one BB20 box, at 10 vials of 20 mg. The mass is equal; the vial count is not. If the workflow needs 20 vials, the BB20 route requires two boxes and delivers 400 mg. Decide which constraint binds before comparing prices."
+        ]
+      },
+      {
+        "heading": "The split is a specification, not a tolerance",
+        "paragraphs": [
+          "5 mg + 5 mg and 10 mg + 10 mg state the intended composition. They are not measured values, and they should not be read as a promise that every vial contains exactly those masses. The measured record is lot-specific and belongs on the COA.",
+          "Suppose a hypothetical 20 mg lot reports BPC-157 at 10.4 mg and TB-500 at 9.6 mg. The total is still 20.0 mg, but the ratio is 52:48 rather than 50:50. Record both the total and the ratio. A receiving sheet that stores only 20 mg has lost the information needed to compare that lot with the next one. Do not call the difference a defect before checking the specification and the method."
+        ]
+      },
+      {
+        "heading": "Quote lines for BB10 and BB20",
+        "paragraphs": [
+          "A clean quote line for either format has five parts: blend name, SKU, component split, pack count, and the lot or COA commitment. The catalog codes are BB10 and BB20; the SKUs are MJ-BB10-063 and MJ-BB20-064. Use those rather than the phrase BPC/TB blend, which appears in aliases and supplier shorthand.",
+          "If the quotation gives only the total, ask for the split in writing. That field is what distinguishes the two lines once the name is shortened, and it is the field a receiving clerk will need at the dock."
+        ],
+        "bullets": [
+          "Name: BPC-157 + TB-500 10 mg Blend, or the 20 mg Blend.",
+          "Split: 5 mg + 5 mg, or 10 mg + 10 mg, per vial.",
+          "Pack: 10 mg or 20 mg × 10 vials, with the number of boxes.",
+          "Price basis: USD per box, before freight and duties.",
+          "Documentation: lot COA and blend record availability."
+        ]
+      },
+      {
+        "heading": "Receiving and substitution control",
+        "paragraphs": [
+          "At receipt, match the carton label to the purchase-order line, not to the product family. A carton marked BPC-157 + TB-500 20 mg is easy to mistake for the 10 mg line when the clerk is matching on compound names alone. Record the SKU, the split, the lot number and the vial count on one sheet.",
+          "Substitution is the failure mode to guard against. If BB10 is unavailable and the supplier proposes BB20, the ratio is unchanged but the per-vial mass doubles. A silent swap changes every downstream calculation. Require a revised quotation and a new lot record for the substituted format, and leave the original line open until the change is approved in writing."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "cjc-ipa-blend-formats",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "No-DAC belongs in the line, not in a note",
+        "paragraphs": [
+          "The catalog's CP10 and CP20 blends are built on CJC-1295 without DAC. The with-DAC variant is a separate catalog product, and the two are not interchangeable stock. A quotation that says only CJC-1295 + Ipamorelin has not identified the material, even when the total strength matches.",
+          "The SKU is the most reliable anchor. MJ-CP10-069 and MJ-CP20-070 refer to the no-DAC lines in this catalog. Put the variant in the quote description as well as the SKU, so a buyer reading the line months later does not have to infer it from a product page that may have changed."
+        ]
+      },
+      {
+        "heading": "The ratio is constant; the working mass is not",
+        "paragraphs": [
+          "Both lines are 1:1. CP10 is 5 mg CJC-1295 (no DAC) + 5 mg ipamorelin per vial; CP20 is 10 mg + 10 mg. The label total doubles, and so does the mass of each component.",
+          "The list prices are USD 159.00 per box for MJ-CP10-069 and USD 315.00 for MJ-CP20-070. Per vial, that is USD 15.90 against USD 31.50. Per milligram of total label strength, it is USD 1.59 against USD 1.575, a difference of about 1%. The commercial step is close to linear, so the decision should turn on vial count and the mass needed per vial, not on a large per-milligram saving. A 10 mg format also keeps the number of vials and the amount of unused material aligned with a smaller batch of work; the 20 mg format suits a workflow that works through a full vial per session."
+        ]
+      },
+      {
+        "heading": "Reading 10 mg × 10 vials correctly",
+        "paragraphs": [
+          "The strength field refers to the blend total, not to each peptide. A 10 mg CP10 vial contains 5 mg of each component; a 20 mg CP20 vial contains 10 mg of each. Reading the total as a per-component figure doubles the expected material and is a common specification misread in blend procurement.",
+          "Two boxes of CP20 contain 20 vials, each with 10 mg of CJC-1295 (no DAC) and 10 mg of ipamorelin: 200 mg of each component and 400 mg of blend label in total. The same arithmetic on CP10 gives 100 mg of each component and 200 mg of blend label. Write the per-component total on the internal requisition, not just the box count."
+        ]
+      },
+      {
+        "heading": "A co-formulation needs a blend-level record",
+        "paragraphs": [
+          "Two component certificates do not add up to a blend record. The record should connect the components to the filled vial: intended ratio, fill basis, lot number, and the analytical approach used to check both components in the presence of each other.",
+          "If only single-component COAs are available, record that gap in the supplier file. It does not automatically make the lot unusable, but it changes what a reviewer can reconstruct later. Keep the note with the lot rather than in a separate email folder. Record the date the gap was raised and who confirmed it."
+        ],
+        "bullets": [
+          "Blend name, SKU and code: CP10 or CP20.",
+          "CJC variant: no DAC, stated explicitly.",
+          "Component label masses: 5 mg + 5 mg, or 10 mg + 10 mg.",
+          "Pack: total strength × 10 vials, with box quantity.",
+          "Lot number, blend record and available COA."
+        ]
+      },
+      {
+        "heading": "Where the blend sits in your item master",
+        "paragraphs": [
+          "The catalog also lists CJC-1295 (no DAC) and ipamorelin as separate products. That does not make the blend a bundle of two vials. CP10 and CP20 are single SKUs with a single lot number, and they should be received as one line, not split into two inventory items at goods-in.",
+          "If your system requires component-level inventory, keep the blend SKU as the parent record and post the component quantities from the blend record as a memo split. Do not create two independent lots from one vial; that breaks the link between the physical lot and its analytical record. A reissued blend SKU or a new lot means a new parent record, not a relabel of the old one. Apply the same rule when a reissued quotation changes the component split."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "reta-cag-blend-record",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The label ratio and the measured ratio",
+        "paragraphs": [
+          "RC25 is labelled as 20 mg retatrutide + 5 mg cagrilintide, an 80:20 split. The catalog's actual-content field for the line reads Retatrutide 21.94 mg + Cagrilintide 5.70 mg. These are different numbers serving different purposes: the label defines the pack, while the measured values describe the lot.",
+          "The measured total is 27.64 mg, not 25 mg, and the measured split is about 79.4:20.6. Neither figure contradicts the other; they answer different questions. Use the label for pack identity and the measured values for mass-based reconciliation, and never mix the two in one ratio calculation."
+        ]
+      },
+      {
+        "heading": "What the 25 mg descriptor covers",
+        "paragraphs": [
+          "The 25 mg in the product name and pack label is the sum of the two label strengths. It is not the measured content of the vial, and it is not a per-component figure. One box is 25 mg × 10 vials at USD 345.00, or USD 34.50 per vial.",
+          "On a label basis, that is USD 345.00 for 250 mg across the box, or USD 1.38 per milligram. On the listed actual-content basis, the same box describes 276.4 mg, or about USD 1.25 per milligram. Both calculations are correct; they are not comparable unless the basis is stated. Put label mg or actual mg in the column header and keep it there."
+        ]
+      },
+      {
+        "heading": "Two components, two analytical questions",
+        "paragraphs": [
+          "A combination record has to answer identity and content for both peptides. The methods may differ, and one peak on one chromatogram does not necessarily resolve two components. Ask which method covers which component, and whether the record reports them separately. For a two-peptide blend, that means naming the method and the reporting order for each component.",
+          "A COA that reports only retatrutide, or only a total with no split, cannot support a component-level reconciliation. Treat that as a documentation gap to resolve, not as evidence that the missing component is absent."
+        ],
+        "bullets": [
+          "Retatrutide: identity and content reported as its own value.",
+          "Cagrilintide: identity and content reported as its own value.",
+          "Blend ratio: calculated from the two measured values, with the calculation shown.",
+          "Total: the sum of the measured values, distinct from the 25 mg label."
+        ]
+      },
+      {
+        "heading": "Reconciling the RC25 lot file",
+        "paragraphs": [
+          "Keep three records side by side: the quotation, the lot COA and the receiving record. The quotation fixes the SKU (MJ-RC25-091), the pack (25 mg × 10 vials) and the price basis. The COA fixes the lot and the measured component values. The receiving record fixes what actually arrived.",
+          "A common failure is a file that holds the COA but not the quotation. A reviewer can then see what was measured but not what was ordered. Store both under the same lot key, and keep the receiving sheet with them. If the quotation and the COA use different lot references, query it before the file is closed."
+        ],
+        "bullets": [
+          "Quotation: blend name, SKU, pack, box quantity, price basis.",
+          "COA: lot number, retatrutide value, cagrilintide value, total, method.",
+          "Receiving: carton count, vial count, lot on the label, condition.",
+          "Exception: any field that does not match, with a photograph and a hold note."
+        ]
+      },
+      {
+        "heading": "When one component drives the vial count",
+        "paragraphs": [
+          "Some purchasing plans are built around a defined mass of one component rather than the blend total. That changes the vial count, because the components are present at different masses per vial.",
+          "Using label values for illustration: 100 mg of retatrutide at 20 mg per vial requires five vials, while 100 mg of cagrilintide at 5 mg per vial requires twenty vials. One order cannot satisfy both targets with the same vial count, so identify the limiting component before setting the box quantity. Repeat the calculation on the measured values when the lot record is available, and state which basis you used. The output is a purchasing quantity, not an experimental instruction. Document the basis and the lot in the requisition so the purchasing quantity can be reproduced later."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "product-json-for-procurement",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Two public endpoints and a build timestamp",
+        "paragraphs": [
+          "The footer link Product data (JSON) points to /data/products.json; the category feed is published at /data/categories.json. Both are static files generated from the catalog build, not an API with live stock. The product file is an object with meta, generatedAt and products; the category file has the same wrapper around categories.",
+          "Treat generatedAt as the identity of the snapshot. If two colleagues compare prices from files with different timestamps, they can both be right and still disagree. Record the timestamp in the header of any comparison sheet, the same way you would record a quotation date."
+        ]
+      },
+      {
+        "heading": "The offer is the commercial line",
+        "paragraphs": [
+          "A product record is a family; an offer is a line. Each offer carries its own sku, code, packLabel, strength, vialCount, price, actualContent and duplicateQuote flag. A product with several offers exposes priceFrom and priceTo, which are summaries and not the line you order.",
+          "Retatrutide is the clearest example: one product record contains nine offers, from MJ-RT-003 at USD 63.00 for 5 mg × 10 vials to MJ-RT-011 at USD 595.50 for 100 mg × 10 vials. An import that reads only the product level collapses those nine lines into one price and loses the pack identity. Join on offer.sku and keep the product slug as the parent key."
+        ]
+      },
+      {
+        "heading": "Parsing prices and content without breaking the schema",
+        "paragraphs": [
+          "price is a JSON number in USD per box, so per-vial arithmetic is safe: divide by vialCount, which is numeric for every listed offer. Per-milligram arithmetic is not safe without parsing, because strength and packLabel are strings and actualContent is descriptive.",
+          "For example, the 20 mg retatrutide offer at USD 177.00 gives USD 17.70 per vial and USD 0.885 per label milligram; the 30 mg offer at USD 238.50 gives USD 23.85 per vial and USD 0.795 per label milligram. Those fields are simple enough to parse. A blend is not: actualContent may read BPC-157 10 mg + GHK-Cu 50 mg + TB-500 10 mg, 5 mg + 5 mg, or N/A. Store the raw string and compute only with a parser tested against those shapes."
+        ]
+      },
+      {
+        "heading": "Diffing two snapshots",
+        "paragraphs": [
+          "Snapshot comparison is the most useful procurement workflow the JSON supports. Pull the file on a schedule, store it with its generatedAt value, and compare offer-level rows rather than product-level summaries. Watch price, offerCount, packLabel, actualContent and duplicateQuote.",
+          "A compact diff can be a table with four columns: SKU, field, old value, new value. A price move on MJ-BB20-064, a new offer under a product, or a change in an actualContent string all become visible without rereading the whole catalog. Attach the diff to the RFQ so the supplier can see which snapshot the request is based on. Do not overwrite the previous file; the history is the audit trail. Keep at least one prior snapshot per procurement cycle so a price challenge can be answered with evidence."
+        ]
+      },
+      {
+        "heading": "Join keys, duplicates and the ingestion checklist",
+        "paragraphs": [
+          "Names are not keys. The same compound can appear under a brand name, an abbreviation and several aliases, and a code such as RT is shared by every retatrutide offer. Use slug as the product key and sku as the offer key; keep code as a searchable attribute rather than an identifier.",
+          "A final check: open one offer in the browser and compare the pack label and price with the JSON row. If they disagree, the file and the site were generated at different times. Use the newer one and record which you used."
+        ],
+        "bullets": [
+          "Validate the wrapper fields before ingesting; reject a file with an unexpected shape.",
+          "Check that offer.sku is unique across the file.",
+          "Preserve duplicateQuote rows; they are source quotation lines, not errors to delete.",
+          "Keep actualContent and actualContentRaw as strings.",
+          "Flag N/A values for manual review instead of converting them to zero.",
+          "Treat the file as a snapshot and issue a written RFQ for the lines you intend to buy."
+        ]
+      }
+    ]
+  }
+]

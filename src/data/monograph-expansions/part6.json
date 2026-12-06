@@ -1,0 +1,319 @@
+[
+  {
+    "slug": "comparison-pages-limits",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "What the comparison table is built from",
+        "paragraphs": [
+          "Each comparison is a hand-built row set, not a live query. It draws on two product records from the catalog snapshot, the format counts shown on those pages, the published USD/box entry prices and the lot-level actual content reported for the listed lots. The updated date records when the rows were last reconciled with the catalog.",
+          "Provenance matters in a review. A comparison page is a fixed editorial artefact. If the catalog generates a new price snapshot, gains a box format or restates an actual-content value, the page can lag until it is edited. Treat the date as a boundary: a comparison older than your procurement cycle is a lead, not a finding."
+        ]
+      },
+      {
+        "heading": "The entry price is a floor, not a like-for-like figure",
+        "paragraphs": [
+          "The price-from row answers one narrow question: which format is currently cheapest to enter for each compound. It does not compare the same amount of material. Retatrutide enters at $63.00 for a 5 mg × 10-vial box; tirzepatide enters at $64.50 for a 10 mg × 10-vial box. The numbers sit $1.50 apart, but they describe different strengths and different total content.",
+          "Normalise before drawing a conclusion. On label strength, the retatrutide entry box is $6.30 per vial and $1.26 per milligram; the tirzepatide entry box is $6.45 per vial and $0.645 per milligram. The ranking reverses depending on the unit. Put the arithmetic in your screening sheet so the team can see which basis produced the shortlist, and note actual content separately rather than folding it into the price."
+        ]
+      },
+      {
+        "heading": "Compound-level rows cannot answer lot-level questions",
+        "paragraphs": [
+          "A comparison describes a compound class and a catalog range. What ships is a specific lot with its own COA, lot number and record date. Two boxes of the same SKU from different lots can differ in reported actual content and appearance, so a row cannot tell you whether the vial in front of you suits a defined assay.",
+          "The row can establish that two catalog entries differ in sequence, receptor focus, format ladder and documentation scope. It cannot establish equivalence, and it cannot substitute for the lot record. If the study question is lot suitability, close the comparison and request the COA.",
+          "Keep the page's language in your notes. A row saying two compounds differ in receptor focus does not support a sentence saying one is better for a model. The further a claim travels from the row, the less the page can carry it."
+        ]
+      },
+      {
+        "heading": "Failure modes in comparison-led buying",
+        "paragraphs": [
+          "Most errors are category errors: a page built for screening is used as an equivalence claim. The recurring ones are:"
+        ],
+        "bullets": [
+          "Category as mechanism: two compounds in one research family are assumed to share a receptor profile. The first row of the comparison usually says otherwise.",
+          "Blend versus single: a blend SKU is priced against a single-compound SKU as though only the box price differed.",
+          "Floor as budget: the entry box is used to estimate a multi-box order without re-quoting the format actually required.",
+          "Label strength as ranking: 5 mg and 10 mg are read as a potency order. They are pack labels, not assay results.",
+          "Stale page: a saved screenshot is quoted after the catalog snapshot behind it has been replaced."
+        ]
+      },
+      {
+        "heading": "A screening routine that ends in a clean RFQ",
+        "paragraphs": [
+          "Keep the comparison on a short leash with five steps:",
+          "That last step is the one buyers skip. A comparison that ends in a better question has done its job; a comparison used to avoid asking is where the errors start."
+        ],
+        "bullets": [
+          "Write the research question before opening the page. Receptor profile needs the comparison; lot suitability needs the COA.",
+          "Choose the format you would actually order from each product page, not the entry format.",
+          "Recompute price per vial and per milligram, and show the label-strength basis.",
+          "Record which row drove the shortlist and carry that row into the RFQ.",
+          "Ask for both lines in one quotation, on the same destination and quantity basis, so the commercial difference is visible."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "coa-request-email",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The subject line is the routing decision",
+        "paragraphs": [
+          "Put the routing facts in the subject: COA request — RT — 10 mg × 10 vials — lot ##### — quote Q-2026-0412. Where no lot has been allocated, write evaluation COA in place of the lot and quote fields. The desk can then route the message to the right record instead of searching by compound name.",
+          "A subject such as 'COA request' with a brand name in the body matches several SKUs, and the reply becomes a question rather than a document. The subject is not decoration; it is the first filter on the request."
+        ]
+      },
+      {
+        "heading": "When you do not have a lot number",
+        "paragraphs": [
+          "Ask two things in one message: the lot currently allocated to the SKU, and a representative COA for evaluation now. Name the distinction so the reply is unambiguous. An evaluation COA supports screening; the lot COA is the record that travels with the shipment.",
+          "If the certificate has to match the commercial invoice, ask the desk to state the lot reference in the quotation before payment. Do not assume the lot discussed in week one is the lot allocated in week six; allocation is confirmed in writing.",
+          "Specificity about format matters more than it seems. A request for the 10 mg can mean a 10 mg × 10-vial box or a 10 mg × 5-vial box, and those may be separate catalog lines with separate records."
+        ]
+      },
+      {
+        "heading": "Fields worth naming",
+        "paragraphs": [
+          "A COA request is also a statement of what your reviewer will check. Name the fields instead of asking for a full analysis:"
+        ],
+        "bullets": [
+          "Identity: the method used and the recorded result, not only the compound name.",
+          "Purity: the HPLC result, the method reference and, where available, the chromatogram.",
+          "Actual content: the reported value per vial and its basis, so it is not confused with fill weight.",
+          "Appearance and record date, plus any stated retest context.",
+          "Independent testing: whether a third-party record exists for this lot; if not, say whether it must be quoted as a separate scope."
+        ]
+      },
+      {
+        "heading": "When the record does not exist",
+        "paragraphs": [
+          "If the desk cannot supply a lot COA, the answer is still useful. Ask what does exist for the lot, such as a specification sheet, a representative COA from an earlier lot or a raw-material inspection report, and label it as such in your file. Do not let a representative document be filed as if it covered the lot you are buying.",
+          "If your protocol requires independent testing, ask for that scope to be quoted rather than assumed. Record the request, the response and the outstanding gap; an open documentation item is easier to defend than an undocumented assumption.",
+          "Do not accept a verbal assurance that a certificate will follow. Ask for the expected issue point in writing, and hold release until the record arrives."
+        ]
+      },
+      {
+        "heading": "What slows a request down",
+        "paragraphs": [
+          "Most delays are avoidable and administrative:",
+          "A short, single-purpose message usually beats a long one that asks for three things at once."
+        ],
+        "bullets": [
+          "No SKU or pack label, leaving the desk to guess the format.",
+          "A request for every certificate the supplier holds, rather than the lot being offered.",
+          "Evaluation and shipment requests mixed in one thread, so the reply cannot say which record is which.",
+          "A deadline stated without a review date, which makes prioritisation arbitrary.",
+          "Requests sent to a personal mailbox instead of the desk address, so the thread is not filed against the quote."
+        ]
+      },
+      {
+        "heading": "File the answer where the lot can find it",
+        "paragraphs": [
+          "Save the PDF as SKU_lot_date, log the quote reference beside it, and keep the covering email. A forwarded PDF without the sender, date and original attachment name is weaker evidence than the thread that delivered it.",
+          "When a corrected COA arrives, keep the superseded version and mark it as replaced. Attach the current record to the order file and archive the old one rather than overwriting it.",
+          "At receiving, match the lot on the vial label to the filed COA before the material is released. If the lot differs, quarantine the carton and ask for the correct record inside the seven-day discrepancy window."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "repeat-order-checklist",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Rebuild the line, not the total",
+        "paragraphs": [
+          "A repeat order should start from the last line, not the last total. Copy the compound, catalog code, pack label, box count, unit price, freight line and lot reference from the prior invoice or quotation. The invoice proves what was sold once; it does not prove what is available now, at what price, or with which documents.",
+          "If the pack label is missing from the invoice, the invoice is not a sufficient reorder record. Retrieve the quotation or the product page before sending the request, because a habitual order is not a SKU."
+        ]
+      },
+      {
+        "heading": "Four values that drift between orders",
+        "paragraphs": [
+          "Repeat business fails when one of four fields is assumed rather than checked:",
+          "Example: a prior invoice at $63.00 per box does not establish that the same box is $63.00 today, nor that a five-box order reaches volume review. Both need a current quote."
+        ],
+        "bullets": [
+          "Price basis and snapshot date. The published USD/box list is a snapshot at a published basis; a quotation has its own validity period. A prior invoice price is a record, not an offer.",
+          "Lot and actual content. A new lot brings a new COA and a new reported content value. The old value cannot be carried forward.",
+          "Pack presentation. A format can gain, lose or restate a vial count, and five boxes of the new count is a different shipment.",
+          "Route and commercial terms. Freight, duties, lead time and payment terms depend on destination and timing."
+        ]
+      },
+      {
+        "heading": "The repeat-order worksheet",
+        "paragraphs": [
+          "One row per SKU is enough to make the reorder reviewable:",
+          "If two rows carry the same SKU, you may be looking at duplicate catalog lines. Resolve which line is being quoted before the PO is raised, and keep both references in the file."
+        ],
+        "bullets": [
+          "Prior SKU, code and pack label.",
+          "Prior lot and COA date.",
+          "Prior unit price and quote reference.",
+          "New quote reference and its validity date.",
+          "New lot and reported actual content.",
+          "Destination, freight basis and requested delivery window."
+        ]
+      },
+      {
+        "heading": "The reorder email in one screen",
+        "paragraphs": [
+          "Send a short message with the prior quote reference and one row per SKU: SKU, pack label, previous lot, new quantity, destination, documentation required and the date the quote is needed. Attach the prior invoice only if the desk asks; the SKU is the identifier, not the attachment.",
+          "Ask three questions explicitly: is the prior SKU still active, which lot is currently available, and what validity period will the quote carry. The answers turn a repeat request into a checkable offer.",
+          "Keep the thread with the order file. A reorder agreed in a chat that is later deleted is a price without a record."
+        ]
+      },
+      {
+        "heading": "When a repeat order needs a fresh review",
+        "paragraphs": [
+          "Some repeats are commercial; some are technical. Route the second kind to the study owner before the PO:",
+          "Purchasing can confirm the terms. Only the protocol owner can confirm the lot is acceptable.",
+          "Record that acceptance rather than leaving it in a chat. A one-line note in the order file, naming the lot, the COA date and the person who accepted it, is enough to show the switch was reviewed. Without it, a different lot looks like an unnoticed substitution during an audit."
+        ],
+        "bullets": [
+          "The new lot's actual content differs from the prior lot in a way that matters to the calculation.",
+          "The pack count or presentation has changed.",
+          "The protocol names a specific lot or documentation scope.",
+          "The consignee, destination or import route has changed.",
+          "The quantity crosses the five-box volume-review threshold in either direction."
+        ]
+      },
+      {
+        "heading": "Failure modes and a five-minute routine",
+        "paragraphs": [
+          "The common failures are procedural: reusing an old PO number, treating an expired quote as open, splitting one SKU across two orders and losing the volume tier, ordering from a screenshot rather than an SKU, or filing the new invoice beside the old lot's COA.",
+          "Run this routine before releasing the order: pull the prior line; ask for current lot, price and validity; compare the new quote with the prior invoice field by field; update the worksheet and file the new COA; release only after the lot is acceptable.",
+          "Five minutes here prevents the most expensive repeat-order error: receiving a different lot than the one the study was planned around."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "price-snapshot-vs-quote",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "How the published number is produced",
+        "paragraphs": [
+          "Published list prices are set at 1.5× the underlying factory benchmark and shown in USD per box. The catalog snapshot carries a generation date and covers 63 products across 114 box configurations, with a displayed range of $9 to $675 per box. The multiple is a pricing convention that puts every line on one screening basis; it is not a disclosure of cost.",
+          "Because the number is generated, it can change when a new snapshot is produced. Nothing on a product page is a live stock feed, and the page itself does not reserve a lot or a price."
+        ]
+      },
+      {
+        "heading": "Two clocks, one of which expires",
+        "paragraphs": [
+          "A page has a snapshot date. A quotation has a validity period. They can both be accurate and still disagree, because they describe different things: the page describes the catalog at generation, while the quote describes an offer for a defined line, quantity and destination until a stated date.",
+          "Do not date a quote by the web page, and do not extend a quote by reprinting the page. If the procurement cycle is longer than the quote validity, request a fresh quote rather than citing the old one."
+        ]
+      },
+      {
+        "heading": "Screening versus committing",
+        "paragraphs": [
+          "List prices are USD per box, product only. A landed-cost comparison needs freight, insurance, duties, taxes, brokerage and any temperature-control surcharge, each quoted for the destination. Two suppliers can show the same box price and different landed cost; the page cannot settle that, and the quote is where it is settled.",
+          "When comparing quotes, put the delivery basis next to the unit price. A delivered figure and an ex-works figure are not comparable, even when the product line is identical. If the basis is unstated, ask before you normalise."
+        ]
+      },
+      {
+        "heading": "Reading a box price correctly",
+        "paragraphs": [
+          "Price is per box, not per vial, and certainly not per milligram. A $63.00 box of 5 mg × 10 vials works out to $6.30 per vial; a $595.50 box of 100 mg × 10 vials works out to $59.55 per vial. The larger box costs more per box and less per milligram, which is why a raw box-price comparison can point the wrong way.",
+          "Three adjustments belong beside the price: the vial count, the label strength, and the reported actual content if the lot is known. Do not mix a price computed on label strength with a content value from a different basis. Where two SKU rows look identical, treat each as its own commercial line until the quotation says otherwise."
+        ]
+      },
+      {
+        "heading": "What the written quote adds",
+        "paragraphs": [
+          "A quotation is the commercial offer, and it should be complete enough to raise a PO from:",
+          "If a field is missing, the quote is incomplete for procurement. Ask for the missing field before approval rather than filling it in internally."
+        ],
+        "bullets": [
+          "The exact SKU, pack label and quantity.",
+          "Unit price, currency and price basis.",
+          "Quote reference and validity date.",
+          "Freight, duties and handling, stated against the destination.",
+          "Lot allocation and documentation scope.",
+          "Payment terms and the proforma that follows."
+        ]
+      },
+      {
+        "heading": "Reconciling a variance",
+        "paragraphs": [
+          "Most page-to-quote differences come from four causes: a quantity tier, freight, a different lot, or a newer snapshot. Ask which one changed instead of accepting 'prices updated' as an explanation.",
+          "Example: the page shows $63.00 for a box, and the quote arrives at $67.50 delivered. That gap may be freight and insurance rather than product price. Itemise the quote before comparing, or the variance will be attributed to the wrong line.",
+          "Record both dates in the file, the snapshot date and the quote date, and keep the quote PDF with the PO. If they conflict later, the quote governs the order and the page explains the screening basis.",
+          "A page price is useful for setting an expectation; it is not a budget commitment. Many teams keep a screening figure and a committed figure side by side, one from the snapshot and one from the quote, and label which is which. That small discipline keeps a planning number from being quoted back as a purchase price."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "supplier-file-for-audits",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Build the index before the folder",
+        "paragraphs": [
+          "Start with a register, not a directory tree. One row per lot and receipt should carry the supplier, product, SKU, pack label, lot number, quote reference, PO number, invoice number, COA date, receiving date, storage location and a deviation flag.",
+          "The index is what makes the file auditable. A folder of PDFs can only be searched by filename, while a reviewer asks by lot, SKU, date or PO. If the index cannot answer those four questions, the folder is not yet a supplier file."
+        ]
+      },
+      {
+        "heading": "The quote trail is the spine",
+        "paragraphs": [
+          "Keep the sequence intact: RFQ, quotation including superseded versions, PO, proforma, invoice and payment record. Note why a quote was replaced, such as a changed quantity, destination or lot, rather than deleting the earlier version.",
+          "A reviewer should be able to reconstruct the commercial decision: what was requested, what was offered, what was committed, and what was shipped. If the file begins at the invoice, the price basis and the documentation scope cannot be defended.",
+          "Where the published list price and the quoted price differ, keep the note that explains the difference. That note is usually the only evidence that the variance was reviewed rather than overlooked.",
+          "Supplier identity belongs in the same trail. Record the legal entity, address and verified contact used for the order, and note any change of entity, address or bank details before payment. A file that cannot show who the supplier was at the time of the order is incomplete, even when every product document is present."
+        ]
+      },
+      {
+        "heading": "Lot linkage across four documents",
+        "paragraphs": [
+          "The same lot reference should appear on the COA, the commercial invoice, the packing list and the vial label. Check it as a chain rather than four separate documents.",
+          "If the invoice lot differs from the COA lot, stop before the material is distributed. Quarantine the carton, photograph the label and ask for a corrected record. Filing the COA beside the wrong invoice repairs the folder but not the traceability.",
+          "Partial shipments need care: cartons in the same order can carry different lots. Index each carton separately, and give blends their own row. A blend record should identify the blend, not only one component."
+        ]
+      },
+      {
+        "heading": "Receiving evidence auditors ask for",
+        "paragraphs": [
+          "The receiving record is often the weakest part of the file. Capture:",
+          "A record without a name and a date is a note, not evidence."
+        ],
+        "bullets": [
+          "Date, time and the name of the person receiving.",
+          "Carton count and vial count per box, checked against the packing list.",
+          "Photographs of the outer packaging, labels and any damage before further opening.",
+          "Temperature logger or cold-chain record where temperature control was quoted.",
+          "Quarantine location and the release decision.",
+          "Deviation note, the seven-day notification and the resolution."
+        ]
+      },
+      {
+        "heading": "Naming, retention and access",
+        "paragraphs": [
+          "Use a sortable convention such as YYYY-MM-DD_SUPPLIER_SKU_LOT_DOCTYPE.pdf, so the file can be searched by lot without opening the index. Keep the current COA and any superseded version, marked as replaced.",
+          "Retention periods depend on the institution and jurisdiction; confirm them with your quality lead rather than copying another site's schedule. After order closure, move the set to a read-only archive and verify that the PDFs open and that email attachments survived export.",
+          "Limit access to procurement, QA and the study owner, and keep personal data to business contact details."
+        ]
+      },
+      {
+        "heading": "Audit failure patterns",
+        "paragraphs": [
+          "The same gaps recur across reviews:",
+          "Each one is fixable before the audit, and expensive to explain during it."
+        ],
+        "bullets": [
+          "A COA with no lot number, or a lot that does not match the invoice.",
+          "A quotation with no validity date, so the price cannot be defended.",
+          "Only the final invoice kept, with no RFQ or superseded quote.",
+          "Receiving photos on a personal phone rather than in the file.",
+          "Documents sorted by order date instead of lot, so a lot query takes hours.",
+          "A certificate for a different pack format filed as if it covered the order."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,245 @@
+[
+  {
+    "slug": "search-by-sku",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The search box is a text filter, not a database query",
+        "paragraphs": [
+          "Each product card carries one lowercase string assembled from the compound name, abbreviation, display code, category, material class, tagline and aliases, plus the code, raw specification and pack label of every offer on that page. The catalog page filters cards by plain substring match against that string. No other field is consulted.",
+          "That string does not contain the SKU, the lot number, the list price or the actual-content value. Pasting a full SKU such as MJ-RT-006 returns nothing, even though the same SKU is printed two clicks away in the offer table. A query works only when its characters appear somewhere in the indexed text, which is why 'RT 20' finds the Retatrutide line: the offer's code and pack label are concatenated into the same string."
+        ]
+      },
+      {
+        "heading": "A result is a compound, not a quotation line",
+        "paragraphs": [
+          "Search returns one card per compound. Retatrutide has nine offers from 5 mg to 100 mg and still produces a single card. The 'from' figure on that card is the cheapest format in the family, $63 for the 5 mg box, not the price of the box that was searched for. A buyer who types 'RT 50', reads $63 and carries it into a budget has priced a different product.",
+          "The line that will be quoted lives in the offer table on the product page, under Code, Pack format, Actual content, List price and SKU. Search narrows the catalog to a compound; the table selects the format. Treat the card as a signpost and the row as the record."
+        ]
+      },
+      {
+        "heading": "Short codes collide with ordinary words",
+        "paragraphs": [
+          "Two- and three-letter codes are efficient and noisy, because matching runs character by character with no word boundaries. 'RT' returns thirteen products: Retatrutide by its code, NAD+ through 'sirtuin', CJC-1295 no-DAC through 'short-acting', L-carnitine through 'transport', and nine neuro and melanocortin lines through 'Melanocortin'. 'NJ' returns NAD+ plus six vitamin lines, because their names and aliases contain 'injection'. 'Reta' returns four products, two of them only because their taglines say 'secretagogue'.",
+          "Read the result titles before opening anything. If a short code produces a wall of cards, lengthen the token rather than adding words: 'NJ100' isolates the NAD+ 100 mg line, while 'BC5' and 'BC10' separate the two BPC-157 formats. Codes that carry a parenthetical variant, such as TB5(BT) and AOD5(AD), are safest searched by the base fragment with the pack label checked afterwards."
+        ]
+      },
+      {
+        "heading": "Punctuation and spacing are part of the key",
+        "paragraphs": [
+          "The filter lowercases the query and does nothing else. It does not strip spaces, parentheses or hyphens, does not stem words and offers no typo tolerance. 'BC 5' fails where 'BC5' matches; 'TB5 BT' fails where 'TB5(BT)' matches; '10 mg x 10' fails because the stored pack label uses a multiplication sign rather than the letter x. Queries built from ordinary typing habits will miss lines that exist.",
+          "Digit-only and unit-only queries are the opposite problem. '5' returns forty-four of the sixty-three products, and 'vial' returns all sixty-three, because every pack label ends with a vial count. A useful query combines a code fragment with a strength or a pack count, and it stops being useful as soon as the result list is longer than the screen."
+        ]
+      },
+      {
+        "heading": "The handoff from result to RFQ",
+        "paragraphs": [
+          "When the right row is open, five fields travel into the request: compound name, catalog code, pack label, SKU and quantity in boxes. Copy them from the offer row rather than retyping them from the card, and keep the filtered URL. The page writes the query into the address bar, so a colleague can reopen the same list instead of rebuilding it."
+        ],
+        "bullets": [
+          "Confirm the card is the compound you meant, not a neighbour that shares a substring.",
+          "Take the code and pack label from the offer row; the card shows the family code but never the pack.",
+          "Check the pack count: ten vials is the norm, and the six-vial vitamin D2 box is the documented exception.",
+          "Carry the SKU into the RFQ so the supplier can match the quoted line to the catalog.",
+          "Never budget from the 'from' price; use the row's list price and mark it as pre-freight."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "multi-sku-rfq",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Resolve the strength before the line reaches the quote",
+        "paragraphs": [
+          "Most multi-SKU requests fail on the first line, not the tenth. 'Ten boxes of BPC-157' is not a line: the catalog carries BC5 at 5 mg × 10 vials and BC10 at 10 mg × 10 vials, quoted separately and priced at $63 and $90 per box. The line becomes quotable only when code and pack label appear together, for example 'BC10 — 10 mg × 10 vials — 5 boxes'.",
+          "Blends need the same treatment, because the total in the name hides the composition. A BPC-157 + TB-500 20 mg vial is 10 mg of each component, not 20 mg of BPC-157. If the request names only the total, the reply will name only the total, and the error survives all the way to the receiving bench."
+        ]
+      },
+      {
+        "heading": "Boxes, vials and where the volume threshold sits",
+        "paragraphs": [
+          "The commercial unit is the box, and one box per SKU is available at list price. Volume review begins at five boxes per SKU, so five boxes of BC10 means fifty vials, not five. State the unit once in the request and let every line follow it; mixing boxes and vials across lines is the fastest way to receive a quotation nobody can reconcile.",
+          "The threshold is per SKU, not per shipment. Four boxes of Retatrutide and four of BPC-157 make eight boxes but leave both lines below the review point. Consolidation is still worth asking for, because one shipment can reduce freight, but it is a logistics request rather than a discount claim. The reply should show which lines were reviewed and which were quoted at list."
+        ]
+      },
+      {
+        "heading": "One destination, one importer, one route",
+        "paragraphs": [
+          "Freight and duty are destination functions, so a list with two ship-to addresses needs two quotations or an explicit split. Give the country and state or province in the destination field rather than in a note, and name the importer of record and broker if they are already appointed. The buyer is the importer unless a different arrangement is confirmed in writing.",
+          "If the route is still undecided, say which two destinations are in play and ask for both; one delivered number for an unknown address is a guess with a date on it.",
+          "Institutional addresses need one more line: receiving hours, dock access and whether temperature-controlled cartons are accepted. A quotation can be perfectly priced and still fail at the loading dock because nobody booked the delivery."
+        ]
+      },
+      {
+        "heading": "Documentation and handling belong to specific lines",
+        "paragraphs": [
+          "Not every line needs the same paperwork. A lot COA is the baseline, but a third-party assay, a named analytical method, custom labelling or temperature control are separate scopes that apply to individual SKUs. Put each requirement beside the line it belongs to, or the reply will apply it to the whole shipment or ignore it.",
+          "Some catalog lines carry no listed actual-content value, and the page says so rather than leaving a blank. For those lines, ask what the allocated lot record will show, so the documentation gap is known before the order rather than after it."
+        ]
+      },
+      {
+        "heading": "Read the reply as a matrix, not a message",
+        "paragraphs": [
+          "A clean reply echoes every requested field: SKU, code, pack label, quantity, unit price, line total, allocated lot, lead time and documentation commitment. Anything marked as an estimate should stay marked. A line that says 'TBD' for lot or lead time is not yet a line that can be approved."
+        ],
+        "bullets": [
+          "One row per SKU, in the order submitted.",
+          "Unit stated as USD per box, with the box count multiplied out.",
+          "Freight, duty and handling shown separately from product value.",
+          "Validity period and payment terms on the quotation, not only on a later invoice.",
+          "Lots named per line, especially where two lines ship together."
+        ]
+      },
+      {
+        "heading": "Flag the alternate rows",
+        "paragraphs": [
+          "The catalog keeps a second Matrixyl line under MJ-MX10-092-2 rather than merging it, and a quotation that silently substitutes one line for the other has changed the offer. Ask which SKU is being quoted whenever a code maps to more than one row, and keep the answer in the RFQ thread so receiving can check it months later."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "line-item-quotation",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Five columns carry the line",
+        "paragraphs": [
+          "Every offer row in the catalog table is presented with five fields: code, pack format, actual content, list price and SKU. A quotation that drops any of them forces the buyer to reconstruct the line. The SKU is the catalog's internal key for exactly that row, so it belongs beside the code on the quotation rather than in an attachment.",
+          "Quantity belongs beside those fields, in boxes, with the multiplication made explicit. '10 × MJ-RT-006' is a quotation line; '10 Retatrutide' is a conversation. If the quotation arrives as a PDF with one merged description cell, split it back into five fields before comparing it with anything."
+        ]
+      },
+      {
+        "heading": "Two lines can share a code and still be different offers",
+        "paragraphs": [
+          "The catalog retains duplicate quotation rows instead of merging them. Matrixyl carries MJ-MX10-062 at $52.50 for 10 mg × 10 vials with a listed actual content of 11.26 mg, and MJ-MX10-092-2 at $97.50 for the same code and pack, flagged as an alternate quote and without a listed actual content. The difference is 86% on an identical-looking line.",
+          "A quotation should say which of the two is being offered and whether the alternate is still live. A buyer who compares code and pack will conclude that the market moved; a buyer who compares the SKU will see two offers that were always separate."
+        ]
+      },
+      {
+        "heading": "Where the price basis has to appear",
+        "paragraphs": [
+          "Published figures are USD per box on the 1.5× catalog basis and cover the product only. A line-item quotation should restate that basis rather than leave it to the website. Without it, the buyer cannot tell whether the number is a product price, a delivered price, or a product price with freight folded in at an unknown rate.",
+          "Ask for the basis in one sentence if it is missing: USD per box, product only, 1.5× list, freight and duty excluded. A supplier who cannot answer that sentence has not quoted.",
+          "Quantity breaks have a basis too. In this catalog volume review starts at five boxes per SKU, so a break written on one line cannot be inferred from the shipment total, and a quotation that applies a single blended discount across lines has hidden which line earned it.",
+          "Currency needs the same care. All catalog prices are in USD, so a quote in another currency is a converted offer and needs its rate and date. Bank charges and conversion costs sit outside the line total and belong in the delivered comparison."
+        ]
+      },
+      {
+        "heading": "Actual content is lot data, not a line constant",
+        "paragraphs": [
+          "Twenty-nine of the catalog's 114 offers show no actual-content value, and the note directs the buyer to the lot COA. Where a value is shown, it is a supplier-reported measurement for a lot, not a property of the SKU. BC5 lists 6.03 mg against a 5 mg label; the AHK-Cu 100 mg row carries a note that the source entry read '114G' before it was shown as 114 mg.",
+          "A quotation should restate the actual content of the lot being allocated instead of copying the catalog figure. If the figure is missing, the line should say what will be provided and when, so a per-milligram comparison is not built on an empty denominator.",
+          "Where one line is filled from two lots, each allocation needs its own value. A single averaged figure across two lots cannot be checked against either COA at receiving."
+        ]
+      },
+      {
+        "heading": "The terms that decide whether the line can be signed",
+        "paragraphs": [
+          "Four terms at the bottom of a quotation decide whether the numbers above them are usable: validity, allocation, lead time and payment. Validity without a date is not validity. Allocation matters when ten boxes are requested and six are available, because a partial line changes both the freight calculation and the study schedule.",
+          "Check that freight, duty and handling are separate lines with their own basis, that the Incoterm names a place, and that anything provisional is labelled. Then reconcile: unit price times boxes equals line total, lines sum to subtotal, and subtotal plus the named extras equals the figure that will actually be paid.",
+          "Keep the quotation and the purchase order matched line for line. When the proforma invoice arrives it should reuse the quotation's line numbering; if it renumbers them, reconcile before paying."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "comparing-usd-per-box",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Four denominators, four decisions",
+        "paragraphs": [
+          "A box price answers a purchasing question; it does not answer a research budget question. The same Retatrutide line can be read four ways: $102 per box, $10.20 per vial, $1.02 per milligram of label strength, or $0.958 per milligram of the listed actual content. Each figure is correct, and each supports a different decision.",
+          "At 50 mg the box price is $340.50, the vial price $34.05, label strength $0.681 per mg and actual content $0.639 per mg. At 100 mg the box is $595.50 and the label-strength figure falls to $0.596 per mg. Freight and handling behave per box and per vial; budgeting behaves per milligram; reconciliation behaves per milligram of actual content."
+        ]
+      },
+      {
+        "heading": "The curve flattens, but not at the same rate everywhere",
+        "paragraphs": [
+          "Within Retatrutide, price per milligram of label strength falls from $1.26 at 5 mg to $0.596 at 100 mg, a 53% reduction. BPC-157 moves from $1.26 at BC5 to $0.90 at BC10, 29%. 5-Amino-1MQ falls from $0.75 at 5AM to $0.30 at 50AM, 60%. The shapes differ because each box carries fixed costs — vial, stopper, label, carton, documentation — that a larger fill spreads over more material.",
+          "Two consequences follow. A quote for the next strength up is not automatically an improvement, and the marginal step is often small: Retatrutide moves from $0.681 to $0.625 per mg between 50 mg and 60 mg, then to $0.596 at 100 mg. Plot the steps you are actually choosing between rather than assuming a smooth curve."
+        ]
+      },
+      {
+        "heading": "The bigger box is not always the cheaper unit",
+        "paragraphs": [
+          "Glutathione inverts the usual pattern. ATUOMOLAN is $53 for 0.6 g × 10 vials, $8.83 per gram; FUAN is $135 for 1.5 g × 10 vials, $9.00 per gram. The larger presentation costs 2% more per gram. It may still be the right purchase — fewer vials to handle, a different presentation — but the assumption that scale always discounts is wrong here.",
+          "Pack count creates a second trap. Vitamin D2 at $53 per box looks cheaper than a $63 peptide box until the pack is read: six vials, not ten, so $8.83 per vial. A per-box ranking across different pack counts compares cartons, not material."
+        ]
+      },
+      {
+        "heading": "Blends do not normalize",
+        "paragraphs": [
+          "GLOW70 is $370.50 for 70 mg × 10 vials, or $0.529 per milligram of total mass. That number is an average across BPC-157 10 mg, GHK-Cu 50 mg and TB-500 10 mg per vial. GHK-Cu alone sits at $0.075–$0.105 per mg in this catalog; TB-500 sits at $2.97–$3.18. The blend's per-milligram figure is a weighted mixture of both, and it cannot be compared with either.",
+          "For a blend, normalize the components you can price separately and treat the rest as a formulation cost. If two blends share a total but not a composition, the per-milligram number will not reveal the difference; the component list will."
+        ]
+      },
+      {
+        "heading": "A worksheet that survives review",
+        "paragraphs": [
+          "Fix the compound and format family first, then compute box, vial and milligram figures from the same quantity. Substitute actual content where it is listed, and leave the denominator blank where it is not. Add the delivered costs on the same quantity, because freight per box falls as the shipment grows. Decide which basis the decision needs before the sheet is built; a per-box sheet cannot answer a per-milligram question."
+        ],
+        "bullets": [
+          "State the basis on every line: per box, per vial, per mg label, per mg actual.",
+          "Keep two decimal places for money and four for per-milligram figures.",
+          "Compare delivered totals at equal quantity; a five-box and a ten-box freight quote are not comparable.",
+          "Record the lot and the date beside any actual-content figure.",
+          "Label the worksheet as pre-quote arithmetic until a written quotation confirms it."
+        ]
+      },
+      {
+        "heading": "The arithmetic behind a delivered total",
+        "paragraphs": [
+          "An illustrative case: five Retatrutide 20 mg boxes cost $885 in product; $25 packing, $102 freight, $5.31 insurance, $44.25 duty at 5%, $65 brokerage and $40 last mile bring the delivered total to $1,166.56, or $233.31 per box and $1.167 per mg. The product price is 76% of what the buyer pays, so a product-only comparison has already lost a quarter of the decision."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "freight-and-duties",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Six lines stand between the box price and the invoice",
+        "paragraphs": [
+          "The catalog figure is the product line. A delivered cost adds export packing, main freight, insurance, duty and tax, and brokerage with last-mile delivery. Each line is owned by a different party and priced on a different basis, which is why a single 'shipping included' sentence cannot be audited.",
+          "Ask for the six lines separately even when a forwarder offers one number. Separating them shows which costs scale with quantity — freight, insurance, duty — and which are fixed per shipment, such as entry and brokerage. That split is what makes a five-box and a fifty-box decision comparable.",
+          "A quotation that gives one delivered figure without those lines is still usable for budgeting, but it is not usable for approving an invoice, because no line on the invoice can be matched to a line on the quote."
+        ]
+      },
+      {
+        "heading": "Chargeable weight is set by the carton",
+        "paragraphs": [
+          "Air freight is billed on the greater of actual and volumetric weight. Volumetric weight is length × width × height divided by a carrier divisor, commonly 5,000 or 6,000 cubic centimetres per kilogram; a light carton of vials can therefore cost more to move than its scale weight suggests. Minimum charges, fuel and security surcharges apply on top.",
+          "This is why consolidation helps modestly rather than dramatically: combining SKUs into one consignment removes duplicate fixed fees but not the weight. It also adds dwell time at the consolidation point, which matters when a line needs temperature control.",
+          "Accessorials arrive after the main freight line: liftgate, inside delivery, appointment scheduling, address correction, storage after a customs hold. None of them is visible in a per-kilogram rate, and all of them are the buyer's unless the quotation says otherwise."
+        ]
+      },
+      {
+        "heading": "Duty is calculated from a classification and a value",
+        "paragraphs": [
+          "Duty is an ad valorem charge on the customs value of the goods, at a rate set by the tariff classification the importer declares. The value basis is not universal: some jurisdictions assess on a CIF value that includes freight and insurance, others on the transaction value of the goods. The broker applies the rule for the destination.",
+          "Tax is separate again, and brokerage is a service fee rather than a government charge. The importer of record carries the legal responsibility for classification, entry and any permit; the supplier can supply documents and product information but cannot guarantee an authority's decision. Confirm the classification with the broker before the order is placed, not after the parcel is held."
+        ]
+      },
+      {
+        "heading": "Incoterms allocate the lines",
+        "paragraphs": [
+          "An Incoterm assigns tasks, cost and risk, and it is only meaningful with a named place. EXW leaves everything to the buyer; FCA hands over at a named point; CPT and CIP put main carriage on the seller, with CIP adding insurance; DAP puts delivery at the destination but leaves import clearance with the buyer; DDP puts import clearance and duty on the seller.",
+          "A verbal 'DDP' is not a term. Ask for the three-letter rule and the place in the quotation, and check that the duty line is not quietly excluded. Where the buyer is the importer, the quotation should say so plainly so the broker can be appointed in time."
+        ]
+      },
+      {
+        "heading": "A worked delivered-cost comparison",
+        "paragraphs": [
+          "Assume five Retatrutide 20 mg boxes at $177 each, $885 in product. Illustrative costs: $25 export packing, $102 air freight on 12 kg chargeable at $8.50, insurance at 0.6% ($5.31), duty at 5% ($44.25), $65 brokerage and $40 last mile. Delivered: $1,166.56, or $233.31 per box — a 31.8% uplift on the box price.",
+          "At ten boxes, freight rises with weight but some fees do not: with $40 packing, $170 freight on 20 kg, $10.62 insurance, $88.50 duty, the same $65 brokerage and $40 last mile, the delivered total is $2,184.12, or $218.41 per box. The uplift falls from 31.8% to 23.4% without a single product discount. Any delivered-cost comparison must therefore hold quantity constant.",
+          "Checklist before approving freight: named Incoterm and place; chargeable weight and service level; duty rate and value basis; broker and importer named; insurance stated; temperature scope stated; delivery appointment confirmed; and the seven-day window for reporting damage or shortage written into the receiving instructions."
+        ]
+      }
+    ]
+  }
+]

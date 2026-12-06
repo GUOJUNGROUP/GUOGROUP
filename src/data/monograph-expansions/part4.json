@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "secondary-containment",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Match the secondary container to the primary pack",
+        "paragraphs": [
+          "Secondary containment is sized from the primary pack, not from the outer carton. A ten-vial box of 1 mL units needs a different insert from a six-vial box of the same fill, and a 1.5 g lyophilized vial sits differently from a 0.6 g vial. Confirm that the tray pockets hold each unit upright, that the absorbent pad sits beneath the units rather than across the labels, and that the lid closes without compressing the primary label.",
+          "Shake the sealed carton gently; if the contents shift by more than a few millimetres, the insert is wrong for that format. Record the insert type against the shipment reference so a repeat order is packed the same way."
+        ]
+      },
+      {
+        "heading": "Three labels, one consignment",
+        "paragraphs": [
+          "The outer label, the packing list and the primary label do different jobs, but they must agree on four fields: purchase order or shipment reference, catalog SKU, pack label and lot number. Write the pack label in the same order as the catalog, for example 1 mL : 0.5 mg x 10 vials, rather than shortening it to 10 vials. A count without a strength is the most common source of a receiving query.",
+          "Where a line has no catalog code, as with MJ-B12-109, leave the code field blank rather than inserting an invented abbreviation. The SKU is the stable identifier. Inside the carton, keep the manufacturer's lot label visible; do not cover it with a receiving sticker that repeats only the PO."
+        ]
+      },
+      {
+        "heading": "A worked exception on a three-carton receipt",
+        "paragraphs": [
+          "Consider a hypothetical three-carton delivery: two cartons of glutathione 0.6 g x 10 vials and one carton of vitamin D2 1 mL : 5 mg x 6 vials. The packing list totals 26 units, and the bench count of 20 glutathione plus 6 D2 vials agrees. The outer label on the D2 carton, however, says ten vials.",
+          "The correct response is not to average the numbers or accept the larger figure. Photograph the outer label, the packing list line and the open carton together, mark the receipt as an exception, and hold the D2 carton until the supplier confirms whether the outer label or the packing list is wrong. The glutathione vials can be logged against their own lot and stored if their inner labels and COA are complete."
+        ]
+      },
+      {
+        "heading": "Temperature and light protection in transit",
+        "paragraphs": [
+          "Storage statements differ by line: 2-8 degrees C for the vitamin reference solutions and -20 degrees C for lyophilized glutathione and copper peptides. A gel pack is not a temperature record. If the shipment needs a documented range, place a single-use indicator or logger in the secondary container, note its position, and read it at receipt before the vials are unpacked.",
+          "Light protection belongs to the same record. Amber glass, an opaque secondary bag or a light-blocking wrap should be described on the packing list, not left as an unstated packing habit. An outer carton that arrives open, wet or warm is a quarantine event even when the vials look intact; note the condition and retain the packaging until the supplier has responded."
+        ]
+      },
+      {
+        "heading": "Seal numbers and the receiving record",
+        "paragraphs": [
+          "Tamper-evident seals are only useful when their numbers enter a record. Write the seal number, carton count and courier reference on the receiving form at the moment of opening, and photograph the seal in place or keep the removed seal with the paperwork. A seal that is intact but numbered differently from the packing list is a documentation discrepancy, not a superficial one.",
+          "The outer label is often the only link between a courier scan and an internal lot. File it with the receipt and cross-reference it to the inventory lot numbers."
+        ]
+      },
+      {
+        "heading": "Outbound containment checklist",
+        "bullets": [
+          "Confirm primary pack count and strength against the sales order.",
+          "Select the insert that holds the exact vial or ampoule format.",
+          "Place absorbent material beneath the units, not across the labels.",
+          "Apply the outer label with PO, SKU, pack label and lot.",
+          "Record the seal number before handover to the courier.",
+          "File the outer label with the receiving record."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vitamin-b12-reference",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The MJ-B12-109 line in concrete terms",
+        "paragraphs": [
+          "The B12 offer is a single SKU, MJ-B12-109: 1 mL : 0.5 mg x 10 vials, USD 9 per box on the listed basis, aqueous laboratory solution, release specification at or above 99% by HPLC. One box is ten units, not one. Five boxes are 50 units, and a quotation that says five boxes without the SKU should be queried before it becomes a purchase order.",
+          "The strength is written as fill volume : mass. Read it as 0.5 mg of cyanocobalamin in each 1 mL unit. The pack label states no total box mass, and the actual content field is not listed on the source quotation."
+        ]
+      },
+      {
+        "heading": "Ampoule or vial? Use the container word on the label",
+        "paragraphs": [
+          "Catalog rows use the word vials, while sealed glass units of this format are often ampoules. The distinction matters at receipt: an ampoule has no separate stopper and is opened by breaking the neck, so it is counted and stored differently from a crimped vial. Do not relabel an ampoule as a vial to make the inventory screen agree.",
+          "Use the container term printed on the primary label in the receiving record and add the catalog term in a note if it differs. If the physical unit and the label disagree, quarantine the box and ask for a photograph of the supplier's primary label before the lot is entered."
+        ]
+      },
+      {
+        "heading": "Why the catalog code field is N/A",
+        "paragraphs": [
+          "The code column for this line is N/A. That is not a missing value to be filled with B12, because B12 is an abbreviation shared by several presentations. The stable handle is the SKU plus the lot. Put MJ-B12-109 in the PO line, keep the code field blank, and add the pack label to the description.",
+          "This prevents a common error in which two orders for different B12 formats are merged in a spreadsheet because both descriptions read B12. If another B12 presentation is added later, the SKU pattern makes the difference visible even when the abbreviation does not.",
+          "If a reseller's invoice uses a different abbreviation, keep the SKU on the first line of the description and put the invoice wording on the second. The SKU survives the rebranding; the abbreviation may not."
+        ]
+      },
+      {
+        "heading": "Building the documentation pack for an analytical request",
+        "paragraphs": [
+          "For an analytical request, ask for the lot COA, the storage statement, the concentration basis and the expiry or retest date in one thread. The COA should identify cyanocobalamin, the lot, the fill volume, the concentration and the method behind the purity figure. If your method requires a different standard or concentration basis, state that in the RFQ rather than assuming the catalog line will satisfy it.",
+          "Do not paraphrase a certificate into a new document. Attach the supplier's PDF to the internal record and cite the file name and lot in your own worksheet. A transcription error in a concentration field is harder to detect than a missing attachment."
+        ]
+      },
+      {
+        "heading": "A unit check at 0.5 mg per mL",
+        "paragraphs": [
+          "Worked example, for arithmetic only: at a nominal 0.5 mg/mL, a 0.2 mL aliquot contains 0.1 mg. The calculation uses the label concentration, not actual content, and it is valid for that lot only while the COA confirms the value. Record the dilution and the source lot beside the number.",
+          "The common failure is mixing mg and mL in one column. Keep concentration in mg/mL, aliquot volume in mL and calculated mass in mg as three separate fields, and have a second person check decimal placement before the value enters a report."
+        ]
+      },
+      {
+        "heading": "Reference vocabulary versus supplement vocabulary",
+        "paragraphs": [
+          "Consumer vitamin labels and reference-material records use different vocabulary. A reference row should not be rewritten as a food or supplement description, and the catalog's research-use statement should travel with the internal record rather than being shortened to a footnote.",
+          "When a colleague asks what the B12 line is, point to the SKU, pack label, COA and stated laboratory use. That set answers the material question without turning a concentration into a consumer claim."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vitamin-d2-reference",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The D2 pack arithmetic: six units per box",
+        "paragraphs": [
+          "MJ-D2-111 is quoted as 1 mL : 5 mg x 6 vials at USD 53 per box on the listed basis. The six-unit count is unusual in a catalog where ten-vial boxes dominate, and it changes both freight planning and bench inventory. Ten boxes yield 60 units, not 100. A partial box is recorded as six or fewer units, never rounded to ten.",
+          "At the listed price, the arithmetic is about USD 8.83 per vial before freight, tax or documentation charges. That is an illustration from the catalog price, not a landed cost.",
+          "The format also changes the insert: a ten-vial tray with four empty pockets can let units move unless the tray is blocked."
+        ]
+      },
+      {
+        "heading": "Strength written as 1 mL : 5 mg",
+        "paragraphs": [
+          "The colon notation separates fill volume from mass: each unit contains 5 mg in 1 mL. It is not 5 mg per box and it is not 5 mL. Because the full 5 mg sits in a 1 mL fill, decimal placement deserves a second check on every quotation and worksheet.",
+          "Write the pack label exactly as 1 mL : 5 mg x 6 vials on the PO. A shorthand such as D2 5 mg box can be read as five milligrams per box, which would understate the order by a factor of six.",
+          "The same notation appears on the outer label, not only the primary label. If one says 1 mL : 5 mg and the other says 5 mg/1 mL, they agree; if one omits the volume, query it."
+        ]
+      },
+      {
+        "heading": "Light protection as a labelled condition",
+        "paragraphs": [
+          "The catalog storage line calls for 2-8 degrees C and protection from light, and the COA may add lot-specific wording. Light protection is therefore a labelled condition, not a packing preference. At receipt, check that the primary container is amber or otherwise light-protective, that the secondary packaging is opaque, and that the packing list mentions the light-protective layer.",
+          "If the shipment arrives in clear secondary packaging, photograph the condition and hold the carton pending supplier confirmation. Do not move the units into a clear tray simply because the tray fits the shelf."
+        ]
+      },
+      {
+        "heading": "COA fields for the reference line",
+        "paragraphs": [
+          "For this line, the useful COA fields are identity (ergocalciferol), lot, fill volume, concentration, appearance, purity method and result, storage, and expiry or retest date. Ask for the certificate before the order is released, not after the carton arrives. If the method named on the COA does not match the method in your laboratory, the material may still be valid but unsuitable for that specific use.",
+          "A certificate is a lot document. File it against the lot and the receiving record; do not carry it forward to a replacement lot because the pack label looks the same."
+        ]
+      },
+      {
+        "heading": "Receiving a six-vial carton",
+        "paragraphs": [
+          "Open the carton on a clean, uncluttered surface and count the six units before removing any secondary wrap. Compare the inner labels with the packing list and the PO, then record the lot, the seal number and any visible damage to the ampoule necks or trays. A six-unit box with five intact units and one broken ampoule is a five-unit receipt, documented as an exception.",
+          "Photograph the tray layout before units are removed; it shows whether the carton was packed as a six-vial format or repacked from a larger box. Keep the broken unit and packaging for the supplier response."
+        ]
+      },
+      {
+        "heading": "When actual content is not listed",
+        "paragraphs": [
+          "The source quotation shows actual content as N/A, with a note to confirm it on the lot COA. Treat that as an open field, not as permission to assume the label value equals the measured value. Hold the material as documentation-pending until the COA arrives, and record the pending status in the inventory note.",
+          "If a project plan needs a measured content figure before the COA is available, mark the calculation as nominal and label the assumption. Do not create an internal value that later reads like a supplier result."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "glutathione-branded-presentations",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Two offers, two pack sizes",
+        "paragraphs": [
+          "The glutathione entry is not one product with two names. ATUOMOLAN is MJ-GSH-112, 0.6 g x 10 vials, USD 53 per box. FUAN is MJ-GSH-113, 1.5 g x 10 vials, USD 135 per box. Both are lyophilized powder with a 99% or higher HPLC release specification and lot-specific COA on request.",
+          "The two boxes hold the same number of vials but different mass per vial. A receiving count of ten vials says nothing about which presentation arrived; the primary label and the SKU must confirm the fill.",
+          "The pack label matters more than the brand word because 0.6 g and 1.5 g look similar on a small carton but differ by a factor of 2.5 in fill."
+        ]
+      },
+      {
+        "heading": "Normalising the price per gram",
+        "paragraphs": [
+          "At the listed prices, ATUOMOLAN works out to about USD 8.83 per gram (53 divided by 6 g) and FUAN to about USD 9.00 per gram (135 divided by 15 g). These are arithmetic illustrations before freight and do not include documentation or handling costs.",
+          "The point is not that one line is cheaper. It is that the per-gram difference is small while the pack commitment is very different: three ATUOMOLAN boxes buy 1.8 g, one FUAN box buys 1.5 g. Normalise mass, box count and price in the same table before choosing a format for a repeat order.",
+          "Four ATUOMOLAN boxes give 2.4 g for USD 212; at a different order size the per-gram ranking may change."
+        ]
+      },
+      {
+        "heading": "The brand is a presentation field",
+        "paragraphs": [
+          "ATUOMOLAN and FUAN belong on the PO as presentation identifiers, beside the SKU and pack label. They do not replace the material name, and they do not establish identity, purity or actual content. A COA issued for one presentation should not be filed against the other.",
+          "When the brand name is the only field that differs between two lines, a spreadsheet can easily collapse them. Keep the SKU in its own column and make the pack label a required field, not a note.",
+          "The presentation name should also appear on the internal working label, because a bench tube marked only GSH cannot be traced back to either offer."
+        ]
+      },
+      {
+        "heading": "Documentation follows the presentation",
+        "paragraphs": [
+          "Each presentation needs its own lot COA, storage record and receiving entry. The catalog storage line is -20 degrees C, protected from light, but confirm the lot-specific wording rather than copying the previous certificate.",
+          "If a project uses both presentations for a comparison, keep the lots separate on the bench and label working containers with SKU and lot. Pooling the two brands destroys the comparison before it starts and makes the record impossible to reconcile.",
+          "A COA file name that includes the SKU is easier to audit than one that includes only the date."
+        ]
+      },
+      {
+        "heading": "A quotation comparison worksheet",
+        "paragraphs": [
+          "A practical worksheet has six columns: presentation, SKU, strength per vial, vials per box, total mass per box and box price. Add a seventh column for the lot and an eighth for the COA file name. Fill the total mass column by multiplying strength by vial count, not by copying a nominal figure from the brand page.",
+          "Hypothetical comparison: three ATUOMOLAN boxes give 1.8 g for USD 159; one FUAN box gives 1.5 g for USD 135. The worksheet shows the mass gap immediately, which a price-only comparison hides.",
+          "Price per gram is a derived field. Recalculate it from the box price and total mass instead of typing it once and reusing it across quotations."
+        ]
+      },
+      {
+        "heading": "Failure mode: swapping the brand line on the PO",
+        "paragraphs": [
+          "If the PO says ATUOMOLAN but the carton label says FUAN, the receipt is an exception even when the mass is larger. Do not accept the substitution because the per-gram price looks better. Photograph both labels, hold the carton, and ask for a corrected packing list or a return instruction.",
+          "The same rule applies in reverse. A FUAN line that arrives as two ATUOMOLAN boxes is not a partial fill; it is a different presentation and must be resolved before the vials enter inventory. Resolve the discrepancy in writing; a verbal assurance that the brands are equivalent is not a corrected line."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "copper-peptide-documentation",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Four SKUs and the content figures that travel with them",
+        "paragraphs": [
+          "The copper-peptide group has four offers. GHK-Cu is Cu50 (MJ-CU-020, 50 mg x 10 vials, USD 52.50) and Cu100 (MJ-CU-021, 100 mg x 10 vials, USD 75), with actual content listed as 50 mg and 100 mg. AHK-Cu is AU50 (MJ-AU-022, 50 mg x 10 vials, USD 75) and AU100 (MJ-AU-023, 100 mg x 10 vials, USD 105), with actual content listed as 56 mg and 114 mg.",
+          "Those AHK-Cu figures do not match the label strengths. The AU100 source entry reads 114G, shown as 114 mg, with a note to confirm on the lot COA. That note belongs in the receiving record, not in a footnote that gets lost.",
+          "The price ladder is not linear either: Cu50 to Cu100 doubles the fill for about 1.43 times the price, while AU50 to AU100 does the same for 1.4 times. Those are catalog arithmetic illustrations, useful for budget comparison only after the lot is confirmed."
+        ]
+      },
+      {
+        "heading": "Label strength versus actual content",
+        "paragraphs": [
+          "For AU50, a 50 mg label against 56 mg actual content is a 12% difference. The gap can reflect moisture, counter-ion, residual solvent or the analytical method, and the catalog does not resolve which. Do not normalise the label to the actual value by assumption, and do not use the actual figure as a new label strength.",
+          "Record both fields: label strength for ordering and stock description, actual content for planning where a mass-based calculation depends on it. A hypothetical 10 mg portion from a 56 mg vial is 17.9% of the vial, not 20% of a nominal 50 mg unit. State which basis the calculation uses."
+        ]
+      },
+      {
+        "heading": "Appearance, colour and what a record can say",
+        "paragraphs": [
+          "GHK-Cu and AHK-Cu are lyophilized powders, and the copper complex commonly gives a blue or blue-green tint. Colour is an appearance observation, not a purity measurement. Describe what is seen under the stated lighting, photograph the vial before it is opened, and record the observation against the lot.",
+          "Do not write that a batch is pure because the colour is strong, or that a pale batch is degraded. The record should state what was observed and what method, if any, was used to assess it.",
+          "A colour that changes between two vials in the same box is worth a photograph and a query; a uniform tint is simply the expected appearance for that presentation."
+        ]
+      },
+      {
+        "heading": "Copper context on the COA",
+        "paragraphs": [
+          "A copper-peptide COA can reasonably identify the peptide and sequence where available, the lot, appearance, purity by HPLC, the counter-ion or copper context, and storage. It does not automatically establish a stoichiometric copper ratio, and a certificate that lists copper content should also name the method behind that value.",
+          "If a formulation project needs a specific copper ratio, put the requirement and the expected analytical method in the RFQ. Do not infer the ratio from the mass difference between label and actual content; those are different measurements."
+        ]
+      },
+      {
+        "heading": "Comparative GHK-Cu and AHK-Cu work",
+        "paragraphs": [
+          "A comparative GHK-Cu and AHK-Cu study needs separate lots, separate receiving lines and separate working labels. Record the SKU, label strength and actual content for each. If both peptides are handled on the same bench, label the tubes with peptide, SKU, lot and date before either is opened.",
+          "Pooling the two peptides, or carrying a GHK-Cu COA into an AHK-Cu record, removes the distinction the study is designed to test. Use one worksheet per peptide so a row cannot be copied across."
+        ]
+      },
+      {
+        "heading": "Documentation checklist before release to the bench",
+        "bullets": [
+          "Match the SKU to the peptide, not just to the word copper.",
+          "Record label strength and actual content as separate fields.",
+          "Photograph appearance before opening.",
+          "File the lot COA against the receiving entry.",
+          "Confirm the storage statement on the COA.",
+          "Mark any unit-count discrepancy as an exception.",
+          "Do not treat a specification as evidence of an effect."
+        ]
+      }
+    ]
+  }
+]

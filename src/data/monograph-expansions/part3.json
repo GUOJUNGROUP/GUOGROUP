@@ -1,0 +1,288 @@
+[
+  {
+    "slug": "us-institutional-receiving",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Write a receiving profile for each site",
+        "paragraphs": [
+          "A university loading dock, a CRO shipping desk and a company mailroom fail in different ways. Before the second order to any site, write a one-page receiving profile and keep it with the supplier file. The profile is operational rather than legal: it tells whoever books the shipment what the site will and will not accept.",
+          "The fields that earn their place are dock hours and holiday closures, whether appointments are required and how they are booked, the maximum carton weight for a liftgate, whether dry-ice cartons are accepted at the dock or must go to a separate cold room, the purchase order field the dock actually checks, and two named contacts with mobile numbers.",
+          "The usual failure is not a refused carton. It is a carton accepted by a mailroom that does not recognise the purchase order, parked on a shelf while the buyer still believes it is in transit."
+        ]
+      },
+      {
+        "heading": "Put the purchase order where the receiver looks",
+        "paragraphs": [
+          "The PO number should appear on the commercial invoice, the packing list and the outside label. If it exists only in the email thread, the dock cannot match the carton to an open commitment, and internal receipting stalls even though the material is physically present and cold.",
+          "Address fields deserve the same care. Building, floor, room and the name of the person who will sign are all part of the delivery instruction, and the signatory should be someone who works at that address. A carton labelled to a principal investigator who is travelling will be signed for by a stranger or left in a corridor, and re-routing after dispatch costs days a temperature-controlled carton cannot spare."
+        ]
+      },
+      {
+        "heading": "The temperature check happens at the door",
+        "paragraphs": [
+          "A temperature-controlled carton should be assessed before it leaves the dock, because the dock is where the evidence is still intact. Note the arrival time, then inspect the coolant: dry ice should still have mass, gel packs should still be solid or slushy, and a data logger should be present.",
+          "Record condition in words a reviewer can use months later: approximately half the dry ice remaining, gel packs soft with no ice, logger display blank. A blank display is a finding in itself and should be photographed before anything is opened.",
+          "As a hypothetical example, a carton rated for 72 hours that arrives at hour 40 with 1.2 kg of a 3 kg dry-ice charge is behaving roughly as designed. The same carton arriving with no ice is a different record entirely."
+        ]
+      },
+      {
+        "heading": "One receiving record per carton",
+        "paragraphs": [
+          "Create the receiving record at the dock, not a week later. It is a short per-carton document that ties a delivery to an order and a lot."
+        ],
+        "bullets": [
+          "Order number, SKU and catalog code copied from the invoice rather than from memory.",
+          "Carton count, vials per carton, and the lot number read from the vial label or packing list.",
+          "Carton condition: crushed corner, water stain, re-taped seam, broken security seal.",
+          "Temperature evidence: coolant state, logger present or absent, arrival time and opening time.",
+          "Photographs numbered and stored with the record, not only on a phone.",
+          "Initials, date, and the storage location the material was moved to."
+        ]
+      },
+      {
+        "heading": "Accept with exception, or refuse",
+        "paragraphs": [
+          "Refusal is a commercial act and should be deliberate. Refuse when the carton is visibly breached, when the contents do not match the packing list, or when the site cannot store the material as labelled. Accept with exception when the product appears intact but the count or condition is doubtful: write the exception on the carrier's delivery receipt before signing, and photograph it.",
+          "Notify the supplier the same day either way. A delay of several days turns a solvable documentation problem into a dispute about what happened after delivery."
+        ]
+      },
+      {
+        "heading": "Handoff inside the institution",
+        "paragraphs": [
+          "The last step is the one most often skipped: a short internal transfer record naming who took custody, the storage location and the date. A lot split across two freezers without a record becomes two lots that cannot be reconciled.",
+          "If the material goes into a shared freezer, label the box with the lot and the date received, and keep the location field accurate."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "importer-of-record",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Three IOR arrangements and what each one costs you",
+        "paragraphs": [
+          "There are three workable arrangements. The buyer's own entity can be the importer, holding an importer number, a customs bond and a broker relationship. The buyer's institution can be the importer, with central procurement or a research foundation holding the bond and the customs account, which leaves the laboratory as a consignee only. Or a broker can transmit the entry as the buyer's agent under a power of attorney, while the liability and the entry record still attach to the named importer.",
+          "Each arrangement changes who receives the broker invoice, who answers a classification question and who can authorise release. Pick one and write it into the quotation. A shipment where both parties assume the other is importing will be held at the port while the assumption is corrected, which is the most expensive place to correct it."
+        ]
+      },
+      {
+        "heading": "What the entry needs from the buyer",
+        "paragraphs": [
+          "A broker can only classify what the documents describe. Four fields cause most of the back-and-forth."
+        ],
+        "bullets": [
+          "Classification: a commodity code agreed in advance for repeat lines, rather than re-derived at each shipment.",
+          "Country of origin: where the goods were manufactured, which is not necessarily where the seller invoices from.",
+          "Declared value and terms of sale: the invoice value together with the Incoterm that decides which costs sit inside it.",
+          "Intended use: a plain statement of laboratory research use, identical on invoice, packing list and label."
+        ]
+      },
+      {
+        "heading": "Descriptions that survive an inspection",
+        "paragraphs": [
+          "A vague description is a predictable delay: peptide sample, ten vials, says nothing about what the material is, what it is for, or why it is not a consumer product.",
+          "A workable line names the compound, the catalog code, the strength and the vial count, then states laboratory research use and that the material is not for human or veterinary use. The same wording should appear on the invoice, the packing list and the vial label. When the invoice says one thing and the carton another, the inconsistency is the problem rather than either document alone.",
+          "Keep promotional language off commercial documents. Brand names and marketing phrasing invite a different set of questions; the invoice should read as technical paperwork."
+        ]
+      },
+      {
+        "heading": "Broker setup before the first shipment",
+        "paragraphs": [
+          "A broker needs a client profile, a signed power of attorney, an importer number and a bond before the entry can be transmitted. Powers of attorney are often continuing rather than per-shipment, so ask which one your broker holds.",
+          "A single-entry bond covers one entry; a continuous bond covers a year of entries. Which is appropriate depends on volume and is a question for the broker and the finance team rather than the receiving dock.",
+          "The common first-order mistake is booking freight before the power of attorney is on file. The goods arrive, the broker cannot transmit, and the shipment waits in a bonded facility while a signature is collected."
+        ]
+      },
+      {
+        "heading": "When an entry is held",
+        "paragraphs": [
+          "Holds fall into three groups: a document mismatch, an unanswered question about the goods, and a missing authorisation. The response is the same in each case. Get the broker's exact request in writing, answer it with documents rather than assurances, and file the answer with the entry record."
+        ],
+        "bullets": [
+          "Same day: acknowledge, and name the person who is answering.",
+          "Within one business day: send the corrected invoice, description or authorisation.",
+          "After release: note the correction with the broker and keep the amended entry summary."
+        ]
+      },
+      {
+        "heading": "The landed-cost record and who reconciles it",
+        "paragraphs": [
+          "The broker invoice and the entry summary belong with the lot record, not only in accounts payable. Together they carry the duty, fees and brokerage that turn a box price into a landed cost.",
+          "As an illustrative example, a three-line order invoiced at USD 3,000 might arrive with a broker invoice carrying separate lines for duty, a merchandise processing fee, disbursement and brokerage. Adding those to freight produces the figure the study budget should actually carry.",
+          "Name the person who reconciles that invoice against the purchase order. When nobody owns the reconciliation, a charge is either paid twice or a credit is never claimed."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "temperature-excursion-first-24-hours",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Grade the excursion with three numbers",
+        "paragraphs": [
+          "An excursion is only meaningful once it is described. Three numbers do most of the work: the planned range, the measured extreme, and the time spent outside the range. A logger that touched minus 14 °C for twenty minutes during a dock door opening is a different event from one that sat at minus 14 °C for six hours.",
+          "Record the numbers as measured, on the logger's own timebase, and avoid summarising them as minor or significant at the receiving desk. The summary is a judgement for the reviewer, and a judgement recorded too early is hard to revisit.",
+          "A hypothetical entry reads: planned minus 20 °C, measured between minus 19.6 °C and minus 11.4 °C, three hours forty minutes above minus 15 °C, one logger, payload position confirmed."
+        ]
+      },
+      {
+        "heading": "Export the logger file, do not photograph it",
+        "paragraphs": [
+          "A photograph of a logger display records one instant and usually loses the timestamp. Download the file, keep the original export unedited, and store it with the receiving record under a name containing the order number and the download date.",
+          "Check three things before interpreting the curve: the logger clock and its time zone, the sample interval, and where the logger sat inside the carton. A logger taped outside the insulation records the journey rather than the payload, and its curve will look worse than the vials experienced. A thirty-minute interval can miss a short spike altogether.",
+          "The frequent error is reformatting the export into a summary table and discarding the original. The summary cannot be re-examined when the supplier asks about the shape of the curve."
+        ]
+      },
+      {
+        "heading": "Read the coolant, not just the curve",
+        "paragraphs": [
+          "Phase-change materials tell you what the logger cannot: whether the thermal mass was still doing work. Dry ice sublimates, so a carton that arrives with a third of its charge left was still cold at arrival even if the final logged point looks marginal. Gel packs that are fully liquid have stopped buffering.",
+          "Record the coolant condition, an estimate of remaining mass where one can be made, and whether coolant touched the vials. Contact matters: a gel pack pressed against glass creates a local cold spot that a centrally placed logger will never show."
+        ]
+      },
+      {
+        "heading": "Quarantine that a reviewer can see",
+        "paragraphs": [
+          "Quarantine is a physical state, not an email. Move the carton to a designated hold location, label it with the order, SKU, lot, date and reason, and keep it out of general stock so it cannot be picked by mistake."
+        ],
+        "bullets": [
+          "Hold label carrying order number, lot, date and receiving initials.",
+          "Segregate by lot; never mix a held lot with released stock in the same box.",
+          "Keep the original packaging, coolant evidence and desiccant with the carton.",
+          "Record the temperature of the hold location itself."
+        ]
+      },
+      {
+        "heading": "The notification package",
+        "paragraphs": [
+          "Send one message containing everything rather than a series of questions. It should let someone who has never seen the shipment understand the event without asking for another file.",
+          "Include the order number, SKU and lot; the carrier tracking events and the dock arrival time; photographs of carton, coolant and logger display; the original logger export as an attachment; the planned and measured ranges with time outside the range; and the hold location. End with the specific question: is there lot-specific data covering this exposure, and what does the supplier need in order to review it?",
+          "Send it the same day. The value of the record falls quickly once packaging is discarded and recollection of the dock has blurred."
+        ]
+      },
+      {
+        "heading": "Write the disposition, do not make it",
+        "paragraphs": [
+          "The receiving desk produces evidence; it does not decide whether the material suits the study. The disposition record names who reviewed the package, what they reviewed, and the outcome: release to stock, continued hold, replacement, or a defined additional check.",
+          "Record the outcome as a dated line in the lot file with the reviewer's name. If the material is later questioned, that line is the difference between a documented decision and an undocumented assumption."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "reconstitution-supplies",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "What the supply category actually contains",
+        "paragraphs": [
+          "The reconstitution category holds three lines, and each has more than one presentation. Reading the SKU before the name prevents most ordering errors."
+        ],
+        "bullets": [
+          "Acetic acid 0.6%, code AA, SKU MJ-AA-120: 3 mL × 10 vials, USD 10.50 per box.",
+          "BAC water, code WAC: MJ-WAC-118 at 3 mL × 10 vials, USD 9.00; MJ-WAC-119 at 10 mL × 10 vials, USD 13.50.",
+          "Benzyl alcohol 0.9%, code BAC: MJ-BAC-115 at 3 mL × 10 vials, USD 9.00; MJ-BAC-116 at 5 mL × 10 vials, USD 10.50; MJ-BAC-117 at 10 mL × 10 vials, USD 13.50."
+        ]
+      },
+      {
+        "heading": "WAC and BAC are different products with overlapping aliases",
+        "paragraphs": [
+          "The codes are close enough to be confused in an email. BAC water carries the code WAC. Benzyl alcohol carries the code BAC, and its catalog aliases include Bacteriostatic Water, the same phrase used for the water line. An order written as BAC can therefore be read two ways, and both readings are defensible from the catalog alone.",
+          "Order by SKU. If a colleague sends a name without a SKU, reply with the two candidate SKUs and their presentations rather than guessing. The cost of the question is a minute; the cost of the wrong diluent is a wasted preparation and an unusable record.",
+          "At receipt, check the vial label for product and concentration and the box label for pack count, then match both against the SKU on the invoice rather than the name on the request."
+        ]
+      },
+      {
+        "heading": "Do the volume math before the box math",
+        "paragraphs": [
+          "The 3 mL and 10 mL boxes differ by a few dollars, which makes the smaller box look cheaper. Normalised per millilitre, the comparison reverses.",
+          "Using the published prices as an illustration: MJ-WAC-118 is USD 9.00 for 30 mL, or USD 0.30 per mL. MJ-WAC-119 is USD 13.50 for 100 mL, or USD 0.135 per mL. The larger box costs fifty percent more in total and delivers more than three times the volume.",
+          "The arithmetic continues at the bench. If a procedure consumes 1.5 mL, a 10 mL vial supports six procedures and a 3 mL vial supports two. That conversion, not the box price, decides how many boxes belong in a quarter's order."
+        ]
+      },
+      {
+        "heading": "Two lines carry an inferred pack count",
+        "paragraphs": [
+          "The 10 mL BAC water and benzyl alcohol lines were built from source rows that stated a volume and vials without an explicit count. The catalog shows ten vials per box, consistent with the rest of the category, and marks those lines as inferred.",
+          "For a small order that is a tolerable uncertainty. For a large one, confirm the pack count on the quotation in writing. A box that contains a different number of vials does not represent a pricing error; it changes the per-millilitre comparison that justified the order."
+        ]
+      },
+      {
+        "heading": "Store, segregate and rotate",
+        "paragraphs": [
+          "All three lines are liquids carrying a preservative or an acid content, and all are labelled for storage at 2–8 °C protected from light unless the lot COA says otherwise. Keep them in a secondary tray so a leaking vial does not reach peptide stock, and keep acetic acid away from materials whose labels warn about acid exposure.",
+          "Write the date received on the box itself as well as in the system, and rotate so the oldest lot is used first. Opening a fresh box while an older one sits behind it is the most common way a laboratory accumulates diluent it never used."
+        ]
+      },
+      {
+        "heading": "Fields for the supply log",
+        "paragraphs": [
+          "A supply log does not need software. It needs the fields that make a preparation reconstructable: SKU, lot, date received, date opened, volume remaining, the preparation it was used for, and the notebook reference.",
+          "Add the station checklist while you are there: clean surface, correct diluent, one material at a time, waste route agreed, labels written before the first vial is opened. A preparation whose diluent lot cannot be traced is a preparation that has to be repeated."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "vial-and-stopper-compatibility",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Read the closure as a specification",
+        "paragraphs": [
+          "A stopper is a formulated elastomer, not a generic plug. Two vials can look identical and differ in elastomer, coating and crimp diameter, and those differences decide whether a solvent contacts rubber or a laminated film.",
+          "Ask about the closure whenever the answer affects the work: elastomer type, whether the stopper is coated, the crimp size, and whether the cap is a flip-off or a plain aluminium seal. Cap colour is a format marker, not a material specification.",
+          "Those fields also decide which questions are answerable at all. A crimp diameter that is not stated cannot be matched to a crimper, and an uncoated elastomer cannot be assessed against a compatibility table written for a coated film.",
+          "For a lot already in hand the practical question is narrower: does this stopper resist the planned solvent for the planned contact time? If that is not documented, a single-vial trial answers it faster than a specification request."
+        ]
+      },
+      {
+        "heading": "Glass, light and the label",
+        "paragraphs": [
+          "Catalog vials arrive in ten-vial boxes, and the glass type is rarely stated on the product page. That matters for two reasons: clear glass lets you see the cake and any discoloration at receipt, while amber glass reduces light exposure where the label calls for protection from light.",
+          "The label is part of the container system. A label applied before a minus 20 °C storage cycle can lift at the edge, and a lifted label hides the lot number. Cryogenic labels, or a wrap of tape over the printed lot, are cheap insurance for anything entering a freezer.",
+          "At receipt, look along the row of vials before closing the box. A vial seated at an angle, or a cap sitting proud of its crimp, suggests a mechanical shock in transit that no solvent compatibility question will reveal."
+        ]
+      },
+      {
+        "heading": "Headspace, vacuum and the first puncture",
+        "paragraphs": [
+          "A sealed lyophilized vial is often under partial vacuum. The first needle insertion equalises pressure, and the direction of that equalisation matters: air enters, or powder is drawn toward the septum.",
+          "Vent with a second needle, or introduce diluent slowly against the glass wall rather than into the cake. Adding liquid quickly to a vacuum vial pulls it in with enough force to wet the stopper and raise foam that takes a long time to settle.",
+          "The failure is quiet. The cake collapses unevenly, the solution foams, and the operator shakes the vial to speed it up, which is exactly the step that damages a fragile material. Let the foam settle."
+        ]
+      },
+      {
+        "heading": "Needle gauge, coring and puncture count",
+        "paragraphs": [
+          "Large-bore needles core the stopper. A 21 G needle leaves a wider channel than a 25 G, and repeated punctures in the same spot enlarge it until the septum no longer reseals.",
+          "Record the gauge used and the number of punctures per vial whenever the protocol involves repeated sampling. Rotate the puncture site across the stopper face, inspect the needle after withdrawal for a rubber fragment, and retire a vial whose septum has visibly deformed."
+        ]
+      },
+      {
+        "heading": "A compatibility worksheet per lot",
+        "paragraphs": [
+          "One worksheet per lot, filled in once, saves the same questions on every subsequent vial. The fields that earn their place:"
+        ],
+        "bullets": [
+          "SKU, lot number and pack label as received.",
+          "Closure observations at receipt: crimp seated, cap intact, stopper not pushed in.",
+          "Planned solvent and contact time.",
+          "Observed behaviour: wetting, foam, precipitation, colour change.",
+          "Mechanical behaviour: coring, leakage on inversion, reseal after puncture.",
+          "Outcome, date and the initials of the person who tested it."
+        ]
+      },
+      {
+        "heading": "Resealing, inversion and short-term storage",
+        "paragraphs": [
+          "A punctured stopper is not a closure. Film wrapped over a cap is not a seal against freezer humidity, and a punctured vial stored on its side puts liquid against the puncture channel.",
+          "If material must be kept after a puncture, transfer it to a labelled secondary container under the laboratory's procedure, or keep the vial upright and record the puncture in the notebook. Neither step replaces the protocol; both make the physical state of the vial visible to the next person who opens the freezer."
+        ]
+      }
+    ]
+  }
+]

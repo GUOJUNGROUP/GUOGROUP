@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "catalog-codes-explained",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The three code shapes this catalog uses",
+        "paragraphs": [
+          "Codes here come in three shapes, and the shape tells you how much the code alone can carry. A strength-bearing code packs the strength into the letters and digits: BC5 and BC10 for BPC-157, NJ100 and NJ500 for NAD+, TSM5 and TSM20 for tesamorelin. A strength-neutral code covers a whole family: RT spans nine Retatrutide formats from 5 mg to 100 mg, TR spans eight Tirzepatide formats, and CGL/Cag covers both cagrilintide lines.",
+          "The third shape carries a source alias: AOD10(AD), TB10(BT), MT-2(ML10), oxy/OT and the space-containing NP8 10. These are supplier labels preserved from the quotation row, not codes this catalog invented. A strength-bearing code lets you sanity-check the pack, a strength-neutral one does not, and an alias code must be copied exactly. Nine vitamin injection lines carry the literal code N/A."
+        ]
+      },
+      {
+        "heading": "The SKU is the ordering handle, not the code",
+        "paragraphs": [
+          "Every offer also carries a SKU built from a product stem and the source row number: MJ-RT-003 belongs to row 3, not to the third Retatrutide variant. Retatrutide's nine offers run MJ-RT-003 to MJ-RT-011 because they came from rows 3 to 11; BPC-157 sits at rows 27 and 28. Gaps in a product's SKU range are normal and mean nothing.",
+          "The stem only sometimes matches the code. THY-1 becomes MJ-THY1-043, AU100 becomes MJ-AU-023, and MT-2(ML10) becomes MJ-MT2-061 with the punctuation stripped. Quote the SKU when you need one specific line, and the code plus pack label when you want the closest available equivalent proposed. Never quote the code alone: RT on its own is nine different offers."
+        ]
+      },
+      {
+        "heading": "Codes that differ by a single character",
+        "paragraphs": [
+          "BC10 and BAC are both live catalog codes. BC10 is BPC-157 at 10 mg; BAC is benzyl alcohol. WAC is bacteriostatic water, and its 3 mL × 10 vial box is listed at the same USD 9 as the BAC 3 mL box, with an identical pack label and a different material. A hand-typed code can move a purchase between products while both price and pack label still look plausible.",
+          "The LC prefix is shared by four unrelated lines: LC for L-carnitine, LC216 for a lipotropic B12 blend, LC526 for a fat-blaster line and LC553 for another liquid presentation. A prefix match returns all four, so store the full SKU beside the compound name."
+        ],
+        "bullets": [
+          "Copy the code from the product page instead of retyping it.",
+          "Confirm the compound name before the price, not after."
+        ]
+      },
+      {
+        "heading": "Punctuation decides whether a code survives your systems",
+        "paragraphs": [
+          "Four codes contain a forward slash (CGL/Cag, IGF/IF, oxy/OT and the sentinel N/A), nine contain a supplier alias in parentheses, and NP8 10 contains a space. Each character breaks something: a slash changes a URL path or splits an import field, parentheses act as regex groups, a space breaks tokenised search, and lower-case oxy/OT collides with any case-insensitive OT token.",
+          "Import the code as a string, never a parsed expression. Encode it before it enters a URL, keep the original beside any normalised key, and record whether your internal name is the code, the SKU or the compound abbreviation. When two systems disagree about a line, the source row and the SKU reconcile them."
+        ]
+      },
+      {
+        "heading": "A pre-RFQ code check",
+        "bullets": [
+          "Compound name, catalog code and SKU on the same line.",
+          "Strength confirmed against the pack label, not inferred from the code.",
+          "Punctuation checked before a code is pasted into a URL or a sheet.",
+          "SKU checked for a -2 suffix, which marks a second quotation row.",
+          "N/A replaced with a written description of the line you want."
+        ],
+        "paragraphs": [
+          "The check takes a minute and prevents the commonest quotation error: a fast, clean quote for the wrong row. If it fails, send the product slug and pack label rather than a guessed code."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "multiple-box-formats",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Nine formats, one code",
+        "paragraphs": [
+          "Retatrutide is the clearest case: code RT covers nine box formats at 5, 10, 15, 20, 30, 40, 50, 60 and 100 mg, each with ten vials, priced from USD 63 to USD 595.50 per box. The box price rises about 9.5-fold while the material rises 20-fold. Nothing in the code separates the formats; strength and SKU do that work.",
+          "Tirzepatide repeats the pattern with eight formats from 10 mg to 100 mg, while strength-bearing families show the opposite arrangement: NJ100, NJ500 and NJ1000 each name their strength, as do 5AM, 10AM and 50AM. Format count reflects how a compound was quoted, not a menu the catalog designed."
+        ]
+      },
+      {
+        "heading": "Three bases, three answers",
+        "paragraphs": [
+          "Normalise every line to at least two bases. RT 5 mg at USD 63 is ten vials of 5 mg, so 50 mg per box, USD 6.30 per vial and USD 1.26 per mg. RT 100 mg at USD 595.50 is 1,000 mg per box, USD 59.55 per vial and USD 0.5955 per mg. The series is 9.5 times dearer per box and 2.1 times cheaper per milligram.",
+          "NAD+ climbs faster because the fill scales inside a fixed bottle. NJ100 is USD 42 for 1,000 mg per box, or USD 0.042 per mg; NJ500 is USD 69 for 5,000 mg, USD 0.0138 per mg; NJ1000 is USD 100.50 for 10,000 mg, about USD 0.010 per mg. A per-box reading ranks the three lines in exactly the wrong order for a material budget."
+        ]
+      },
+      {
+        "heading": "Liquid, ampoule and gram formats break the arithmetic",
+        "paragraphs": [
+          "Not every format normalises per milligram. Diluent and liquid lines are quoted by volume: 3 mL × 10 vials for BAC and WAC, with 5 mL and 10 mL variants. Glutathione is quoted by mass per vial: 0.6 g × 10 for USD 53 and 1.5 g × 10 for USD 135. Vitamin D2 is the single six-unit line, 1 mL : 5 mg × 6 vials.",
+          "The glutathione pair shows how stable a per-unit figure can be while the box price moves. ATUOMOLAN is 6 g per box at about USD 8.83 per gram; FUAN is 15 g per box at USD 9.00 per gram. A 2.55-fold difference in box price is a 2 percent difference per gram."
+        ]
+      },
+      {
+        "heading": "Each format carries its own documentation",
+        "paragraphs": [
+          "Actual content, lot number and COA belong to a line, not to a compound. Retatrutide reports 5.32 mg on the 5 mg line and 106.50 mg on the 100 mg line, separate records from separate fills. One purchase order mixing two formats creates two lot entries, two COA requests and two receiving lines.",
+          "Plan the paperwork with the format. A study needing 20 mg and 40 mg vials should expect two documents and two approvals. Where a format has no reported content, that line must not inherit a number from a sibling strength. Documentation scope belongs in the RFQ beside the format, because a quote can be right on price and silent on the record you need."
+        ]
+      },
+      {
+        "heading": "Choosing a format from the study plan",
+        "paragraphs": [
+          "Work backwards from the number of independent vials the work needs. Twelve vials means two boxes of a ten-vial format, so 20 vials and a surplus of eight; eight vials means one box. Only then compare strengths: the 20 mg box is the better per-milligram buy, the 10 mg box the better match for a short run that will never consume 200 mg.",
+          "The failure mode is buying the largest format for its per-milligram advantage and leaving most of one lot unused. Bulk efficiency trades flexibility for a single lot, a single COA and a single storage location. For exploratory work the smaller format is often cheaper once unused material is counted."
+        ]
+      },
+      {
+        "heading": "A format comparison worksheet",
+        "bullets": [
+          "SKU, strength per vial and units per box.",
+          "Total milligrams or millilitres per box.",
+          "Box price, price per vial, price per milligram or millilitre.",
+          "Boxes required and the surplus.",
+          "Lots and COAs the order will create.",
+          "Storage space sized to the format."
+        ],
+        "paragraphs": [
+          "Fill the worksheet before the RFQ, not after the quote. It makes the trade-off visible to whoever approves the spend. If two lines cannot be filled in on the same basis, the comparison is not ready."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "actual-content-in-catalog",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "The three fields behind the number",
+        "paragraphs": [
+          "The catalog keeps three related content fields. The displayed value is normalised for reading, so 5.32mg in the source row appears as 5.32 mg; the raw value is retained so a reviewer can see what the quotation said. A third field carries a note when normalisation needed an assumption, as with AU100, where the source read 114G, shown as 114 mg with a flag for COA confirmation.",
+          "The separation is the point. A normalised number is a scanning convenience; the raw string and the note are the evidence. Where a value could not be normalised, the page shows N/A rather than an estimate and attaches the same message: not listed on the source quotation, confirm on the lot COA."
+        ]
+      },
+      {
+        "heading": "Three patterns in the current snapshot",
+        "paragraphs": [
+          "Values in this snapshot fall into three patterns. Some run above label strength: Retatrutide's 5 mg line reports 5.32 mg and its 100 mg line 106.50 mg, while the BPC-157 5 mg line reports 6.03 mg. Some equal the label exactly: NJ100, NJ500 and NJ1000 report 100, 500 and 1,000 mg. And 29 of the 114 offers carry no value.",
+          "The pattern matters more than any single number. A line above label shifts a per-milligram calculation by the same percentage at every strength. A line equal to label gives no reason to adjust. A line with no value gives no basis until the COA arrives, which is a scheduling fact rather than a data-quality complaint."
+        ]
+      },
+      {
+        "heading": "What N/A does not mean",
+        "paragraphs": [
+          "N/A is not zero, not a purity failure and not a hidden shortage. It means the source quotation row carried no content figure, which is common on diluents, vitamin injection lines and blends quoted by total mass. The vitamin D2 line, the bacteriostatic water lines and both glutathione presentations sit here.",
+          "For procurement the consequence is a document dependency: those lines cannot be reconciled from the page, so the COA request moves earlier. It also removes a shortcut. A sibling strength with a reported value is a different fill and a different lot; copying its percentage across is an assumption the receiving record will not support."
+        ]
+      },
+      {
+        "heading": "Reconciling a box against actual content",
+        "paragraphs": [
+          "Once a value exists, convert it to a box figure. Ten vials at 21.30 mg is 213 mg in a 200 mg box. At USD 177 that is USD 0.831 per measured milligram against USD 0.885 per label milligram. The gap is small here but not always: cagrilintide's 5 mg line reports 5.55 mg, an 11 percent difference that moves the same arithmetic by 11 percent.",
+          "Do not mix bases between offers. If one quote is priced against label strength and another against measured content, normalise both and write down which basis you used. A comparison sheet that silently mixes them produces a ranking nobody can defend at review."
+        ]
+      },
+      {
+        "heading": "Receiving against a content record",
+        "paragraphs": [
+          "At receipt, check three things against three sources: the vial label against the page's pack label, the lot number against the COA, and the reported content against the value you planned with. If the page and the COA disagree, the COA governs that lot and the page is an older snapshot. The catalog carries a generation date; a saved page does not update itself.",
+          "Record the basis once in the receiving note: which value was used, which lot it belonged to, and where the document sits. A reviewer reconstructing the purchase six months later should not guess whether the 213 mg figure came from the page, the certificate or a calculation."
+        ]
+      },
+      {
+        "heading": "Questions to put to the supplier",
+        "bullets": [
+          "Which lot does the reported value belong to?",
+          "Is the value per vial or per box?",
+          "Which method produced it, and is it named on the COA?",
+          "Does the value cover the peptide alone, or peptide plus counter-ion and water?",
+          "If the page shows N/A, when will the lot COA be available?"
+        ],
+        "paragraphs": [
+          "Ask these before the purchase order, not after the shipment. A supplier who can answer has a lot record; one who cannot has a price. The difference shows up at the receiving bench, which is the worst place to find it."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "pack-counts-and-vials",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "Ten is the default, not a rule",
+        "paragraphs": [
+          "113 of the 114 offers in this catalog are ten-vial boxes. The exception is vitamin D2, quoted as 1 mL : 5 mg × 6 vials at USD 53. A spreadsheet that multiplies every box by ten is right 99 percent of the time, which is exactly the kind of rule that fails silently: the D2 order arrives with six units and no line item anywhere was wrong.",
+          "The count is part of the pack label, and the pack label is part of the product. Six ampoules and ten vials are different commercial units with different receiving routines, storage footprints and arithmetic. Treat the multiplier as a field to read, not a constant to assume."
+        ]
+      },
+      {
+        "heading": "When the source row omits the count",
+        "paragraphs": [
+          "Five offers have a source specification that names the fill but not the count: 10ml*vials. The catalog infers ten from the format family, sets the vial count to 10 and flags the inference. Those offers are WAC-119, BAC-117, GGH-104, LB-102 and LC553-103, all liquid lines in the 10 mL presentation.",
+          "The flag is a procurement instruction, not a disclaimer. An inferred count has not been confirmed in writing, so confirm it before the purchase order, especially when the quantity is large enough that a factor-of-ten error would matter. The confirmation is one line in the RFQ reply: pack count per box, stated explicitly."
+        ]
+      },
+      {
+        "heading": "Box, carton, vial, ampoule",
+        "paragraphs": [
+          "Four nouns carry the whole receiving plan. A vial or ampoule is one sealed unit. A box is the commercial unit the price refers to. A carton is what the courier delivers, and it may hold several boxes or be a single box. An order quantity is a number of boxes unless the quotation says otherwise.",
+          "The classic error is ordering 24 when 24 vials were needed. At ten vials per box that is 240 vials and ten times the spend. The reverse error — ordering three boxes when three vials were needed — arrives with 30 vials and an approval problem. Put the unit next to the number in every message: 3 boxes (30 vials), not 3."
+        ]
+      },
+      {
+        "heading": "What actually arrives: volume, mass and footprint",
+        "paragraphs": [
+          "A ten-vial box of a 10 mL liquid presentation holds 100 mL before packaging. Six boxes is 600 mL, plus glass and secondary containment, and that mass and volume sit in the freight calculation and in the cold-chain space you have to find. A ten-vial box of lyophilised powder is light but occupies the same shelf width.",
+          "Plan storage from the pack format, not from the compound name. A 1 mL ampoule box needs a different tray from a 10 mL vial box, and its units are counted individually at receipt. If storage is allocated per compound rather than per box, a format change quietly doubles the space required."
+        ]
+      },
+      {
+        "heading": "The receiving count that closes the loop",
+        "paragraphs": [
+          "Count in the order the paperwork is built: cartons against the packing list, boxes against the purchase order, units against the pack label, and fill volume or mass against the label. Record lot numbers per box rather than per shipment, because a carton can contain more than one lot and the COA follows the lot.",
+          "Photograph any carton that is crushed, opened, re-taped or missing a label before it is unpacked, and quarantine the contents instead of distributing them. If the count differs, stop distribution and contact the supplier the same day; a shortage reported three weeks later is a dispute, while one reported on arrival is a correction."
+        ]
+      },
+      {
+        "heading": "A box-to-vial worksheet",
+        "bullets": [
+          "SKU and pack label exactly as quoted.",
+          "Units per box, and whether that count was stated or inferred.",
+          "Boxes ordered and expected units.",
+          "Expected volume or mass per box.",
+          "Lots expected and COAs required.",
+          "Storage location sized to the format."
+        ],
+        "paragraphs": [
+          "Keep the worksheet with the receiving record. It turns a quotation into a physical expectation, which is the only way to tell a short shipment from a pack-count misunderstanding."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "duplicate-quotation-lines",
+    "readTime": "5 min read",
+    "sections": [
+      {
+        "heading": "A worked duplicate: two Matrixyl rows",
+        "paragraphs": [
+          "The catalog's clearest duplicate is the Matrixyl 10 mg line. Row 62 is MJ-MX10-062 at USD 52.50 with 11.26 mg reported content. Row 92 is MJ-MX10-092-2 at USD 97.50 with no reported content. Both carry the same pack label, both are ten-vial boxes, and the second is marked as a duplicate quotation.",
+          "The source strings differ slightly — 10mg*10vials against 10 mg/10vials — which is how the duplicate survived normalisation in the first place. The later row is 85 percent dearer and carries less documentation, so neither row order nor price alone identifies the offer you want."
+        ]
+      },
+      {
+        "heading": "How a duplicate shows up in the record",
+        "paragraphs": [
+          "A flagged duplicate appears in three places: the SKU gains a -2 suffix, a duplicate flag is set on the offer, and the product note states that two lines exist at different prices. The source row keeps its own number, so row 92 retains its identity even though row 62 already describes the same pack.",
+          "Near duplicates are not always flagged. A row written with a slash instead of an asterisk, a singular 10vial in the source string, or a re-spaced strength can all describe the same pack without tripping the flag. Normalisation catches most of these, but the raw string is still visible and still worth reading when two lines look close."
+        ]
+      },
+      {
+        "heading": "Look-alikes that are not duplicates",
+        "paragraphs": [
+          "Similarity is not sameness. WAC is bacteriostatic water and BAC is benzyl alcohol; both are 3 mL × 10 vials at USD 9, and both are 10 mL × 10 vials at USD 13.50. A deduplication rule built on matching specification and price would merge two different materials. The glutathione pair is the opposite case: ATUOMOLAN 0.6 g × 10 and FUAN 1.5 g × 10 share an ingredient but not a pack or a price.",
+          "LC, LC216, LC526 and LC553 share a prefix and nothing else. RT and TR differ by one letter and describe two compounds across seventeen formats. The safe test is identity plus pack plus documentation, not a string match. Two rows that pass that test are candidates for merging; two rows that merely match on price are not."
+        ]
+      },
+      {
+        "heading": "Which row is current",
+        "paragraphs": [
+          "Row numbers record where a line sat in the source quotation; they are not timestamps and do not establish recency. The catalog as a whole carries a generation date, but individual offers do not. No page can therefore tell you that row 92 superseded row 62, or the reverse.",
+          "The only reliable answer comes from the supplier: ask for the current quotation by SKU and compare the reply with both candidates. If the reply matches one row's price and pack, you have your answer. If it matches neither, both rows are historical and the reply becomes the new record."
+        ]
+      },
+      {
+        "heading": "Merging two lines on a purchase order",
+        "paragraphs": [
+          "Do not collapse two SKUs into one purchase order line to tidy the paperwork. The supplier may ship against one lot, the invoice may reference one code, and the receiving team will have one count where the quotation had two. When the price later needs reconciling, the merged line cannot be traced back to either quotation row.",
+          "If the supplier confirms in writing that two rows are one offer, record that confirmation against both SKUs, keep the retired SKU in the supplier file, and treat the confirmed price as current. If no confirmation arrives, order one line and leave the other. An unused duplicate is a tidiness problem; a merged duplicate is an audit problem."
+        ]
+      },
+      {
+        "heading": "A duplicate triage checklist",
+        "bullets": [
+          "Compare SKU, source row, code, pack label and reported content, in that order.",
+          "Check the -2 suffix and the duplicate flag before assuming two lines are separate products.",
+          "Read the raw specification string when two rows look identical.",
+          "Confirm the material name before merging anything that matches on specification and price.",
+          "Ask which row is current before choosing the cheaper one.",
+          "Keep both SKUs in the file if only one is ordered."
+        ],
+        "paragraphs": [
+          "The checklist should take two minutes and produce one line for the purchase order. Anything faster is guessing at commercial terms."
+        ]
+      }
+    ]
+  }
+]
