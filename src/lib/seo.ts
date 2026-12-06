@@ -13,6 +13,9 @@ export const organizationSchema = {
   name: site.name,
   legalName: site.legalName,
   url: `${site.url}/`,
+  sameAs: [
+    'https://peptidealliance.io/guangdong-china/guangdong-mingji-biotechnology-co-ltd-rpmz4',
+  ],
   logo: {
     '@type': 'ImageObject',
     url: absoluteUrl('/images/mingji-logo.png'),

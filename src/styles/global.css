@@ -2448,6 +2448,29 @@ p a:not(.btn) {
   line-height: 1.65;
 }
 
+.footer-partner {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.footer-partner__badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  opacity: 0.9;
+  transition: opacity var(--transition);
+}
+
+.footer-partner__badge:hover {
+  opacity: 1;
+}
+
+.footer-partner__badge img {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
 .footer-bottom {
   display: flex;
   align-items: center;
