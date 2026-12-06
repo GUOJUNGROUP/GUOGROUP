@@ -274,6 +274,15 @@ ${catalog.categories
 
 ${faqText}
 
+## Lab Monographs
+
+${monographs
+  .map(
+    (post) =>
+      `- [${post.title}](${base}/labmonographs/${post.slug}/) — ${post.category}; ${post.readTime}. ${post.excerpt}`,
+  )
+  .join('\n')}
+
 ## Commercial policies and boundaries
 
 - Research-use policy: ${base}/research-use-policy/
