@@ -5013,8 +5013,9 @@ p a:not(.btn) {
 .about-compliance__rows span {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 6.5px;
+  font-size: inherit;
   letter-spacing: 0.06em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
