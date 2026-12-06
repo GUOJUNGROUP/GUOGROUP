@@ -20,6 +20,13 @@
 /privacy /privacy/ 301
 /terms /terms/ 301
 
+# Lab Monographs uses the compact /labmonographs/ path. Keep the old section
+# and its article URLs reachable for existing links and search results.
+/labmonographs /labmonographs/ 301
+/lab-monographs /labmonographs/ 301
+/lab-monographs/ /labmonographs/ 301
+/lab-monographs/* /labmonographs/:splat 301
+
 /peptides/ /products/ 301
 /peptides/* /products/:splat 301
 /shop/ /products/ 301

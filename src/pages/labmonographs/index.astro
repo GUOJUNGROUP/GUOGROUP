@@ -9,13 +9,13 @@ import { breadcrumbSchema, webpageSchema } from '../../lib/seo';
 
 const title = 'Lab Monographs — MJ Bio Lab';
 const description =
-  'Thirty working notes from MJ Bio Lab on catalog literacy, RFQ practice, analytical records, laboratory supplies, and US research-material logistics.';
+  'A practical encyclopedia for the MJ Bio Lab catalog: 30 working notes on catalog codes, RFQs, analytical records, lab supplies, and US research-material logistics.';
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: 'Lab Monographs' },
 ];
 const schemas = [
-  webpageSchema(title, description, '/lab-monographs/'),
+  webpageSchema(title, description, '/labmonographs/'),
   breadcrumbSchema(crumbs),
 ];
 
@@ -29,12 +29,12 @@ const formatDate = (value: string) =>
 const categories = [...new Set(monographs.map((post) => post.category))];
 ---
 
-<BaseLayout title={title} description={description} path="/lab-monographs/" schemas={schemas}>
+<BaseLayout title={title} description={description} path="/labmonographs/" schemas={schemas}>
   <PageHero
     eyebrow="Editorial library"
     title="Lab Monographs"
     accent="for the bench."
-    intro={`${monographs.length} short working notes for laboratory and procurement teams. The focus is the catalog, the quote, the lot record and the receiving desk — not compound monographs, dosing, or clinical guidance.`}
+    intro={`${monographs.length} working notes for laboratory and procurement teams. Together they form a practical encyclopedia for this catalog: the code, the quote, the lot record and the receiving desk. No dosing or clinical guidance.`}
     crumbs={crumbs}
   >
     <div class="quality-page-hero__seal">
@@ -48,17 +48,18 @@ const categories = [...new Set(monographs.map((post) => post.category))];
       <div class="section-heading">
         <div class="section-heading__main">
           <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Library index</p>
-          <h2>Working notes, <em>not an encyclopedia.</em></h2>
+          <h2>Not just working notes — <em>this site's encyclopedia.</em></h2>
           <p class="section-heading__intro">
-            Each note is deliberately narrow: one catalog field, one RFQ decision, one document or one
-            handling question. Use them as a checklist, then verify the current lot and written quotation.
+            Each entry starts with one catalog field, one RFQ decision, one document or one handling question.
+            Together they form this site's encyclopedia of the catalog; use them as a checklist, then verify the
+            current lot and written quotation.
           </p>
         </div>
       </div>
 
       <div class="monograph-grid">
         {monographs.map((post) => (
-          <a class="monograph-card" href={`/lab-monographs/${post.slug}/`}>
+          <a class="monograph-card" href={`/labmonographs/${post.slug}/`}>
             <div class="monograph-card__top">
               <span>{post.category}</span>
               <span>{post.readTime}</span>

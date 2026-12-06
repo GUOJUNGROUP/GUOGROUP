@@ -46,7 +46,7 @@ const staticPaths = [
   '/faq/',
   '/compare/',
   '/about/',
-  '/lab-monographs/',
+  '/labmonographs/',
   '/contact/',
   '/shipping/',
   '/research-use-policy/',
@@ -69,7 +69,7 @@ const urls = [
     lastmod: today,
   })),
   ...monographs.map((post) => ({
-    loc: `${base}/lab-monographs/${post.slug}/`,
+    loc: `${base}/labmonographs/${post.slug}/`,
     lastmod: post.date,
   })),
 ];
@@ -151,7 +151,7 @@ ${categoryLines}
 
 - Request a quotation: ${base}/bulk-b2b/
 - Review quality and COA process: ${base}/coa-and-qc/
-- Lab Monographs editorial library: ${base}/lab-monographs/
+- Lab Monographs editorial library: ${base}/labmonographs/
 - Full product data: ${base}/data/products.json
 - Complete AI reference (all 114 offers): ${base}/llms-full.txt
 - Email: ${catalog.site.email}
@@ -159,7 +159,7 @@ ${categoryLines}
 
 ## Lab Monographs
 
-${monographs.map((post) => `- [${post.title}](${base}/lab-monographs/${post.slug}/) — ${post.excerpt}`).join('\n')}
+${monographs.map((post) => `- [${post.title}](${base}/labmonographs/${post.slug}/) — ${post.excerpt}`).join('\n')}
 
 ## Policies
 

@@ -37,23 +37,23 @@ const title = `${post.title} — Lab Monographs`;
 const description = post.excerpt;
 const crumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Lab Monographs', href: '/lab-monographs/' },
+  { name: 'Lab Monographs', href: '/labmonographs/' },
   { name: post.title },
 ];
 const schemas = [
-  webpageSchema(title, description, `/lab-monographs/${post.slug}/`),
+  webpageSchema(title, description, `/labmonographs/${post.slug}/`),
   breadcrumbSchema(crumbs),
   articleSchema({
     title: post.title,
     description,
-    path: `/lab-monographs/${post.slug}/`,
+    path: `/labmonographs/${post.slug}/`,
     datePublished: post.date,
     dateModified: post.date,
   }),
 ];
 ---
 
-<BaseLayout title={title} description={description} path={`/lab-monographs/${post.slug}/`} schemas={schemas}>
+<BaseLayout title={title} description={description} path={`/labmonographs/${post.slug}/`} schemas={schemas}>
   <PageHero
     eyebrow={post.category}
     title={post.title}
@@ -105,13 +105,13 @@ const schemas = [
           <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Related notes</p>
           <div class="monograph-aside__list">
             {relatedPosts.map((item) => (
-              <a class="monograph-aside__item" href={`/lab-monographs/${item.slug}/`}>
+              <a class="monograph-aside__item" href={`/labmonographs/${item.slug}/`}>
                 <span>{item.category}</span>
                 <strong>{item.title}</strong>
               </a>
             ))}
           </div>
-          <a class="text-link" href="/lab-monographs/">Back to the library <span class="text-link__arrow" aria-hidden="true">→</span></a>
+          <a class="text-link" href="/labmonographs/">Back to the library <span class="text-link__arrow" aria-hidden="true">→</span></a>
         </aside>
       </div>
     </div>
