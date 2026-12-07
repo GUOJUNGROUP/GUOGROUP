@@ -3,12 +3,14 @@
 # dashboard. Cloudflare runs `pnpm build` and then `wrangler deploy`.
 #
 # This is an assets-only Worker: there is no Worker script and no `main` entry.
-# Wrangler uploads ./dist and serves it at the Worker's workers.dev / custom
-# domain routes. Pages-style `_headers` and `_redirects` are supported.
+# Wrangler uploads ./dist and serves it at the custom domain routes. The
+# workers.dev and preview URLs are deliberately disabled so the production
+# site has one public hostname only.
 
 name = "guogroup"
 compatibility_date = "2026-11-01"
-workers_dev = true
+workers_dev = false
+preview_urls = false
 
 # Small host-level redirect worker. All normal traffic is delegated to the
 # static assets binding below, so _headers and _redirects still apply.
