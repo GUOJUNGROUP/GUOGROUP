@@ -10,7 +10,6 @@ export const site = {
   whatsappDisplay: 'WhatsApp +852 6196 6635',
   location: 'Guangzhou, Guangdong, China',
   hours: 'Mon–Sat · 09:00–18:00 China Standard Time',
-  priceBasis: 1.5,
   priceUnit: 'Box',
   currency: 'USD',
   purity: 99,
@@ -56,7 +55,7 @@ export const complianceLong =
   'All products supplied by Guangdong Mingji Biotechnology Co., Ltd. are intended exclusively for laboratory research and development by qualified personnel and institutions. They are not drugs, dietary supplements, cosmetics, or medical devices, and are not for human or veterinary use, ingestion, injection, diagnosis, treatment, cure, or prevention of any disease. No dosing, administration, or clinical guidance is provided. Statements on this website have not been evaluated by the U.S. Food and Drug Administration. Buyers are responsible for verifying that their intended research use is lawful in their jurisdiction and for complying with all applicable import, safety, and institutional requirements.';
 
 export const priceNote =
-  'USD list price per box on the published 1.5× catalog basis. Each box contains the stated number of vials. Volume pricing, freight, duties, and payment terms are confirmed on a written quotation.';
+  'USD list price per box on the published catalog basis. Each box contains the stated number of vials. Volume pricing, freight, duties, and payment terms are confirmed on a written quotation.';
 
 export const qualityPoints = [
   {

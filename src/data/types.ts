@@ -69,7 +69,6 @@ export interface SiteInfo {
   phone: string;
   phoneE164: string;
   whatsapp: string;
-  priceBasis: number;
   currency: string;
   priceUnit: string;
   purity: number;
@@ -84,7 +83,6 @@ export interface Catalog {
     offers: number;
     categories: number;
     purity: number;
-    priceBasis: number;
     currency: string;
     minPrice: number;
     maxPrice: number;

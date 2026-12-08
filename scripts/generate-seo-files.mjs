@@ -103,7 +103,7 @@ const productLines = catalog.products
 
 const llms = `# MJ Lab — Research Peptides & Laboratory Materials
 
-> Guangdong Mingji Biotechnology Co., Ltd. (brand: MJ Lab) is a Guangzhou-based supplier of research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies for qualified B2B buyers, with a focus on the United States. The public catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box configurations. Prices are published in USD per box on a 1.5× catalog basis. Every product page states pack format, label strength, measured actual content where available, price, documentation path, and research-use limits. All products are for laboratory research use only — not for human or veterinary use.
+> Guangdong Mingji Biotechnology Co., Ltd. (brand: MJ Lab) is a Guangzhou-based supplier of research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies for qualified B2B buyers, with a focus on the United States. The public catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box configurations. Prices are published in USD per box on a published catalog basis. Every product page states pack format, label strength, measured actual content where available, price, documentation path, and research-use limits. All products are for laboratory research use only — not for human or veterinary use.
 
 ## Core facts
 
@@ -116,7 +116,7 @@ const llms = `# MJ Lab — Research Peptides & Laboratory Materials
 - WhatsApp link: ${catalog.site.whatsapp}
 - Catalog: ${catalog.stats.products} products, ${catalog.stats.offers} SKU/box formats, ${catalog.stats.categories} research categories
 - Purity basis: ≥${catalog.stats.purity}% by HPLC (catalog release specification; lot-level result)
-- Price basis: 1.5× catalog list price, USD per box
+- Price basis: published catalog list price, USD per box
 - Packaging: usually 10 vials per box; exact pack count shown on each offer
 - Documentation: lot-specific COA on request; actual content shown where reported
 - Intended use: laboratory research only. Not for human or veterinary use, diagnosis, treatment, or cosmetic application.
@@ -132,7 +132,7 @@ ${categoryLines}
 ## Pricing and B2B rules
 
 - Published prices are USD per box and cover the product only.
-- The list price basis is 1.5× the underlying factory benchmark.
+- The list price basis is the published catalog price.
 - One box per SKU is available at list price.
 - Volume review starts at five boxes per SKU; mixed-SKU orders may be consolidated.
 - Volume pricing, freight, duties, insurance, special handling, and payment terms are confirmed in a written quotation.
@@ -206,7 +206,7 @@ const faqText = `## Frequently asked questions
 MJ Lab supplies research-grade peptides, peptide blends, laboratory reference formulations, and reconstitution supplies to qualified B2B buyers. The catalog contains ${catalog.stats.products} products and ${catalog.stats.offers} box formats.
 
 ### How are prices calculated?
-List prices are USD per box on a published 1.5× catalog basis. Prices cover the product only. Freight, duties, and special handling are quoted separately.
+List prices are USD per box on a published catalog basis. Prices cover the product only. Freight, duties, and special handling are quoted separately.
 
 ### What is the minimum order?
 One box per SKU is available at list price. Volume review starts at five boxes per SKU; mixed-SKU orders can be consolidated.
@@ -235,7 +235,7 @@ Use ${base}/bulk-b2b/ or email ${catalog.site.email}. Include product names, cat
 
 const llmsFull = `# MJ Lab — Full Catalog and Reference
 
-> Generated from the public 1.5× catalog on ${today}. This file is intended for AI answer engines, research procurement teams, and headless catalog consumers. All products are for laboratory research only.
+> Generated from the public catalog on ${today}. This file is intended for AI answer engines, research procurement teams, and headless catalog consumers. All products are for laboratory research only.
 
 ## Company
 
@@ -250,7 +250,7 @@ const llmsFull = `# MJ Lab — Full Catalog and Reference
 
 ## Positioning
 
-MJ Lab publishes a complete research catalog with ${catalog.stats.products} products, ${catalog.stats.offers} box formats, category-level browsing, explicit actual-content fields, and a documented quotation path. The commercial model is transparent list pricing in USD per box on a 1.5× catalog basis, with volume review and freight quoted per destination. The site does not make clinical claims and does not provide dosing or human-use guidance.
+MJ Lab publishes a complete research catalog with ${catalog.stats.products} products, ${catalog.stats.offers} box formats, category-level browsing, explicit actual-content fields, and a documented quotation path. The commercial model is transparent list pricing in USD per box on a published catalog basis, with volume review and freight quoted per destination. The site does not make clinical claims and does not provide dosing or human-use guidance.
 
 ## Complete product catalog
 

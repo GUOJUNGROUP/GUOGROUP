@@ -112,7 +112,7 @@ const schemas = [
               </div>
             </div>
             <div class="hero-dossier__price">
-              <span>List price · 1.5× USD/box</span>
+              <span>List price · USD/box</span>
               <strong>{formatPrice(heroOffer.price)}<small> / box</small></strong>
             </div>
           </div>
@@ -134,7 +134,7 @@ const schemas = [
         </div>
         <div class="trust-item">
           <span class="trust-item__icon"><Icon name="card" size={16} /></span>
-          <div><strong>Published USD/box</strong><span>Transparent 1.5× list basis</span></div>
+          <div><strong>Published USD/box</strong><span>Published catalog pricing</span></div>
         </div>
         <div class="trust-item">
           <span class="trust-item__icon"><Icon name="globe" size={16} /></span>
@@ -218,7 +218,7 @@ const schemas = [
         {featuredProducts.map((product) => <ProductCard product={product} />)}
       </div>
       <div class="catalog-note">
-        <strong>Catalog transparency note.</strong> Prices are USD per box on the published 1.5× basis and cover the
+        <strong>Catalog transparency note.</strong> Prices are USD per box on the published catalog basis and cover the
         product only. Pack counts, actual content and duplicate quotation lines are shown exactly as catalogued.
         Freight, duties, and volume terms are confirmed in a written quotation.
       </div>

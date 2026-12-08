@@ -85,7 +85,7 @@ const faqs = [
   },
   {
     q: `How is ${product.name} priced?`,
-    a: `List prices range from ${formatPrice(product.priceFrom)} to ${formatPrice(product.priceTo)} USD per box on the published 1.5× catalog basis. The price covers the product only; freight, duties, and special handling are quoted separately. Volume pricing is available by RFQ.`,
+    a: `List prices range from ${formatPrice(product.priceFrom)} to ${formatPrice(product.priceTo)} USD per box on the published catalog basis. The price covers the product only; freight, duties, and special handling are quoted separately. Volume pricing is available by RFQ.`,
   },
   {
     q: `Can I review a COA for ${product.name} before ordering?`,
@@ -192,8 +192,7 @@ const schemas = [
 
           <h3>All box formats, actual content and prices</h3>
           <p>
-            Label strength and measured actual content are shown separately. Prices are USD per box on the 1.5×
-            list basis. {priceNote}
+            Label strength and measured actual content are shown separately. {priceNote}
           </p>
           <SpecTable product={product} />
 

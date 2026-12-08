@@ -197,7 +197,7 @@
       {
         "heading": "How the published number is produced",
         "paragraphs": [
-          "Published list prices are set at 1.5× the underlying factory benchmark and shown in USD per box. The catalog snapshot carries a generation date and covers 63 products across 114 box configurations, with a displayed range of $9 to $675 per box. The multiple is a pricing convention that puts every line on one screening basis; it is not a disclosure of cost.",
+          "Published list prices are set at the published catalog price and shown in USD per box. The catalog snapshot carries a generation date and covers 63 products across 114 box configurations, with a displayed range of $9 to $675 per box. The multiple is a pricing convention that puts every line on one screening basis; it is not a disclosure of cost.",
           "Because the number is generated, it can change when a new snapshot is produced. Nothing on a product page is a live stock feed, and the page itself does not reserve a lot or a price."
         ]
       },

@@ -121,8 +121,8 @@
       {
         "heading": "Where the price basis has to appear",
         "paragraphs": [
-          "Published figures are USD per box on the 1.5× catalog basis and cover the product only. A line-item quotation should restate that basis rather than leave it to the website. Without it, the buyer cannot tell whether the number is a product price, a delivered price, or a product price with freight folded in at an unknown rate.",
-          "Ask for the basis in one sentence if it is missing: USD per box, product only, 1.5× list, freight and duty excluded. A supplier who cannot answer that sentence has not quoted.",
+          "Published figures are USD per box on the published catalog basis and cover the product only. A line-item quotation should restate that basis rather than leave it to the website. Without it, the buyer cannot tell whether the number is a product price, a delivered price, or a product price with freight folded in at an unknown rate.",
+          "Ask for the basis in one sentence if it is missing: USD per box, product only, published list, freight and duty excluded. A supplier who cannot answer that sentence has not quoted.",
           "Quantity breaks have a basis too. In this catalog volume review starts at five boxes per SKU, so a break written on one line cannot be inferred from the shipment total, and a quotation that applies a single blended discount across lines has hidden which line earned it.",
           "Currency needs the same care. All catalog prices are in USD, so a quote in another currency is a converted offer and needs its rate and date. Bank charges and conversion costs sit outside the line total and belong in the delivered comparison."
         ]

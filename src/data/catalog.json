@@ -9,7 +9,6 @@
     "phone": "+852 6196 6635",
     "phoneE164": "+85261966635",
     "whatsapp": "https://wa.me/85261966635",
-    "priceBasis": 1.5,
     "currency": "USD",
     "priceUnit": "Box",
     "purity": 99
@@ -19,7 +18,6 @@
     "offers": 114,
     "categories": 9,
     "purity": 99,
-    "priceBasis": 1.5,
     "currency": "USD",
     "minPrice": 9,
     "maxPrice": 675

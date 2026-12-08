@@ -53,8 +53,8 @@ export const faqGroups: Array<{ title: string; intro: string; items: FaqItem[] }
       'Transparent list pricing, written quotations, and no card details over email.',
     items: [
       {
-        q: 'What is the 1.5× catalog basis?',
-        a: 'Published list prices are set at 1.5× the underlying factory benchmark and shown in USD per box. This gives buyers a consistent reference price across the catalog rather than opaque, enquiry-only pricing. Volume quotations may be better than list for qualifying orders.',
+        q: 'How are published prices set?',
+        a: 'Published list prices are shown in USD per box and give buyers a consistent reference across the catalog rather than opaque, enquiry-only pricing. They cover the product only; freight, duties, and special handling are quoted separately. Volume quotations may be better than list for qualifying orders.',
       },
       {
         q: 'What is the minimum order quantity?',
