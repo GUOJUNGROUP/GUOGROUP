@@ -2449,6 +2449,10 @@ p a:not(.btn) {
 }
 
 .footer-partner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
   padding-block: 24px;
   border-bottom: 1px solid var(--line-light);
 }
@@ -2469,6 +2473,10 @@ p a:not(.btn) {
   display: block;
   width: 220px;
   height: auto;
+}
+
+.footer-partner__badge--pepassure img {
+  width: 230px;
 }
 
 .footer-bottom {
