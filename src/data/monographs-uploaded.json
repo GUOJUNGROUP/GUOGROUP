@@ -1,1 +1,130 @@
-[]
+[
+  {
+    "slug": "peptide-characterization-for-research-laboratories",
+    "title": "Peptide Characterization for Research Laboratories",
+    "category": "Reference materials",
+    "date": "2026-12-11",
+    "readTime": "8 min read",
+    "excerpt": "Synthetic peptides are catalogued by sequence, purity and fill 鈥?not by intended use. This monograph covers what a receiving laboratory should verify, how to read a peptide COA, and where label strength, actual content and residual moisture diverge.",
+    "intro": "A research peptide is a short chain of amino acids produced by solid-phase synthesis, lyophilized into a vial, and sold with a certificate of analysis. The certificate is the only authoritative description of what is in the vial. Everything else 鈥?the catalogue name, the label strength, the published sequence 鈥?is a convenience for ordering. This monograph sets out what a laboratory should check when a peptide arrives, how to read the certificate without over-reading it, and where the numbers on the label and the numbers on the COA predictably fail to agree.",
+    "sections": [
+      {
+        "heading": "What defines a research peptide",
+        "paragraphs": [
+          "A peptide is defined by four pieces of information that travel with the vial:",
+          "When any one of these is missing, the material is under-specified for research use. A catalogue entry that lists only a name and a price is an order identifier, not a specification.",
+          "The sequence is the primary identity. A single amino acid substitution changes the molecule entirely. The molecular weight is a checksum: if the observed mass from mass spectrometry does not agree with the calculated mass within instrument tolerance, the identity is in doubt. Purity is a statement about how much of the material is the target peptide versus related impurities, and it is method-dependent. Net content is a statement about how much material is in the vial, and it is separate from purity."
+        ],
+        "bullets": [
+          "Amino acid sequence, written N-to-C or with protected termini.",
+          "Molecular formula and calculated molecular weight.",
+          "Purity figure from HPLC or UPLC, reported as a percentage.",
+          "Net content or fill weight, reported in milligrams."
+        ]
+      },
+      {
+        "heading": "Solid-phase synthesis and what it leaves behind",
+        "paragraphs": [
+          "Most research peptides are assembled on a resin, one residue at a time, with protecting groups that are removed at the end. The crude product is cleaved, precipitated, and then purified 鈥?usually by reverse-phase HPLC 鈥?and finally lyophilized.",
+          "That process leaves residues:",
+          "A purification run removes most of the first three and reduces the fourth. The counter-ion and water remain and are the principal reason the label strength and the actual content do not match. This is expected chemistry, not a defect."
+        ],
+        "bullets": [
+          "Truncated sequences where coupling did not go to completion.",
+          "Deletion sequences where a residue was skipped.",
+          "Diastereomers where racemization occurred at a coupling step.",
+          "Protecting-group fragments if deprotection was incomplete.",
+          "Counter-ions, typically acetate or trifluoroacetate (TFA), and residual water."
+        ]
+      },
+      {
+        "heading": "Reading a peptide certificate of analysis",
+        "paragraphs": [
+          "A peptide COA should report at minimum:",
+          "If the COA reports only purity and not water content or net content, the laboratory cannot calculate how much peptide it actually has. A 5 mg vial at 99 percent purity with 8 percent water and a trifluoroacetate counter-ion does not contain 4.95 mg of free peptide. It contains less, and the difference is not negligible for mass-based dosing in cell culture or receptor-binding assays.",
+          "The purity figure is the area percent of the target peak in the chromatogram, not a weight percent. A 99 percent HPLC purity means the main peak accounts for 99 percent of the detected signal at the monitoring wavelength. It does not mean the vial contains 99 percent peptide by mass. The distinction matters when a protocol calls for a specific molar concentration."
+        ],
+        "bullets": [
+          "Peptide name and sequence.",
+          "Lot number and catalogue or SKU reference.",
+          "Appearance (e.g., white to off-white lyophilized powder).",
+          "Purity by HPLC or UPLC, with the method called out.",
+          "Molecular weight by mass spectrometry, observed versus calculated.",
+          "Water content by Karl Fischer or thermogravimetry.",
+          "Net content or fill weight.",
+          "Storage recommendation."
+        ]
+      },
+      {
+        "heading": "Label strength, actual content and net weight",
+        "paragraphs": [
+          "Three numbers describe how much material is in a vial, and they are routinely confused:",
+          "For a vial labelled 5 mg, an actual content of 5.2 mg and a net peptide content of 4.1 mg are all plausible. The 5.2 mg figure includes water and counter-ion. The 4.1 mg figure is the peptide. If a protocol requires 1 mg of peptide per millilitre, the laboratory weighs out material based on net peptide content, not on label strength or actual content.",
+          "When the catalogue lists an actual content that differs from the label strength, the difference should be recorded in the receiving log, not silently normalised. A 50 mg label against a 56 mg actual content is a 12 percent gap. It can reflect moisture, counter-ion mass, residual solvent or the analytical method. The catalogue does not resolve which."
+        ],
+        "bullets": [
+          "Label strength is the nominal fill, the number printed on the label. It is the basis for ordering and stock description.",
+          "Actual content is the mass determined by the supplier, typically by difference weighing of the filled vial. It may be reported on the COA or in a separate fill record.",
+          "Net peptide content is the mass of the peptide itself after subtracting water, counter-ion and residual solvent. It is the smallest of the three and the one a mass-based calculation actually needs."
+        ]
+      },
+      {
+        "heading": "Counter-ions and why they matter",
+        "paragraphs": [
+          "Most synthetic peptides are supplied as acetate or TFA salts. The counter-ion contributes mass. A peptide with a calculated free-acid molecular weight of 1200 Da might have a TFA salt molecular weight closer to 1350 Da, depending on the number of basic residues.",
+          "This means:",
+          "If the counter-ion is not specified, assume TFA for a standard synthetic peptide and verify before use in a sensitive assay."
+        ],
+        "bullets": [
+          "The molecular weight on the COA may be the salt form, not the free peptide. Note which is reported.",
+          "A molar concentration calculated from the free-peptide molecular weight and the salt-form mass will be low.",
+          "TFA is cytotoxic at low concentrations and can interfere with cell-based assays. For cell culture work, request the acetate salt or a TFA-reduced grade and state the requirement in the RFQ."
+        ]
+      },
+      {
+        "heading": "Reconstitution and handling",
+        "paragraphs": [
+          "A lyophilized peptide should be reconstituted according to the supplier recommendation or the protocol, whichever is more conservative. General guidance:",
+          "A peptide in solution is less stable than the lyophilized powder. The half-life at room temperature depends on sequence, pH and susceptibility to oxidation. A working aliquot in a refrigerator is not the same as a stock vial in a freezer, and the receiving record should distinguish them."
+        ],
+        "bullets": [
+          "Allow the vial to reach room temperature before opening to prevent condensation.",
+          "Reconstitute in the specified solvent. Many peptides dissolve in sterile water or buffer; hydrophobic peptides may require acetonitrile or DMSO for initial dissolution.",
+          "Avoid repeated freeze-thaw. Aliquot after reconstitution.",
+          "Record the solvent, concentration and date on the aliquot label."
+        ]
+      },
+      {
+        "heading": "Storage and stability",
+        "paragraphs": [
+          "Most lyophilized peptides are stable for months to years at -20 degrees Celsius or below, protected from moisture and light. Once reconstituted, the stability drops sharply:",
+          "These are practical ranges, not guarantees. A peptide with a methionine or cysteine residue is susceptible to oxidation and will degrade faster than the range suggests. A peptide with an asparagine-glycine sequence is susceptible to deamidation. State the susceptibility in the handling record if it affects the experiment."
+        ],
+        "bullets": [
+          "Stock solutions in water at -20 degrees Celsius: weeks to months, sequence-dependent.",
+          "Working dilutions at 4 degrees Celsius: hours to days.",
+          "Working dilutions at room temperature: hours."
+        ]
+      },
+      {
+        "heading": "Identity confirmation in the receiving laboratory",
+        "paragraphs": [
+          "A receiving laboratory with access to mass spectrometry can confirm identity by observed molecular weight. The check is quick and catches the most common error: a vial labelled with the wrong peptide.",
+          "A purity check by analytical HPLC is more involved and is usually not repeated on receipt unless the lot is being used for a critical measurement. If the laboratory does its own purity check, use the same method as the supplier where possible, or note the difference.",
+          "Identity and purity checks belong in the receiving record with the date, the analyst and the result. A vial that passes receives a lot-specific entry; a vial that fails is quarantined."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "What the catalogue entry is and is not",
+        "paragraphs": [
+          "The catalogue entry for a peptide is an ordering record. It carries the name, the SKU, the label strength and the price. It may carry the sequence and the purity grade. It does not replace the COA.",
+          "When the catalogue lists a purity of 99 percent, that is a release specification, not a lot result. When the catalogue lists a molecular weight, that is the calculated value for the free peptide unless stated otherwise. When the catalogue lists an actual content that differs from the label strength, the difference is a flag to check the COA, not a correction to apply silently.",
+          "A laboratory that orders peptides for research should treat the catalogue entry as a pointer to the COA, and the COA as the authoritative description of the lot. The lab record combines both: the catalogue entry for what was ordered, the COA for what was received, and the receiving check for what was verified."
+        ],
+        "bullets": []
+      }
+    ],
+    "takeaway": "Order by catalogue entry, receive by certificate of analysis, and verify by mass spectrometry where the assay depends on it. The label strength is for ordering, the actual content is for the stock record, and the net peptide content is for mass-based calculations. Keep all three in the receiving log, and keep the counter-ion in mind when the assay is cell-based."
+  }
+]
