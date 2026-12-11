@@ -17,6 +17,8 @@ const root = resolve(__dirname, '..');
 const dist = resolve(root, 'dist');
 const catalog = JSON.parse(readFileSync(resolve(root, 'src/data/catalog.json'), 'utf8'));
 const monographs = JSON.parse(readFileSync(resolve(root, 'src/data/monographs.json'), 'utf8'));
+const uploadedMonographs = JSON.parse(readFileSync(resolve(root, 'src/data/monographs-uploaded.json'), 'utf8'));
+const allMonographs = [...monographs, ...uploadedMonographs];
 const comparisonSource = readFileSync(resolve(root, 'src/data/comparisons.ts'), 'utf8');
 const comparisonSlugs = [...comparisonSource.matchAll(/slug:\s*'([^']+)'/g)].map((match) => match[1]);
 
@@ -68,7 +70,7 @@ const urls = [
     loc: `${base}/compare/${slug}/`,
     lastmod: today,
   })),
-  ...monographs.map((post) => ({
+  ...allMonographs.map((post) => ({
     loc: `${base}/labmonographs/${post.slug}/`,
     lastmod: post.date,
   })),
@@ -159,7 +161,7 @@ ${categoryLines}
 
 ## Lab Monographs
 
-${monographs.map((post) => `- [${post.title}](${base}/labmonographs/${post.slug}/) — ${post.excerpt}`).join('\n')}
+${allMonographs.map((post) => `- [${post.title}](${base}/labmonographs/${post.slug}/) — ${post.excerpt}`).join('\n')}
 
 ## Policies
 
@@ -276,7 +278,7 @@ ${faqText}
 
 ## Lab Monographs
 
-${monographs
+${allMonographs
   .map(
     (post) =>
       `- [${post.title}](${base}/labmonographs/${post.slug}/) — ${post.category}; ${post.readTime}. ${post.excerpt}`,

@@ -1,9 +1,19 @@
 /**
- * Host-level canonical redirect for the www subdomain.
+ * MJ Lab site Worker.
  *
- * The Worker is otherwise an assets-only site. `ASSETS.fetch` preserves the
- * static asset routing, custom 404 page, `_headers` and `_redirects` behavior.
+ * 1. Canonicalises HTTP and www traffic to https://mjbiolab.com.
+ * 2. Serves the private, unlinked article uploader at ADMIN_PATH.
+ * 3. Delegates every other request to the static ASSETS binding.
+ *
+ * The uploader has no public navigation entry and is deliberately excluded
+ * from the sitemap and llms files. It is protected by HTTP Basic Auth.
  */
+
+const ADMIN_REALM = 'MJ Lab Admin';
+const REPO = 'GUOJUNGROUP/GUOGROUP';
+const BRANCH = 'main';
+const UPLOADED_FILE = 'src/data/monographs-uploaded.json';
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -16,6 +26,392 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    const adminPath = (env.ADMIN_PATH || '').replace(/\/+$/, '');
+    if (adminPath && (url.pathname === adminPath || url.pathname === `${adminPath}/` || url.pathname === `${adminPath}/upload`)) {
+      return handleAdmin(request, env, url, adminPath);
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
+function adminHeaders() {
+  return {
+    'Cache-Control': 'no-store, max-age=0',
+    'Content-Security-Policy':
+      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'Referrer-Policy': 'no-referrer',
+    'X-Robots-Tag': 'noindex, nofollow',
+  };
+}
+
+function challenge() {
+  return new Response('Authentication required.', {
+    status: 401,
+    headers: {
+      ...adminHeaders(),
+      'WWW-Authenticate': `Basic realm="${ADMIN_REALM}", charset="UTF-8"`,
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  });
+}
+
+function html(body, status = 200) {
+  return new Response(body, {
+    status,
+    headers: {
+      ...adminHeaders(),
+      'Content-Type': 'text/html; charset=utf-8',
+    },
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+async function isAuthorized(request, env) {
+  if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD_HASH) return false;
+  const header = request.headers.get('Authorization') || '';
+  if (!header.startsWith('Basic ')) return false;
+
+  let decoded;
+  try {
+    const binary = atob(header.slice(6));
+    const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+    decoded = new TextDecoder().decode(bytes);
+  } catch {
+    return false;
+  }
+
+  const separator = decoded.indexOf(':');
+  if (separator < 0) return false;
+
+  const username = decoded.slice(0, separator);
+  const password = decoded.slice(separator + 1);
+  if (!safeEqual(username, env.ADMIN_USERNAME)) return false;
+
+  const [salt, expected] = String(env.ADMIN_PASSWORD_HASH).split(':');
+  if (!salt || !expected) return false;
+  const actual = await sha256Hex(`${salt}:${password}`);
+  return safeEqual(actual, expected.toLowerCase());
+}
+
+function encodeBase64Utf8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+function decodeBase64Utf8(value) {
+  const binary = atob(value.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function parseSections(body) {
+  const lines = String(body).replace(/\r\n/g, '\n').split('\n');
+  const sections = [];
+  let current = { heading: 'Overview', paragraphs: [], bullets: [] };
+  let paragraph = [];
+
+  const flushParagraph = () => {
+    const text = paragraph.join(' ').trim();
+    if (text) current.paragraphs.push(text);
+    paragraph = [];
+  };
+
+  const flushSection = () => {
+    flushParagraph();
+    if (current.heading && (current.paragraphs.length || current.bullets.length)) {
+      sections.push(current);
+    }
+  };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line.startsWith('## ')) {
+      flushSection();
+      current = { heading: line.slice(3).trim() || 'Section', paragraphs: [], bullets: [] };
+    } else if (line.startsWith('- ') || line.startsWith('* ')) {
+      flushParagraph();
+      current.bullets.push(line.slice(2).trim());
+    } else if (!line) {
+      flushParagraph();
+    } else {
+      paragraph.push(line);
+    }
+  }
+
+  flushSection();
+  return sections;
+}
+
+function wordCount(article) {
+  const parts = [article.intro, article.takeaway];
+  for (const section of article.sections) {
+    parts.push(section.heading, ...(section.paragraphs || []), ...(section.bullets || []));
+  }
+  return parts.join(' ').split(/\s+/).filter(Boolean).length;
+}
+
+function adminPage(adminPath, options = {}) {
+  const { error = '', notice = '' } = options;
+  return html(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MJ Lab — Article upload</title>
+  <style>
+    :root { color-scheme: dark; --ink:#082019; --paper:#f4f0e5; --lime:#d9ef86; --coral:#d46b48; --line:rgba(244,240,229,.16); }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--ink); color:var(--paper); font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(760px, calc(100% - 32px)); margin:48px auto 80px; }
+    .kicker { color:var(--lime); font:11px/1.4 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:8px 0 10px; font-size:clamp(2rem, 6vw, 3.2rem); line-height:1; letter-spacing:-.04em; }
+    p.lead { color:rgba(244,240,229,.65); max-width:620px; margin:0 0 28px; }
+    .notice, .error { margin:0 0 22px; padding:12px 14px; border:1px solid var(--line); border-left:3px solid var(--lime); background:rgba(217,239,134,.08); }
+    .error { border-left-color:var(--coral); background:rgba(212,107,72,.08); }
+    form { display:grid; gap:16px; padding:22px; border:1px solid var(--line); background:rgba(244,240,229,.035); }
+    label { display:grid; gap:6px; color:rgba(244,240,229,.72); font-size:12px; font-weight:600; }
+    input, select, textarea { width:100%; border:1px solid var(--line); background:rgba(0,0,0,.18); color:var(--paper); padding:10px 12px; font:inherit; border-radius:2px; }
+    textarea { resize:vertical; min-height:260px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; line-height:1.6; }
+    input:focus, select:focus, textarea:focus { outline:2px solid var(--lime); outline-offset:1px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    button { justify-self:start; border:0; background:var(--lime); color:var(--ink); padding:12px 18px; font:650 14px/1 system-ui,sans-serif; cursor:pointer; }
+    button:hover { background:var(--paper); }
+    .hint { color:rgba(244,240,229,.45); font-size:11px; line-height:1.5; }
+    @media (max-width:620px) { .row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Private editorial desk</p>
+    <h1>Upload an article.</h1>
+    <p class="lead">This page is not linked from the website and is excluded from the sitemap and llms files. Uploading commits the article to the public Lab Monographs library and triggers a Cloudflare build.</p>
+    ${notice ? `<div class="notice">${escapeHtml(notice)}</div>` : ''}
+    ${error ? `<div class="error">${escapeHtml(error)}</div>` : ''}
+    <form method="post" action="${escapeHtml(adminPath)}/upload">
+      <div class="row">
+        <label>Title
+          <input name="title" required maxlength="200" autocomplete="off" />
+        </label>
+        <label>Slug
+          <input name="slug" maxlength="90" autocomplete="off" placeholder="optional — generated from title" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Category
+          <select name="category">
+            <option>Lab operations</option>
+            <option>Analytical records</option>
+            <option>Procurement</option>
+            <option>Handling &amp; storage</option>
+            <option>Reference materials</option>
+            <option>Blends</option>
+            <option>Compliance</option>
+          </select>
+        </label>
+        <label>Read time
+          <input name="readTime" maxlength="30" placeholder="optional — calculated automatically" />
+        </label>
+      </div>
+      <label>Excerpt
+        <textarea name="excerpt" required maxlength="600" style="min-height:76px"></textarea>
+      </label>
+      <label>Intro
+        <textarea name="intro" maxlength="2000" style="min-height:96px" placeholder="Optional lead paragraph"></textarea>
+      </label>
+      <label>Body
+        <textarea name="body" required placeholder="## Heading&#10;Paragraph text.&#10;&#10;- Bullet one&#10;- Bullet two"></textarea>
+      </label>
+      <p class="hint">Use <code>## Heading</code> for sections, blank lines for paragraphs, and <code>- </code> for bullets. The article is committed to the public library after upload.</p>
+      <label>Working takeaway
+        <textarea name="takeaway" maxlength="800" style="min-height:76px" placeholder="Optional closing takeaway"></textarea>
+      </label>
+      <button type="submit">Upload article</button>
+    </form>
+  </main>
+</body>
+</html>`);
+}
+
+function successPage(adminPath, article) {
+  return html(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MJ Lab — Article committed</title>
+  <style>
+    body { margin:0; background:#082019; color:#f4f0e5; font:16px/1.7 system-ui,sans-serif; }
+    main { width:min(680px,calc(100% - 32px)); margin:64px auto; }
+    .kicker { color:#d9ef86; font:11px/1.4 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:10px 0 16px; font-size:clamp(2rem,6vw,3.4rem); line-height:1; }
+    p { color:rgba(244,240,229,.7); }
+    a { color:#d9ef86; }
+    .box { margin-top:24px; padding:18px; border:1px solid rgba(244,240,229,.16); }
+    code { color:#d9ef86; word-break:break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Upload complete</p>
+    <h1>Article committed.</h1>
+    <p>The article was added to <code>src/data/monographs-uploaded.json</code>. Cloudflare will rebuild the site; the public article URL will be live after the build completes, usually within 1–2 minutes.</p>
+    <div class="box">
+      <p><strong>${escapeHtml(article.title)}</strong></p>
+      <p>Expected URL: <a href="/labmonographs/${escapeHtml(article.slug)}/">/labmonographs/${escapeHtml(article.slug)}/</a></p>
+      <p><a href="${escapeHtml(adminPath)}/">Upload another article</a></p>
+    </div>
+  </main>
+</body>
+</html>`);
+}
+
+async function githubRequest(env, path, init = {}) {
+  const response = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
+    ...init,
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'mj-lab-article-uploader',
+      ...(init.headers || {}),
+    },
+  });
+  return response;
+}
+
+async function readUploaded(env) {
+  const response = await githubRequest(env, `/contents/${UPLOADED_FILE}?ref=${BRANCH}`);
+  if (response.status === 404) return { items: [], sha: null };
+  if (!response.ok) throw new Error(`GitHub read failed (${response.status})`);
+  const payload = await response.json();
+  const items = JSON.parse(decodeBase64Utf8(payload.content));
+  if (!Array.isArray(items)) throw new Error('Uploaded monograph file is not an array');
+  return { items, sha: payload.sha };
+}
+
+async function commitArticle(env, article) {
+  const { items, sha } = await readUploaded(env);
+  if (items.some((item) => item.slug === article.slug)) {
+    throw new Error(`An uploaded article with slug "${article.slug}" already exists.`);
+  }
+  const next = [...items, article];
+  const content = encodeBase64Utf8(`${JSON.stringify(next, null, 2)}\n`);
+  const response = await githubRequest(env, `/contents/${UPLOADED_FILE}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: `Add uploaded monograph: ${article.title}`,
+      content,
+      branch: BRANCH,
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`GitHub commit failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`);
+  }
+}
+
+async function handleAdmin(request, env, url, adminPath) {
+  if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD_HASH) {
+    return new Response('Not found.', { status: 404, headers: adminHeaders() });
+  }
+  if (!(await isAuthorized(request, env))) return challenge();
+
+  if (request.method === 'GET' && (url.pathname === adminPath || url.pathname === `${adminPath}/`)) {
+    return adminPage(adminPath);
+  }
+
+  if (request.method === 'POST' && url.pathname === `${adminPath}/upload`) {
+    const origin = request.headers.get('Origin');
+    if (origin !== 'https://mjbiolab.com') {
+      return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
+    }
+
+    let form;
+    try {
+      form = await request.formData();
+    } catch {
+      return adminPage(adminPath, { error: 'The form could not be read.' });
+    }
+
+    const title = String(form.get('title') || '').trim();
+    const category = String(form.get('category') || 'Lab operations').trim().slice(0, 80);
+    const excerpt = String(form.get('excerpt') || '').trim();
+    const intro = String(form.get('intro') || '').trim();
+    const body = String(form.get('body') || '').trim();
+    const takeaway = String(form.get('takeaway') || '').trim();
+    const suppliedSlug = String(form.get('slug') || '').trim();
+    const suppliedReadTime = String(form.get('readTime') || '').trim().slice(0, 30);
+    const slug = (suppliedSlug || title)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 90);
+
+    if (!title || !excerpt || !body) {
+      return adminPage(adminPath, { error: 'Title, excerpt and body are required.' });
+    }
+    if (!slug) {
+      return adminPage(adminPath, { error: 'A valid English slug is required.' });
+    }
+    if (title.length > 200 || excerpt.length > 600 || body.length > 50000) {
+      return adminPage(adminPath, { error: 'The article is longer than the uploader allows.' });
+    }
+
+    const sections = parseSections(body);
+    if (!sections.length) {
+      return adminPage(adminPath, { error: 'The body did not contain any readable paragraphs.' });
+    }
+
+    const article = {
+      slug,
+      title,
+      category,
+      date: new Date().toISOString().slice(0, 10),
+      readTime: suppliedReadTime || `${Math.max(3, Math.ceil(wordCount({ intro, sections, takeaway }) / 180))} min read`,
+      excerpt,
+      intro: intro || excerpt,
+      sections,
+      takeaway,
+    };
+
+    if (!env.GITHUB_TOKEN) {
+      return adminPage(adminPath, { error: 'Upload is not configured: GitHub token is missing.' });
+    }
+
+    try {
+      await commitArticle(env, article);
+      return successPage(adminPath, article);
+    } catch (error) {
+      return adminPage(adminPath, { error: error instanceof Error ? error.message : 'Upload failed.' });
+    }
+  }
+
+  return new Response('Not found.', { status: 404, headers: adminHeaders() });
+}
