@@ -86,7 +86,7 @@ export function productSchema(product: Product) {
     name: product.name,
     alternateName: [product.abbrDisplay, ...product.aliases].filter(Boolean),
     description: `${product.summary} ${complianceShort}`,
-    image: [absoluteUrl('/images/og-default.jpg')],
+    image: [absoluteUrl(product.image?.src || '/images/og-default.jpg')],
     sku: product.offers.map((offer) => offer.sku).join(', '),
     mpn: product.abbrDisplay,
     category: product.categoryName,

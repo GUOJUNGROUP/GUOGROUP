@@ -25,6 +25,7 @@ const PRODUCT_CATEGORIES = {
   'vitamins-specialty': { name: 'Vitamins, Antioxidants & Specialty', short: 'Specialty' },
   'lab-supplies': { name: 'Reconstitution & Lab Supplies', short: 'Supplies' },
 };
+const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
 
 export default {
   async fetch(request, env) {
@@ -271,7 +272,7 @@ function adminPage(adminPath, options = {}) {
       <p class="kicker">Product publishing</p>
       <h2>Upload a product.</h2>
       <p class="lead">Adds one product and one box offer to the public catalogue. Keywords are used for catalogue search and Product schema; separate each keyword with an English comma (<code>,</code>).</p>
-      <form method="post" action="${escapeHtml(adminPath)}/product">
+      <form method="post" action="${escapeHtml(adminPath)}/product" enctype="multipart/form-data">
         <div class="row">
           <label>Product name
             <input name="name" required maxlength="160" autocomplete="off" />
@@ -317,6 +318,10 @@ function adminPage(adminPath, options = {}) {
         <label>Actual content
           <input name="actualContent" maxlength="120" placeholder="e.g. 10.65 mg; or N/A" />
         </label>
+        <label>Product image (optional)
+          <input name="image" type="file" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <p class="hint">PNG, JPEG or WebP, up to 6 MB. The image is stored under <code>/images/products/uploads/</code> and used on the product card and product page.</p>
         <label>Tagline
           <input name="tagline" maxlength="160" placeholder="Short catalogue line" />
         </label>
@@ -459,6 +464,133 @@ async function commitArticle(env, article) {
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     throw new Error(`GitHub commit failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`);
+  }
+}
+
+function encodeBase64Bytes(bytes) {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+function detectImageType(bytes) {
+  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+    return 'image/png';
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xd8) return 'image/jpeg';
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
+function imageDimensions(bytes, type) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+  if (type === 'image/png') {
+    if (bytes.length < 24) return null;
+    return { width: view.getUint32(16), height: view.getUint32(20) };
+  }
+
+  if (type === 'image/jpeg') {
+    let offset = 2;
+    while (offset + 9 < bytes.length) {
+      while (offset < bytes.length && bytes[offset] === 0xff) offset += 1;
+      const marker = bytes[offset];
+      offset += 1;
+      if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+      if (offset + 2 > bytes.length) break;
+      const length = (bytes[offset] << 8) | bytes[offset + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return {
+          height: (bytes[offset + 3] << 8) | bytes[offset + 4],
+          width: (bytes[offset + 5] << 8) | bytes[offset + 6],
+        };
+      }
+      offset += length;
+    }
+    return null;
+  }
+
+  if (type === 'image/webp') {
+    const chunk = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+    if (chunk === 'VP8X' && bytes.length >= 30) {
+      return {
+        width: 1 + bytes[24] + (bytes[25] << 8) + (bytes[26] << 16),
+        height: 1 + bytes[27] + (bytes[28] << 8) + (bytes[29] << 16),
+      };
+    }
+    if (chunk === 'VP8L' && bytes.length >= 25) {
+      return {
+        width: 1 + (((bytes[22] & 0x3f) << 8) | bytes[21]),
+        height: 1 + (((bytes[24] & 0x0f) << 10) | (bytes[23] << 2) | ((bytes[22] & 0xc0) >> 6)),
+      };
+    }
+    if (chunk === 'VP8 ' && bytes.length >= 30) {
+      return {
+        width: ((bytes[26] | (bytes[27] << 8)) & 0x3fff),
+        height: ((bytes[28] | (bytes[29] << 8)) & 0x3fff),
+      };
+    }
+    return null;
+  }
+
+  return null;
+}
+
+async function prepareImage(file, slug) {
+  if (!file || typeof file === 'string' || !file.size) return null;
+  if (file.size > MAX_IMAGE_BYTES) throw new Error('The product image must be 6 MB or smaller.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const type = detectImageType(bytes);
+  if (!type) throw new Error('The image must be PNG, JPEG or WebP.');
+  const dimensions = imageDimensions(bytes, type);
+  if (!dimensions || !dimensions.width || !dimensions.height) {
+    throw new Error('The image dimensions could not be read.');
+  }
+  const extension = type === 'image/png' ? 'png' : type === 'image/jpeg' ? 'jpg' : 'webp';
+  return {
+    bytes,
+    path: `public/images/products/uploads/${slug}.${extension}`,
+    src: `/images/products/uploads/${slug}.${extension}`,
+    width: dimensions.width,
+    height: dimensions.height,
+  };
+}
+
+async function commitImage(env, image) {
+  const encodedPath = image.path.split('/').map(encodeURIComponent).join('/');
+  const current = await githubRequest(env, `/contents/${encodedPath}?ref=${BRANCH}`);
+  let sha = null;
+  if (current.ok) {
+    const payload = await current.json();
+    sha = payload.sha;
+  } else if (current.status !== 404) {
+    throw new Error(`GitHub image read failed (${current.status})`);
+  }
+  const response = await githubRequest(env, `/contents/${encodedPath}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: `Add product image: ${image.path.split('/').pop()}`,
+      content: encodeBase64Bytes(image.bytes),
+      branch: BRANCH,
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`GitHub image commit failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`);
   }
 }
 
@@ -626,6 +758,14 @@ async function handleAdmin(request, env, url, adminPath) {
       return adminPage(adminPath, { error: 'Upload is not configured: GitHub token is missing.' });
     }
 
+    let uploadedImage = null;
+    try {
+      uploadedImage = await prepareImage(form.get('image'), slug);
+      if (uploadedImage) await commitImage(env, uploadedImage);
+    } catch (error) {
+      return adminPage(adminPath, { error: error instanceof Error ? error.message : 'Product image upload failed.' });
+    }
+
     const offer = {
       id: `${slug}-upload`,
       sku: `MJ-UPL-${Date.now().toString(36).toUpperCase()}`,
@@ -659,6 +799,9 @@ async function handleAdmin(request, env, url, adminPath) {
       focus: keywords.length ? keywords.slice(0, 3) : ['Laboratory research material'],
       aliases: [],
       keywords,
+      ...(uploadedImage
+        ? { image: { src: uploadedImage.src, width: uploadedImage.width, height: uploadedImage.height } }
+        : {}),
       purity: '≥99% (HPLC release specification)',
       format,
       storage,

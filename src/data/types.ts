@@ -31,6 +31,7 @@ export interface Product {
   focus: string[];
   aliases: string[];
   keywords?: string[];
+  image?: { src: string; width: number; height: number };
   purity: string;
   format: string;
   storage: string;

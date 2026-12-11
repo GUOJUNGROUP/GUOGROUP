@@ -20,7 +20,7 @@ const {
   seed = product.slug,
   loading = 'lazy',
 } = Astro.props;
-const image = productImages[product.slug as keyof typeof productImages];
+const image = product.image ?? productImages[product.slug as keyof typeof productImages];
 ---
 
 {image ? (
