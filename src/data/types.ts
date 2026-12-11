@@ -30,6 +30,7 @@ export interface Product {
   summary: string;
   focus: string[];
   aliases: string[];
+  keywords?: string[];
   purity: string;
   format: string;
   storage: string;

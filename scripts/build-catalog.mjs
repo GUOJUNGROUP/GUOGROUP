@@ -17,6 +17,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
 const rows = JSON.parse(readFileSync(resolve(root, 'data/quotation-1.5x.json'), 'utf8'));
+const uploadedProducts = JSON.parse(
+  readFileSync(resolve(root, 'src/data/products-uploaded.json'), 'utf8'),
+);
 
 const SITE = {
   name: 'MJ Lab',
@@ -1382,6 +1385,14 @@ for (const product of catalog) {
   product.abbrDisplay = product.codes.length ? product.codes.join(' / ') : 'N/A';
   product.specSummary = product.offers.map((o) => o.packLabel).join(' · ');
   product.actualSummary = [...new Set(product.offers.map((o) => o.actualContent))].join(' · ');
+}
+
+// Products created through the private uploader are appended after the
+// quotation catalogue. They carry the same serialized shape as a built product.
+for (const product of uploadedProducts) {
+  if (product && product.slug && Array.isArray(product.offers) && product.offers.length) {
+    catalog.push(product);
+  }
 }
 
 // Stable merchandising order, then alphabetical.

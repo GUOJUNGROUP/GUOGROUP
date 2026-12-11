@@ -31,6 +31,7 @@ const searchText = [
   product.klass,
   product.tagline,
   ...product.aliases,
+  ...(product.keywords ?? []),
   ...product.offers.map((o) => `${o.code} ${o.rawSpec} ${o.packLabel}`),
 ].join(' ');
 ---

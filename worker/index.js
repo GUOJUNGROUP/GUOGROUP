@@ -13,6 +13,18 @@ const ADMIN_REALM = 'MJ Lab Admin';
 const REPO = 'GUOJUNGROUP/GUOGROUP';
 const BRANCH = 'main';
 const UPLOADED_FILE = 'src/data/monographs-uploaded.json';
+const PRODUCTS_FILE = 'src/data/products-uploaded.json';
+const PRODUCT_CATEGORIES = {
+  'metabolic-incretin': { name: 'Metabolic & Incretin Research', short: 'Metabolic' },
+  'repair-immune': { name: 'Repair & Immune Research', short: 'Repair' },
+  'mitochondrial-longevity': { name: 'Mitochondrial & Longevity Research', short: 'Longevity' },
+  'growth-hormone-igf': { name: 'Growth Hormone & IGF Research', short: 'Growth' },
+  'neuro-melanocortin': { name: 'Neuro & Melanocortin Research', short: 'Neuro' },
+  'skin-hair-aesthetic': { name: 'Skin, Hair & Aesthetic Research', short: 'Skin' },
+  'peptide-blends': { name: 'Peptide Blends & Stacks', short: 'Blends' },
+  'vitamins-specialty': { name: 'Vitamins, Antioxidants & Specialty', short: 'Specialty' },
+  'lab-supplies': { name: 'Reconstitution & Lab Supplies', short: 'Supplies' },
+};
 
 export default {
   async fetch(request, env) {
@@ -27,7 +39,7 @@ export default {
     }
 
     const adminPath = (env.ADMIN_PATH || '').replace(/\/+$/, '');
-    if (adminPath && (url.pathname === adminPath || url.pathname === `${adminPath}/` || url.pathname === `${adminPath}/upload`)) {
+    if (adminPath && (url.pathname === adminPath || url.pathname === `${adminPath}/` || url.pathname === `${adminPath}/upload` || url.pathname === `${adminPath}/product`)) {
       return handleAdmin(request, env, url, adminPath);
     }
 
@@ -201,6 +213,9 @@ function adminPage(adminPath, options = {}) {
     button { justify-self:start; border:0; background:var(--lime); color:var(--ink); padding:12px 18px; font:650 14px/1 system-ui,sans-serif; cursor:pointer; }
     button:hover { background:var(--paper); }
     .hint { color:rgba(244,240,229,.45); font-size:11px; line-height:1.5; }
+    .panel { margin-top:46px; padding-top:30px; border-top:1px solid var(--line); }
+    .panel h2 { margin:8px 0 10px; font-size:clamp(1.8rem,5vw,2.8rem); line-height:1.05; letter-spacing:-.035em; }
+    .panel .lead { margin-bottom:22px; }
     @media (max-width:620px) { .row { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -251,6 +266,81 @@ function adminPage(adminPath, options = {}) {
       </label>
       <button type="submit">Upload article</button>
     </form>
+
+    <section class="panel">
+      <p class="kicker">Product publishing</p>
+      <h2>Upload a product.</h2>
+      <p class="lead">Adds one product and one box offer to the public catalogue. Keywords are used for catalogue search and Product schema; separate each keyword with an English comma (<code>,</code>).</p>
+      <form method="post" action="${escapeHtml(adminPath)}/product">
+        <div class="row">
+          <label>Product name
+            <input name="name" required maxlength="160" autocomplete="off" />
+          </label>
+          <label>Slug
+            <input name="slug" maxlength="90" autocomplete="off" placeholder="optional — generated from name" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Category
+            <select name="category">
+              <option value="metabolic-incretin">Metabolic &amp; Incretin Research</option>
+              <option value="repair-immune">Repair &amp; Immune Research</option>
+              <option value="mitochondrial-longevity">Mitochondrial &amp; Longevity Research</option>
+              <option value="growth-hormone-igf">Growth Hormone &amp; IGF Research</option>
+              <option value="neuro-melanocortin">Neuro &amp; Melanocortin Research</option>
+              <option value="skin-hair-aesthetic">Skin, Hair &amp; Aesthetic Research</option>
+              <option value="peptide-blends">Peptide Blends &amp; Stacks</option>
+              <option value="vitamins-specialty">Vitamins, Antioxidants &amp; Specialty</option>
+              <option value="lab-supplies">Reconstitution &amp; Lab Supplies</option>
+            </select>
+          </label>
+          <label>Catalog code
+            <input name="code" maxlength="40" autocomplete="off" placeholder="e.g. RT / BC5" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Price USD / box
+            <input name="price" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label>Vials / box
+            <input name="vialCount" type="number" min="1" step="1" value="10" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Pack label
+            <input name="packLabel" required maxlength="120" placeholder="e.g. 10 mg × 10 vials" />
+          </label>
+          <label>Strength
+            <input name="strength" maxlength="60" placeholder="e.g. 10 mg" />
+          </label>
+        </div>
+        <label>Actual content
+          <input name="actualContent" maxlength="120" placeholder="e.g. 10.65 mg; or N/A" />
+        </label>
+        <label>Tagline
+          <input name="tagline" maxlength="160" placeholder="Short catalogue line" />
+        </label>
+        <label>Summary
+          <textarea name="summary" required maxlength="1200" style="min-height:110px"></textarea>
+        </label>
+        <label>Keywords
+          <input name="keywords" maxlength="1200" placeholder="retatrutide, GLP-1, metabolic research" />
+        </label>
+        <p class="hint">Use an English comma between keywords, for example: <code>keyword one,keyword two,keyword three</code>. Do not use a Chinese comma.</p>
+        <div class="row">
+          <label>Material class
+            <input name="klass" maxlength="160" placeholder="e.g. Synthetic peptide" />
+          </label>
+          <label>Format
+            <input name="format" maxlength="80" value="Lyophilized powder" />
+          </label>
+        </div>
+        <label>Storage
+          <input name="storage" maxlength="160" value="Store sealed, protected from light" />
+        </label>
+        <button type="submit">Upload product</button>
+      </form>
+    </section>
   </main>
 </body>
 </html>`);
@@ -284,6 +374,41 @@ function successPage(adminPath, article) {
       <p><strong>${escapeHtml(article.title)}</strong></p>
       <p>Expected URL: <a href="/labmonographs/${escapeHtml(article.slug)}/">/labmonographs/${escapeHtml(article.slug)}/</a></p>
       <p><a href="${escapeHtml(adminPath)}/">Upload another article</a></p>
+    </div>
+  </main>
+</body>
+</html>`);
+}
+
+function productSuccessPage(adminPath, product) {
+  return html(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MJ Lab — Product committed</title>
+  <style>
+    body { margin:0; background:#082019; color:#f4f0e5; font:16px/1.7 system-ui,sans-serif; }
+    main { width:min(680px,calc(100% - 32px)); margin:64px auto; }
+    .kicker { color:#d9ef86; font:11px/1.4 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:10px 0 16px; font-size:clamp(2rem,6vw,3.4rem); line-height:1; }
+    p { color:rgba(244,240,229,.7); }
+    a { color:#d9ef86; }
+    .box { margin-top:24px; padding:18px; border:1px solid rgba(244,240,229,.16); }
+    code { color:#d9ef86; word-break:break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">Upload complete</p>
+    <h1>Product committed.</h1>
+    <p>The product was added to <code>src/data/products-uploaded.json</code>. Cloudflare will rebuild the catalogue; the public product URL will be live after the build completes, usually within 1–2 minutes.</p>
+    <div class="box">
+      <p><strong>${escapeHtml(product.name)}</strong></p>
+      <p>Code: <code>${escapeHtml(product.abbrDisplay)}</code> · ${escapeHtml(product.offers[0].price.toFixed(2))} USD/box</p>
+      <p>Expected URL: <a href="/products/${escapeHtml(product.slug)}/">/products/${escapeHtml(product.slug)}/</a></p>
+      <p><a href="${escapeHtml(adminPath)}/">Upload another item</a></p>
     </div>
   </main>
 </body>
@@ -334,6 +459,39 @@ async function commitArticle(env, article) {
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     throw new Error(`GitHub commit failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`);
+  }
+}
+
+async function readProducts(env) {
+  const response = await githubRequest(env, `/contents/${PRODUCTS_FILE}?ref=${BRANCH}`);
+  if (response.status === 404) return { items: [], sha: null };
+  if (!response.ok) throw new Error(`GitHub product read failed (${response.status})`);
+  const payload = await response.json();
+  const items = JSON.parse(decodeBase64Utf8(payload.content));
+  if (!Array.isArray(items)) throw new Error('Uploaded products file is not an array');
+  return { items, sha: payload.sha };
+}
+
+async function commitProduct(env, product) {
+  const { items, sha } = await readProducts(env);
+  if (items.some((item) => item.slug === product.slug)) {
+    throw new Error(`An uploaded product with slug "${product.slug}" already exists.`);
+  }
+  const next = [...items, product];
+  const content = encodeBase64Utf8(`${JSON.stringify(next, null, 2)}\n`);
+  const response = await githubRequest(env, `/contents/${PRODUCTS_FILE}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      message: `Add uploaded product: ${product.name}`,
+      content,
+      branch: BRANCH,
+      ...(sha ? { sha } : {}),
+    }),
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`GitHub product commit failed (${response.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`);
   }
 }
 
@@ -410,6 +568,119 @@ async function handleAdmin(request, env, url, adminPath) {
       return successPage(adminPath, article);
     } catch (error) {
       return adminPage(adminPath, { error: error instanceof Error ? error.message : 'Upload failed.' });
+    }
+  }
+
+  if (request.method === 'POST' && url.pathname === `${adminPath}/product`) {
+    const origin = request.headers.get('Origin');
+    if (origin !== 'https://mjbiolab.com') {
+      return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
+    }
+
+    let form;
+    try {
+      form = await request.formData();
+    } catch {
+      return adminPage(adminPath, { error: 'The form could not be read.' });
+    }
+
+    const name = String(form.get('name') || '').trim();
+    const category = String(form.get('category') || '').trim();
+    const categoryInfo = PRODUCT_CATEGORIES[category];
+    const suppliedSlug = String(form.get('slug') || '').trim();
+    const slug = (suppliedSlug || name)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 90);
+    const code = String(form.get('code') || '').trim().slice(0, 40) || slug.slice(0, 10).toUpperCase();
+    const price = Number(String(form.get('price') || '').trim());
+    const packLabel = String(form.get('packLabel') || '').trim();
+    const strength = String(form.get('strength') || '').trim();
+    const vialCount = Math.max(1, Math.round(Number(String(form.get('vialCount') || '10')) || 10));
+    const actualContent = String(form.get('actualContent') || '').trim() || 'N/A';
+    const tagline = String(form.get('tagline') || '').trim() || 'Uploaded research material';
+    const summary = String(form.get('summary') || '').trim();
+    const klass = String(form.get('klass') || '').trim() || 'Research material';
+    const format = String(form.get('format') || '').trim() || 'Lyophilized powder';
+    const storage = String(form.get('storage') || '').trim() || 'Store sealed, protected from light';
+    const keywords = String(form.get('keywords') || '')
+      .split(',')
+      .map((keyword) => keyword.trim())
+      .filter(Boolean)
+      .slice(0, 30);
+
+    if (!name || !summary || !packLabel || !categoryInfo) {
+      return adminPage(adminPath, { error: 'Name, category, summary and pack label are required.' });
+    }
+    if (!slug) {
+      return adminPage(adminPath, { error: 'A valid English slug is required.' });
+    }
+    if (!Number.isFinite(price) || price <= 0) {
+      return adminPage(adminPath, { error: 'A positive USD/box price is required.' });
+    }
+    if (name.length > 160 || summary.length > 1200 || keywords.some((keyword) => keyword.length > 80)) {
+      return adminPage(adminPath, { error: 'The product fields are longer than the uploader allows.' });
+    }
+    if (!env.GITHUB_TOKEN) {
+      return adminPage(adminPath, { error: 'Upload is not configured: GitHub token is missing.' });
+    }
+
+    const offer = {
+      id: `${slug}-upload`,
+      sku: `MJ-UPL-${Date.now().toString(36).toUpperCase()}`,
+      sourceRow: 0,
+      code,
+      rawSpec: packLabel,
+      packLabel,
+      strength,
+      vialCount,
+      inferredVials: false,
+      price: Math.round(price * 100) / 100,
+      currency: 'USD',
+      priceUnit: 'Box',
+      actualContent,
+      actualContentRaw: actualContent,
+      actualContentNote: null,
+      duplicateQuote: false,
+    };
+
+    const product = {
+      id: slug,
+      slug,
+      name,
+      abbr: code,
+      category,
+      categoryName: categoryInfo.name,
+      categoryShort: categoryInfo.short,
+      klass,
+      tagline,
+      summary,
+      focus: keywords.length ? keywords.slice(0, 3) : ['Laboratory research material'],
+      aliases: [],
+      keywords,
+      purity: '≥99% (HPLC release specification)',
+      format,
+      storage,
+      coa: 'Lot COA on request',
+      use: 'Laboratory research use only',
+      note: null,
+      featured: null,
+      offers: [offer],
+      priceFrom: offer.price,
+      priceTo: offer.price,
+      offerCount: 1,
+      codes: [code],
+      abbrDisplay: code,
+      specSummary: packLabel,
+      actualSummary: actualContent,
+    };
+
+    try {
+      await commitProduct(env, product);
+      return productSuccessPage(adminPath, product);
+    } catch (error) {
+      return adminPage(adminPath, { error: error instanceof Error ? error.message : 'Product upload failed.' });
     }
   }
 

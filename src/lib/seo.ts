@@ -90,6 +90,7 @@ export function productSchema(product: Product) {
     sku: product.offers.map((offer) => offer.sku).join(', '),
     mpn: product.abbrDisplay,
     category: product.categoryName,
+    keywords: product.keywords?.join(', ') || undefined,
     brand: {
       '@type': 'Brand',
       name: site.name,
