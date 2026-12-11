@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "slug": "admin-upload-verification",
+    "title": "Admin Upload Verification",
+    "category": "Lab operations",
+    "date": "2026-12-11",
+    "readTime": "3 min read",
+    "excerpt": "Temporary upload verification.",
+    "intro": "Temporary upload verification.",
+    "sections": [
+      {
+        "heading": "Verification note",
+        "paragraphs": [
+          "This is a temporary upload test for the private editorial backend."
+        ],
+        "bullets": [
+          "Authentication works.",
+          "GitHub commit works."
+        ]
+      }
+    ],
+    "takeaway": "Temporary test; remove after verification."
+  }
+]
