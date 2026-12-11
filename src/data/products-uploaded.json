@@ -1,1 +1,61 @@
-[]
+[
+  {
+    "id": "admin-product-verification",
+    "slug": "admin-product-verification",
+    "name": "Admin Product Verification",
+    "abbr": "TEST",
+    "category": "lab-supplies",
+    "categoryName": "Reconstitution & Lab Supplies",
+    "categoryShort": "Supplies",
+    "klass": "Test material",
+    "tagline": "Temporary product verification.",
+    "summary": "Temporary product created to verify the private product uploader.",
+    "focus": [
+      "verification",
+      "temporary",
+      "lab supply"
+    ],
+    "aliases": [],
+    "keywords": [
+      "verification",
+      "temporary",
+      "lab supply"
+    ],
+    "purity": "≥99% (HPLC release specification)",
+    "format": "Lyophilized powder",
+    "storage": "Store sealed",
+    "coa": "Lot COA on request",
+    "use": "Laboratory research use only",
+    "note": null,
+    "featured": null,
+    "offers": [
+      {
+        "id": "admin-product-verification-upload",
+        "sku": "MJ-UPL-MXIB6VKS",
+        "sourceRow": 0,
+        "code": "TEST",
+        "rawSpec": "1 mg × 10 vials",
+        "packLabel": "1 mg × 10 vials",
+        "strength": "1 mg",
+        "vialCount": 10,
+        "inferredVials": false,
+        "price": 12.34,
+        "currency": "USD",
+        "priceUnit": "Box",
+        "actualContent": "0.98 mg",
+        "actualContentRaw": "0.98 mg",
+        "actualContentNote": null,
+        "duplicateQuote": false
+      }
+    ],
+    "priceFrom": 12.34,
+    "priceTo": 12.34,
+    "offerCount": 1,
+    "codes": [
+      "TEST"
+    ],
+    "abbrDisplay": "TEST",
+    "specSummary": "1 mg × 10 vials",
+    "actualSummary": "0.98 mg"
+  }
+]
