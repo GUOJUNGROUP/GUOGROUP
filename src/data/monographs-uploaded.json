@@ -126,5 +126,91 @@
       }
     ],
     "takeaway": "Order by catalogue entry, receive by certificate of analysis, and verify by mass spectrometry where the assay depends on it. The label strength is for ordering, the actual content is for the stock record, and the net peptide content is for mass-based calculations. Keep all three in the receiving log, and keep the counter-ion in mind when the assay is cell-based."
+  },
+  {
+    "slug": "mj-bio-lab-peptide-research-collaboration",
+    "title": "MJ Bio Lab Expands Peptide Research and Production",
+    "category": "Lab operations",
+    "date": "2026-12-14",
+    "readTime": "5 min read",
+    "excerpt": "MJ Bio Lab, KANGMEI Pharmaceutical and Yuanda Pharmaceutical are connecting peptide research, factory production, quality control and delivery coordination in Sichuan.",
+    "intro": "MJ Bio Lab has officially entered a strategic collaboration with KANGMEI Pharmaceutical and Yuanda Pharmaceutical.\r\n\r\nThe collaboration brings peptide research, formulation work, factory production, quality control and international delivery into a more connected system. It also gives all three companies a clearer division of work, with fewer gaps between laboratory development and repeat production.",
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "MJ Bio Lab is approaching this collaboration from the research side. That means spending more time on peptide fragments, theoretical mechanisms, experimental evaluation and the practical details that determine whether a research material can be produced consistently."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Research Does Not End When a Formula Is Written",
+        "paragraphs": [
+          "A peptide sequence may look complete in a document, but laboratory work involves much more than recording a formula.",
+          "Raw material selection, synthesis conditions, purification, handling and storage can all affect the final batch. Small differences in these steps may lead to inconsistent results later.",
+          "This is one reason MJ Bio Lab is both a research participant and a peptide production factory. Research and manufacturing need to remain close. When they are separated, useful information is often lost between development and production.",
+          "At the Sichuan research and production base, the three companies will coordinate experimental work, formulation procedures and manufacturing records. The purpose is straightforward: make the production process easier to repeat, inspect and improve."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "From Tirzepatide Research Materials to NAD+ Production",
+        "paragraphs": [
+          "The collaboration covers a range of established research materials, including Tirzepatide, Retatrutide, GHK-Cu, BPC-157 and NAD+.",
+          "These products have different production and handling requirements. They should not be managed through one generic process.",
+          "For organizations researching tirzepatide manufacturers, the relevant questions are usually practical: How is identity verified? What analytical methods are used? Are batch records available? Can the same process be repeated when production volume changes?",
+          "The same thinking applies to NAD+. Companies evaluating NAD+ manufacturers need more than a product name on a label. Raw material controls, production conditions, analytical documentation and storage procedures all matter.",
+          "MJ Bio Lab will contribute to the research and experimental side of this work, while coordinating with KANGMEI Pharmaceutical and Yuanda Pharmaceutical on production and delivery planning."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Quality Control Should Be Visible in the Records",
+        "paragraphs": [
+          "Quality control is often described with broad language. We prefer to discuss the work itself.",
+          "Depending on the material, the process can include incoming raw material checks, in-process controls, appearance inspection, identity verification, purity analysis and final batch review. Analytical methods such as HPLC and MS may be used where appropriate.",
+          "No single test tells the whole story. The records need to make sense together.",
+          "This is also where factory experience matters. A result that looks acceptable on one occasion still needs to be reproduced in later batches. Consistency is built through controlled procedures, not through a single certificate or marketing statement."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Cost, Quality and Delivery Need to Be Planned Together",
+        "paragraphs": [
+          "Cost pressure can lead to shortcuts. Higher production standards can increase costs. Delivery arrangements can create another set of problems after manufacturing is complete.",
+          "The three-party collaboration is intended to address these issues inside one operating structure.",
+          "MJ Bio Lab will continue its research and experimental work. KANGMEI Pharmaceutical will bring manufacturing and process-management capabilities. Yuanda Pharmaceutical will contribute production coordination and international logistics experience.",
+          "This does not remove every difficulty. It does make responsibilities clearer and reduces the number of disconnected handovers.",
+          "As a peptide supplier, MJ Bio Lab will continue to connect its research work with actual factory production, batch documentation and delivery coordination."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Frequently Asked Questions",
+        "paragraphs": [
+          "What is MJ Bio Lab’s role in the collaboration?",
+          "MJ Bio Lab focuses on peptide research, experimental evaluation, formulation development and the connection between laboratory work and factory production.",
+          "Is MJ Bio Lab a peptide supplier or a research laboratory?",
+          "MJ Bio Lab participates in both research and manufacturing coordination. Its work is supported by factory production, quality records and the wider capabilities of the three-party collaboration.",
+          "Which research materials are covered?",
+          "Current work includes familiar materials such as Tirzepatide, Retatrutide, GHK-Cu, BPC-157 and NAD+, with processes adapted to each material rather than treating them as identical products.",
+          "Where is the research and production base located?",
+          "The base is located in Sichuan, China. It connects research, formulation, production, quality control and delivery coordination."
+        ],
+        "bullets": []
+      },
+      {
+        "heading": "Company Websites",
+        "paragraphs": [
+          "All products and research materials mentioned are intended for laboratory research and development only. Not for human consumption, therapeutic use or diagnostic use."
+        ],
+        "bullets": [
+          "MJ Bio Lab: https://mjbiolab.com",
+          "KANGMEI Pharmaceutical: https://kangmeipharm.com",
+          "Yuanda Pharmaceutical: https://yuandapharma.com"
+        ]
+      }
+    ],
+    "takeaway": "The collaboration gives MJ Bio Lab a more direct path from experimental research to repeatable factory production, consistent quality control and coordinated international delivery."
   }
 ]
