@@ -627,6 +627,27 @@ async function commitProduct(env, product) {
   }
 }
 
+function isAllowedAdminOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (origin) {
+    try {
+      const parsed = new URL(origin);
+      return (
+        parsed.protocol === 'https:' &&
+        (parsed.hostname === 'mjbiolab.com' || parsed.hostname === 'www.mjbiolab.com')
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  // Some browsers, privacy extensions and corporate proxies omit Origin on
+  // same-origin form posts. Accept those only when the fetch metadata confirms
+  // a same-site request; cross-site submissions remain blocked.
+  const site = request.headers.get('Sec-Fetch-Site');
+  return !site || site === 'same-origin' || site === 'none';
+}
+
 async function handleAdmin(request, env, url, adminPath) {
   if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD_HASH) {
     return new Response('Not found.', { status: 404, headers: adminHeaders() });
@@ -638,8 +659,7 @@ async function handleAdmin(request, env, url, adminPath) {
   }
 
   if (request.method === 'POST' && url.pathname === `${adminPath}/upload`) {
-    const origin = request.headers.get('Origin');
-    if (origin !== 'https://mjbiolab.com') {
+    if (!isAllowedAdminOrigin(request)) {
       return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
     }
 
@@ -704,8 +724,7 @@ async function handleAdmin(request, env, url, adminPath) {
   }
 
   if (request.method === 'POST' && url.pathname === `${adminPath}/product`) {
-    const origin = request.headers.get('Origin');
-    if (origin !== 'https://mjbiolab.com') {
+    if (!isAllowedAdminOrigin(request)) {
       return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
     }
 
