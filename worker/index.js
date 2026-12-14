@@ -629,23 +629,37 @@ async function commitProduct(env, product) {
 
 function isAllowedAdminOrigin(request) {
   const origin = request.headers.get('Origin');
-  if (origin) {
-    try {
-      const parsed = new URL(origin);
-      return (
-        parsed.protocol === 'https:' &&
-        (parsed.hostname === 'mjbiolab.com' || parsed.hostname === 'www.mjbiolab.com')
-      );
-    } catch {
-      return false;
-    }
+  const site = request.headers.get('Sec-Fetch-Site');
+
+  // Sec-Fetch-Site is set by the browser and cannot be forged by a cross-site
+  // page. Trust it first so extensions and proxies that rewrite or omit Origin
+  // do not break a genuine same-site submission.
+  if (site === 'same-origin' || site === 'none') return true;
+
+  if (!origin || origin === 'null') {
+    // Some browsers, privacy extensions and corporate proxies omit Origin or
+    // send the opaque "null" value on same-origin form posts.
+    return !site;
   }
 
-  // Some browsers, privacy extensions and corporate proxies omit Origin on
-  // same-origin form posts. Accept those only when the fetch metadata confirms
-  // a same-site request; cross-site submissions remain blocked.
-  const site = request.headers.get('Sec-Fetch-Site');
-  return !site || site === 'same-origin' || site === 'none';
+  try {
+    const parsed = new URL(origin);
+    const host = parsed.hostname.replace(/\.$/, '');
+    return (
+      parsed.protocol === 'https:' &&
+      (host === 'mjbiolab.com' || host === 'www.mjbiolab.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+function adminOriginError(request, adminPath) {
+  const origin = request.headers.get('Origin') || '(not sent)';
+  const site = request.headers.get('Sec-Fetch-Site') || '(not sent)';
+  return adminPage(adminPath, {
+    error: `The upload must originate from https://mjbiolab.com. Received Origin: ${origin}; Sec-Fetch-Site: ${site}.`,
+  });
 }
 
 async function handleAdmin(request, env, url, adminPath) {
@@ -660,7 +674,7 @@ async function handleAdmin(request, env, url, adminPath) {
 
   if (request.method === 'POST' && url.pathname === `${adminPath}/upload`) {
     if (!isAllowedAdminOrigin(request)) {
-      return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
+      return adminOriginError(request, adminPath);
     }
 
     let form;
@@ -725,7 +739,7 @@ async function handleAdmin(request, env, url, adminPath) {
 
   if (request.method === 'POST' && url.pathname === `${adminPath}/product`) {
     if (!isAllowedAdminOrigin(request)) {
-      return adminPage(adminPath, { error: 'The upload must originate from https://mjbiolab.com.' });
+      return adminOriginError(request, adminPath);
     }
 
     let form;
