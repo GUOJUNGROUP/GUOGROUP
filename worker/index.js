@@ -224,7 +224,6 @@ function adminPage(adminPath, options = {}) {
   <main>
     <p class="kicker">Private editorial desk</p>
     <h1>Upload an article.</h1>
-    <p class="lead">This page is not linked from the website and is excluded from the sitemap and llms files. Uploading commits the article to the public Lab Monographs library and triggers a Cloudflare build.</p>
     ${notice ? `<div class="notice">${escapeHtml(notice)}</div>` : ''}
     ${error ? `<div class="error">${escapeHtml(error)}</div>` : ''}
     <form method="post" action="${escapeHtml(adminPath)}/upload">
