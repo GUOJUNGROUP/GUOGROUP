@@ -26,7 +26,8 @@ const formatDate = (value: string) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
-const categories = [...new Set(monographs.map((post) => post.category))];
+const orderedMonographs = [...monographs].sort((a, b) => b.date.localeCompare(a.date));
+const categories = [...new Set(orderedMonographs.map((post) => post.category))];
 ---
 
 <BaseLayout title={title} description={description} path="/labmonographs/" schemas={schemas}>
@@ -58,7 +59,7 @@ const categories = [...new Set(monographs.map((post) => post.category))];
       </div>
 
       <div class="monograph-grid">
-        {monographs.map((post) => (
+        {orderedMonographs.map((post) => (
           <a class="monograph-card" href={`/labmonographs/${post.slug}/`}>
             <div class="monograph-card__top">
               <span>{post.category}</span>
