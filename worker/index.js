@@ -367,14 +367,17 @@ function successPage(adminPath, article) {
     p { color:rgba(244,240,229,.7); }
     a { color:#d9ef86; }
     .box { margin-top:24px; padding:18px; border:1px solid rgba(244,240,229,.16); }
+    .success { margin:0 0 18px; padding:16px 18px; border:1px solid #d9ef86; background:rgba(217,239,134,.1); color:#d9ef86; font-weight:700; font-size:1.1rem; }
     code { color:#d9ef86; word-break:break-all; }
   </style>
 </head>
 <body>
   <main>
     <p class="kicker">Upload complete</p>
+    <div class="success">✓ 文章已提交</div>
     <h1>Article committed.</h1>
-    <p>The article was added to <code>src/data/monographs-uploaded.json</code>. Cloudflare will rebuild the site; the public article URL will be live after the build completes, usually within 1–2 minutes.</p>
+    <p>文章已成功提交到文章库。Cloudflare 将重新构建网站，通常 1–2 分钟后文章页即可访问。</p>
+    <p>The article was added to <code>src/data/monographs-uploaded.json</code>. Cloudflare will rebuild the site; the public article URL will be live after the build completes.</p>
     <div class="box">
       <p><strong>${escapeHtml(article.title)}</strong></p>
       <p>Expected URL: <a href="/labmonographs/${escapeHtml(article.slug)}/">/labmonographs/${escapeHtml(article.slug)}/</a></p>
